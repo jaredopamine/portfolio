@@ -1,0 +1,24 @@
+#mini-guide{--ink:#4b2a18;--stock:#fff9ee;color:var(--ink);font:500 14px/1.45 var(--sans,system-ui)}
+#mini-guide button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+#mini-guide .mg-open{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));right:clamp(15px,3vw,46px);background:var(--stock);display:flex;align-items:center;gap:9px;padding:6px 17px 6px 7px;font-weight:650;border:1px solid #d9c4ab;border-radius:40px;box-shadow:0 5px 22px #522a141b;z-index:82}
+:is(.gate-on,.cmo-lock) #mini-guide .mg-open{visibility:hidden}
+#mini-guide img{width:38px;height:38px;object-fit:contain}
+#mini-guide dialog{position:fixed;inset:auto clamp(12px,3vw,46px) max(16px,env(safe-area-inset-bottom)) auto;margin:0;padding:0;border:1px solid #d9c4ab;border-radius:24px;color:inherit;background:var(--stock);width:min(385px,100vw - 24px);box-shadow:0 16px 72px #391e1830;overflow:auto}
+#mini-guide dialog[open]{display:flex;flex-direction:column;height:min(560px,90dvh)}
+#mini-guide dialog::backdrop{background:#33160421}
+#mini-guide header,#mini-guide form{display:flex;align-items:center;gap:10px;padding:15px;border-bottom:1px solid #eadbc7}
+#mini-guide header b{font:600 21px Fraunces,Georgia,serif}
+#mini-guide small{display:block;font-size:11px;color:#705541}
+#mini-guide header button,#mini-guide form button{margin-left:auto;border-radius:50%;font-size:23px;width:36px;height:36px}
+#mini-guide .mg-log{overflow:auto;flex:1;padding:15px;overscroll-behavior:contain}
+#mini-guide p{margin:0 0 12px;max-width:93%;padding:14px;background:#f2e6d5;border-radius:16px 16px 16px 4px;line-height:1.55;overflow-wrap:anywhere}
+#mini-guide p.mg-you,#mini-guide form button{background:#693e24;color:white}
+#mini-guide p.mg-you{width:fit-content;margin-left:auto;border-radius:16px 16px 4px}
+#mini-guide a{display:block;margin-top:10px;text-decoration:underline;text-underline-offset:3px;color:inherit;font-weight:650}
+#mini-guide .mg-picks{padding:0 15px 10px;display:flex;flex-wrap:wrap;gap:5px}
+#mini-guide .mg-picks button{border:1px solid #cfb79e;border-radius:24px;padding:6px 11px;font-size:12px}
+#mini-guide button:hover{background:#f4dfbd}
+#mini-guide form{border:0;border-top:1px solid #eadbc7}
+#mini-guide input{min-width:0;flex:1;background:transparent;color:inherit;border:0;padding:6px;font:inherit;font-size:16px}
+#off-clock{scroll-margin-top:100px}
+@media(max-height:510px){#mini-guide .mg-picks{display:none}}

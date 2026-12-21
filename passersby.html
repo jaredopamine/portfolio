@@ -1,0 +1,70 @@
+<!doctype html>
+<html data-style="paper" lang="en">
+<head><link rel="icon" type="image/png" sizes="16x16" href="assets/img/jared-16.png?v=zoom"><link rel="icon" type="image/png" sizes="32x32" href="assets/img/jared-32.png?v=zoom"><link rel="icon" type="image/png" sizes="64x64" href="assets/img/jared-64.png?v=zoom">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Doodle Board | Jared Martinez</title>
+  <meta name="description" content="Explore the infinite doodle board and draw on dotted paper.">
+  <meta name="theme-color" content="#fcf8ed">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/dark.css">
+  <noscript><style>.reveal{opacity:1;transform:none}.hero h1 .w>span{transform:none;animation:none}.hero-fade{animation:none}</style></noscript>
+  <link rel="stylesheet" href="css/theme-toggle.css">
+<link rel="stylesheet" href="css/studio.css?v=13">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Gochi+Hand&family=Permanent+Marker&display=swap">
+<link rel="stylesheet" href="css/sketch.css"><link rel="stylesheet" href="css/details.css?v=24"><script defer src="js/details.js?v=14"></script></head>
+<body id="top">
+  <nav class="navbar" aria-label="Main">
+    <a class="nav-logo" href="index.html" aria-label="Jared, home"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="jmNavFoil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="jmf1"/><stop offset=".35" class="jmf2"/><stop offset=".7" class="jmf3"/><stop offset="1" class="jmf4"/></linearGradient></defs><path d="M30 26 V62 C30 86 9 88 9 71" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 26 L50 54 L70 26 V80" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="88" cy="79" r="6.5" fill="url(#jmNavFoil)"/></svg><span>Jared Martinez</span></a>
+    <div class="nav-right">
+      <div class="nav-links" id="nav-menu"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="shelf.html">Shelf</a><a class="nav-link" href="passersby.html">Doodle Board</a><a class="nav-link" href="about.html">About</a><a class="nav-link nav-contact-m" data-site="email" href="#">Email</a><a class="nav-link nav-contact-m" data-site="linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="nav-link nav-contact-m" href="https://x.com/jaredmartinezux" target="_blank" rel="noopener noreferrer">X (Twitter)</a><a class="nav-link nav-contact-m" data-site="resume" data-root="" href="#" target="_blank" rel="noopener noreferrer">Résumé</a></div><div class="wt" data-wt><button class="wt-btn" type="button" aria-expanded="false" aria-controls="wt-menu">Let’s work together<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="wt-menu" id="wt-menu"><button class="wt-item" type="button" data-copy-email><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><span>Email<small data-email-text></small></span><i>Copy</i></button><a class="wt-item" data-site="linkedin" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8 10.5V16M8 7.8v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6V16"/></svg><span>LinkedIn</span><i>↗</i></a><a class="wt-item" href="https://x.com/jaredmartinezux" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h5L21 21h-5ZM21 3l-7.6 8.6M3 21l7.5-8.5"/></svg><span>X (Twitter)</span><i>↗</i></a><a class="wt-item" data-site="resume" data-root="" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z"/><path d="M14 3.5V8h4M9.5 12.5h5M9.5 15.5h5"/></svg><span>Résumé</span><i>↗</i></a></div></div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span class="nav-toggle-bars" aria-hidden="true"></span></button>
+    </div>
+  </nav>
+
+<main id="sketch"><div class="sk-intro"><h1>Doodle Board<span>.</span></h1><p>What would you put on your shelf? Draw it, leave a sticky note, or pan around for inspiration. Your work stays in this browser.</p></div>
+<header><div class="file"><b aria-hidden="true">✳</b><strong>My canvas</strong></div><div class="profile"><b id="avatar">G</b><input id="author" maxlength="24" placeholder="Your name" aria-label="Your name on new drawings"><button id="download">Export ↓</button></div></header>
+<section aria-label="Drawing board">
+<svg id="paper" tabindex="0" aria-label="Drawing canvas. Hold space and drag to pan. Use arrow keys to move and 1 to fit all."><g id="world"></g><g id="labels" pointer-events="none"></g></svg>
+<nav aria-label="Drawing tools"><button id="pick">Select</button><button id="note">Sticky note</button><button id="pen" aria-pressed="true">✎ Pen</button><button id="pan">Pan</button><button id="erase">Erase</button><i></i><div id="colors"></div><select id="widths" aria-label="Ink thickness"><option value="2">Fine</option><option selected value="4">Medium</option><option value="9">Bold</option></select><i></i><button id="undo" aria-label="Undo">↶</button><button id="redo" aria-label="Redo">↷</button></nav>
+<div id="find"><button id="fit">Fit all</button><button id="near">Nearest</button><button id="next">Next →</button></div>
+<svg id="mini" viewBox="0 0 148 92" aria-label="Sketch map. Click to jump"></svg>
+<div id="zoom"><button id="minus" aria-label="Zoom out">−</button><button id="level" title="Reset zoom">100%</button><button id="plus" aria-label="Zoom in">+</button></div>
+<output id="hint">Pen · Draw anywhere</output><div id="pointer" hidden><svg width="22" height="24" viewBox="0 0 22 24"><path d="M2 2L20 15L11 16L6 22Z" fill="#8652d1" stroke="white" stroke-width="1.5"/></svg><span>Guest</span></div>
+<dialog id="compose"><form method="dialog"><label for="message">Sticky note</label><textarea maxlength="120" required id="message" placeholder="Leave a thought…" rows="5"></textarea><button value="cancel" formnovalidate>Cancel</button><button value="ok">Place note</button></form></dialog></section>
+<footer><span id="status" role="status">Drawings stay in this browser.</span> <span>To share, export your view and attach it to <a href="mailto:jarmartinez@ucdavis.edu?subject=Doodle Board">an email to Jared ↗</a>.</span></footer>
+</main>
+
+  <footer class="footer ft" id="footer">
+    <div class="ft-inner">
+      <div class="ft-row reveal">
+        <h2 class="ft-big"><span class="ft-sr">Let’s be curious together.</span><span class="ft-line" aria-hidden="true"><span class="ft-lead">Let’s <span class="ft-swap" data-ft-swap="be curious,ask why,sketch ideas,try things,make sense of it">be curious</span></span> together.</span></h2>
+        <div class="ft-contact">
+          <div class="ft-mailrow">
+            <a class="ft-mail" data-site="email" href="#"><span data-ft-mail>Email Me</span></a>
+            <button class="ft-copy" type="button" data-ft-copy aria-label="Copy email address"><svg class="ft-i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><svg class="ft-i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="ft-tip" role="status">Copy</span></button>
+          </div>
+          <nav class="ft-links" aria-label="Elsewhere">
+            <a data-site="resume" data-root="" href="#" target="_blank" rel="noopener noreferrer">Résumé <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 17 10-10m0 8V7H9"/></svg></a>
+            <a data-site="linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 17 10-10m0 8V7H9"/></svg></a><a href="https://x.com/jaredmartinezux" target="_blank" rel="noopener noreferrer">X (Twitter) <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 17 10-10m0 8V7H9"/></svg></a>
+
+          </nav>
+        </div>
+      </div>
+      <div class="ft-base"><span>© <span data-ft-year>2026</span> Jared Martinez <span class="ft-sep" aria-hidden="true">·</span> <span class="ft-place">Bay Area, California</span></span><button class="ft-top" type="button" data-ft-top>Back to Top <span aria-hidden="true">↑</span></button></div>
+    </div>
+  </footer>
+
+  <script src="js/site.js"></script>
+  <script src="js/ft.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/cursor.js"></script>
+    <script src="js/main.js?v=13"></script>
+  <script src="js/nav-wt.js"></script>
+<script src="js/theme-toggle.js?v=15"></script>
+<script src="js/dot.js?v=24"></script>
+<script src="js/perf.js"></script>
+<script src="js/passby.js"></script>
+</body>
+</html>

@@ -200,3 +200,20 @@
     window.addEventListener('resize', update);
   }
 })();
+
+// Reveal new sections once, without replacing existing hover or flip transforms.
+document.addEventListener("DOMContentLoaded", () => {
+ if (!window.IntersectionObserver || !Element.prototype.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+ const targets = document.querySelectorAll(".navbar .nav-logo,.navbar .nav-links,.navbar .wt-btn,#projects .pc,.x-head:not(.reveal),.sk-intro h1,.sk-intro p,#sketch header,#sketch section,#sketch footer,.shelf-head>img,.shelf-head small,.shelf-head h1,.shelf-head p,#collection .jm-shelf,.case-hero .pc-text,.case-hero .pc-media,.tcs-side-in,.tcs-hero,.tcs-row:not(.reveal),.edition-end,.tcs-more,.ft-base");
+ const entrance=new IntersectionObserver(entries=>{
+  let i=0;
+  for(const {target,isIntersecting} of entries){
+   if(!isIntersecting)continue;
+   entrance.unobserve(target);
+   if(target.matches('.reveal')||target.contains(document.activeElement))continue;
+   target.animate([{opacity:0,translate:"0 12px"},{opacity:1,translate:"0 0"}],
+    {duration:460,delay:Math.min(i++,5)*56,easing:"cubic-bezier(.19,.8,.3,1)",fill:"backwards"});
+  }
+ },{threshold:0});
+ targets.forEach(el=>entrance.observe(el));
+});
