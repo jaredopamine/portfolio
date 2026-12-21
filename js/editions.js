@@ -9,7 +9,7 @@
     '" src="' +
     root +
     "assets/img/" +
-    (figure ? ["Triceratops.png", "Threadit.png?v=7", "hack-signature.png","jared-signature.png"][i] : "keepsakes-new.webp") +
+    (figure ? ["Triceratops.png", "Threadit.png?v=7", "hack-signature.png","jared-hands.webp"][i] : "keepsakes-new.webp") +
     '" alt="' +
     (figure ? projects[i] : "Keepsakes") +
     (figure ? " collectible figure" : " blind box") +
