@@ -8,7 +8,7 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var esc = function (s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; };
   var each = function (sel, fn, scope) { Array.prototype.forEach.call((scope || root).querySelectorAll(sel), fn); };
-  var ME = '<img src="assets/img/jared-64.png?v=zoom" alt="">';
+  var ME = '<img src="assets/img/dance-avatar.webp" alt="">';
   var all = [].concat.apply([], teams.map(function (t) { return t.media; }));
   var NV = all.filter(function (m) { return m.k === 'yt'; }).length;
   var ICON = {
