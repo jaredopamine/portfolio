@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="css/theme-toggle.css">
 <link rel="stylesheet" href="css/studio.css?v=13">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Gochi+Hand&family=Permanent+Marker&display=swap">
-<link rel="stylesheet" href="css/sketch.css"><link rel="stylesheet" href="css/details.css?v=24"><script defer src="js/details.js?v=14"></script></head>
+<link rel="stylesheet" href="css/board.css"><link rel="stylesheet" href="css/details.css?v=24"><script defer src="js/details.js?v=14"></script></head>
 <body id="top">
   <nav class="navbar" aria-label="Main">
     <a class="nav-logo" href="index.html" aria-label="Jared, home"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="jmNavFoil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="jmf1"/><stop offset=".35" class="jmf2"/><stop offset=".7" class="jmf3"/><stop offset="1" class="jmf4"/></linearGradient></defs><path d="M30 26 V62 C30 86 9 88 9 71" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 26 L50 54 L70 26 V80" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="88" cy="79" r="6.5" fill="url(#jmNavFoil)"/></svg><span>Jared Martinez</span></a>
@@ -23,17 +23,9 @@
     </div>
   </nav>
 
-<main id="sketch"><div class="sk-intro"><h1>Doodle Board<span>.</span></h1><p>What would you put on your shelf? Draw it, leave a sticky note, or pan around for inspiration. Your work stays in this browser.</p></div>
-<header><div class="file"><b aria-hidden="true">✳</b><strong>My canvas</strong></div><div class="profile"><b id="avatar">G</b><input id="author" maxlength="24" placeholder="Your name" aria-label="Your name on new drawings"><button id="download">Export ↓</button></div></header>
-<section aria-label="Drawing board">
-<svg id="paper" tabindex="0" aria-label="Drawing canvas. Hold space and drag to pan. Use arrow keys to move and 1 to fit all."><g id="world"></g><g id="labels" pointer-events="none"></g></svg>
-<nav aria-label="Drawing tools"><button id="pick">Select</button><button id="note">Sticky note</button><button id="pen" aria-pressed="true">✎ Pen</button><button id="pan">Pan</button><button id="erase">Erase</button><i></i><div id="colors"></div><select id="widths" aria-label="Ink thickness"><option value="2">Fine</option><option selected value="4">Medium</option><option value="9">Bold</option></select><i></i><button id="undo" aria-label="Undo">↶</button><button id="redo" aria-label="Redo">↷</button></nav>
-<div id="find"><button id="fit">Fit all</button><button id="near">Nearest</button><button id="next">Next →</button></div>
-<svg id="mini" viewBox="0 0 148 92" aria-label="Sketch map. Click to jump"></svg>
-<div id="zoom"><button id="minus" aria-label="Zoom out">−</button><button id="level" title="Reset zoom">100%</button><button id="plus" aria-label="Zoom in">+</button></div>
-<output id="hint">Pen · Draw anywhere</output><div id="pointer" hidden><svg width="22" height="24" viewBox="0 0 22 24"><path d="M2 2L20 15L11 16L6 22Z" fill="#8652d1" stroke="white" stroke-width="1.5"/></svg><span>Guest</span></div>
-<dialog id="compose"><form method="dialog"><label for="message">Sticky note</label><textarea maxlength="120" required id="message" placeholder="Leave a thought…" rows="5"></textarea><button value="cancel" formnovalidate>Cancel</button><button value="ok">Place note</button></form></dialog></section>
-<footer><span id="status" role="status">Drawings stay in this browser.</span> <span>To share, export your view and attach it to <a href="mailto:jarmartinez@ucdavis.edu?subject=Doodle Board">an email to Jared ↗</a>.</span></footer>
+<main id="sketch"><div class="sk-intro"><h1 id="db-h">Doodle Board<span>.</span></h1><p id="db-intro">What would you put on your shelf? Draw it, leave a sticky note, or pan around for inspiration. Your work stays in this browser.</p></div>
+<section class="db" id="board" aria-labelledby="db-h"><noscript><p style="padding:24px">The Doodle Board needs JavaScript to draw.</p></noscript></section>
+<footer class="db-foot" id="db-foot"><span>Your doodles stay in this browser for now.</span><span>Use the list to jump between doodles, or press Tour.</span></footer>
 </main>
 
   <footer class="footer ft" id="footer">
@@ -65,6 +57,6 @@
 <script src="js/theme-toggle.js?v=15"></script>
 <script src="js/dot.js?v=24"></script>
 <script src="js/perf.js"></script>
-<script src="js/passby.js"></script>
+<script src="js/passby.js?v=2"></script>
 </body>
 </html>
