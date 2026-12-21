@@ -1,7 +1,7 @@
 (()=>{
  const topics=[
  ['Who is Jared?|about jared|introduce yourself|what does jared do|tell me about him|background|hello|hi|who are you|quick intro|bio',
- 'Jared Martinez studies Design at UC Davis, class of 2027. He’s a UX researcher and product designer who also competes in hip-hop. His biggest project so far started with crocheted dinosaurs hidden around campus.',
+ 'Jared Martinez studies Design at UC Davis, class of 2027. He’s a Product Designer who also competes in hip-hop. His biggest project so far started with crocheted dinosaurs hidden around campus.',
  'Meet Jared','about.html'],
  ['Where should I start?|projects|case studies|portfolio highlights|show me work|best project|leadership|results|impact|triceratops|dinosaurs|launched|discord|what did he lead',
  'Start with Triceratops. Over 17 weeks, Jared led six designer-developers in building a site for a campus dinosaur hunt. The site became the club’s top source of Discord invites.',
