@@ -8,8 +8,8 @@ html svg .jmf4{stop-color:#9e3f29}
 .cmo .ch-pav svg{color:#61391f;background:#fffaef;border-color:#fffaef;overflow:visible;padding:13%}
 .box-term #definition{display:block;visibility:hidden;opacity:0;translate:0 7px;transition:opacity .18s,translate .22s ease,visibility 0s .22s}
 .box-term #what[aria-expanded=true]+#definition{visibility:visible;opacity:1;translate:0 0;transition-delay:0s}
-#cm-blind .cm-sum{position:relative;z-index:5}
-#cm-blind .box-term{position:static}
+#cm-blind{position:relative}
+#cm-blind .box-term{position:absolute;top:0;left:0;z-index:5;font-size:16px}
 #cm-blind #definition{top:calc(100% + 9px);bottom:auto;left:0;transform:none}
 .bnd-book .bnd-spine{z-index:3}
 html [data-binder] .bnd-book .turn-next,html [data-binder] .bnd-book .turn-next *{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2230%22%20height%3D%2228%22%20viewBox%3D%220%200%2030%2028%22%3E%3Cg%20transform%3D%22%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2014H25M16%205Q20%2010%2025%2014Q20%2018%2016%2023%22%20stroke%3D%22%23fff3db%22%20stroke-width%3D%226%22/%3E%3Cpath%20d%3D%22M4%2014H25M16%205Q20%2010%2025%2014Q20%2018%2016%2023%22%20stroke%3D%22%2389502e%22%20stroke-width%3D%223.7%22/%3E%3C/g%3E%3C/svg%3E") 25 14,e-resize!important}
@@ -108,7 +108,7 @@ html [data-binder] .bnd-book .turn-back,html [data-binder] .bnd-book .turn-back 
 
 .cmo .ch-banner.dance-stage {
   width:100%; height:auto; aspect-ratio:3.75;
-  background:#fff1dc url("../assets/img/dance-figures.webp") center 56% / cover no-repeat;
+  background:#fff1dc url("../assets/img/dance-notes.webp") center 56% / cover no-repeat;
 }
 .ch-banner.dance-stage::after { background:none }
 @media(max-width:650px){.cmo .ch-banner.dance-stage {aspect-ratio:2.6;background-position:center}}
