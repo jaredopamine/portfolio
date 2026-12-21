@@ -59,7 +59,7 @@
   var run = words.map(function (w, i) { return '<span' + (i % 2 ? ' class="o"' : '') + '>' + esc(w) + '</span><i aria-hidden="true">✦</i>'; }).join('');
   var tabs = teams.map(function (t, i) { return '<button type="button" class="ch-tab" role="tab" data-t="' + i + '" aria-selected="' + (i === ti) + '">' + esc(t.name) + '</button>'; }).join('');
   root.innerHTML = '<div class="ch">' +
-    '<div class="ch-banner dance-stage" role="img" aria-label="MONSTA X and the Dream Stage dancers posing at KCON LA 2025"></div>' +
+    '<div class="ch-banner dance-stage" role="img" aria-label="Jared’s figurine dancing in three poses with blue headphones, music notes and stars"></div>' +
     '<div class="ch-head"><div class="ch-av">' + ME + '</div><div class="ch-hm"><h4>Dance Archive</h4>' +
     '<p class="ch-stats"><b>Jared Martinez</b> · ' + plural(teams.length, 'playlist') + ' · ' + plural(NV, 'video') + ' · ' + plural(all.length - NV, 'photo') + '</p><p class="ch-bio">' + esc(BIO) + '</p></div></div>' +
     '<div class="ch-tabs" role="tablist" aria-label="Playlists">' + tabs + '</div><div class="ch-body" role="tabpanel"></div></div>';

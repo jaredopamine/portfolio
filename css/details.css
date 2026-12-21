@@ -107,11 +107,11 @@ html [data-binder] .bnd-book .turn-back,html [data-binder] .bnd-book .turn-back 
 
 
 .cmo .ch-banner.dance-stage {
-  width:100%; height:auto; aspect-ratio:3.1;
-  background:#101924 url('../assets/img/ab-kcon-mx.webp') center 65% / cover no-repeat;
+  width:100%; height:auto; aspect-ratio:3.75;
+  background:#fff1dc url("../assets/img/dance-figures.webp") center 56% / cover no-repeat;
 }
 .ch-banner.dance-stage::after { background:none }
-@media(max-width:650px){.cmo .ch-banner.dance-stage {aspect-ratio:2;background-position:center 75%}}
+@media(max-width:650px){.cmo .ch-banner.dance-stage {aspect-ratio:2.6;background-position:center}}
 .cmo :is(.ch-av,.ch-pav) > img {
   display:block; width:100%; height:100%; border-radius:50%; background:#fff6e6;
 }
