@@ -123,3 +123,7 @@ html body .jd-rip {--c1:163,75,41;--c2:216,107,57;--c3:227,158,62}
 html.jm-dark body .jd-rip {--c1:250,156,144;--c2:255,184,99;--c3:255,220,159}
 html body .jd .jd-face {fill:#522916}
 html body .jd .jd-face .s {stroke:#522916;stroke-width:1.55}
+/* The box is two clipped halves (body and lid). A shadow on each half gets cut into a gray rectangle, so shadow the whole box instead. */
+.carton img{filter:none!important}
+.carton{filter:drop-shadow(0 9px 7px #100d092f)}
+.bio-flip .carton{filter:drop-shadow(0 16px 10px #63381824)}

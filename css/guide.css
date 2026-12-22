@@ -1,24 +1,83 @@
-#mini-guide{--ink:#4b2a18;--stock:#fff9ee;color:var(--ink);font:500 14px/1.45 var(--sans,system-ui)}
+/* Ask Jared. The chat never blocks the page: it opens beside the work, not over it. */
+#mini-guide{--ink:#4b2a18;--stock:#fff9ee;--soft:#f2e6d5;--line:#eadbc7;--edge:#d9c4ab;--brown:#693e24;--muted:#8a6a52;color:var(--ink);font:500 14px/1.45 var(--sans,system-ui)}
 #mini-guide button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-#mini-guide .mg-open{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));right:clamp(15px,3vw,46px);background:var(--stock);display:flex;align-items:center;gap:9px;padding:6px 17px 6px 7px;font-weight:650;border:1px solid #d9c4ab;border-radius:40px;box-shadow:0 5px 22px #522a141b;z-index:82}
-:is(.gate-on,.cmo-lock) #mini-guide .mg-open{visibility:hidden}
 #mini-guide img{width:38px;height:38px;object-fit:contain}
-#mini-guide dialog{position:fixed;inset:auto clamp(12px,3vw,46px) max(16px,env(safe-area-inset-bottom)) auto;margin:0;padding:0;border:1px solid #d9c4ab;border-radius:24px;color:inherit;background:var(--stock);width:min(385px,100vw - 24px);box-shadow:0 16px 72px #391e1830;overflow:auto}
-#mini-guide dialog[open]{display:flex;flex-direction:column;height:min(560px,90dvh)}
-#mini-guide dialog::backdrop{background:#33160421}
-#mini-guide header,#mini-guide form{display:flex;align-items:center;gap:10px;padding:15px;border-bottom:1px solid #eadbc7}
-#mini-guide header b{font:600 21px Fraunces,Georgia,serif}
-#mini-guide small{display:block;font-size:11px;color:#705541}
-#mini-guide header button,#mini-guide form button{margin-left:auto;border-radius:50%;font-size:23px;width:36px;height:36px}
-#mini-guide .mg-log{overflow:auto;flex:1;padding:15px;overscroll-behavior:contain}
-#mini-guide p{margin:0 0 12px;max-width:93%;padding:14px;background:#f2e6d5;border-radius:16px 16px 16px 4px;line-height:1.55;overflow-wrap:anywhere}
-#mini-guide p.mg-you,#mini-guide form button{background:#693e24;color:white}
-#mini-guide p.mg-you{width:fit-content;margin-left:auto;border-radius:16px 16px 4px}
-#mini-guide a{display:block;margin-top:10px;text-decoration:underline;text-underline-offset:3px;color:inherit;font-weight:650}
-#mini-guide .mg-picks{padding:0 15px 10px;display:flex;flex-wrap:wrap;gap:5px}
-#mini-guide .mg-picks button{border:1px solid #cfb79e;border-radius:24px;padding:6px 11px;font-size:12px}
-#mini-guide button:hover{background:#f4dfbd}
-#mini-guide form{border:0;border-top:1px solid #eadbc7}
-#mini-guide input{min-width:0;flex:1;background:transparent;color:inherit;border:0;padding:6px;font:inherit;font-size:16px}
+#mini-guide .mg-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #off-clock{scroll-margin-top:100px}
+
+/* ── Buttons that open the chat ── */
+#mini-guide .mg-open{position:fixed;z-index:82;display:flex;align-items:center;gap:9px;font-weight:650;transition:opacity .2s,transform .2s,width .3s,padding .3s}
+#mini-guide .mg-open-h{display:none}
+:is(.gate-on,.cmo-lock) #mini-guide .mg-open,#mini-guide.is-open .mg-open{opacity:0;pointer-events:none}
+/* Bottom bar: looks like a search field; tucks into a circle while you scroll down */
+#mini-guide[data-btn=bar] .mg-open{bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(460px,calc(100vw - 32px));padding:7px 7px 7px 9px;border-radius:999px;background:var(--stock);border:1px solid var(--edge);font-weight:500;box-shadow:0 10px 34px #522a1424;overflow:hidden;white-space:nowrap}
+#mini-guide[data-btn=bar] .mg-open img{width:32px;height:32px;flex:none}
+#mini-guide[data-btn=bar] .mg-open-t{display:none}
+#mini-guide[data-btn=bar] .mg-open-h{display:block;color:var(--muted);font-size:16px}
+#mini-guide[data-btn=bar] .mg-open::after{content:"↑";margin-left:auto;flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brown);color:#fff;font-size:18px}
+#mini-guide[data-btn=bar] .mg-open:hover{border-color:#b99c7f}
+#mini-guide[data-btn=bar].mg-tuck .mg-open{width:48px;padding:7px}
+#mini-guide[data-btn=bar].mg-tuck .mg-open-h,#mini-guide[data-btn=bar].mg-tuck .mg-open::after{opacity:0}
+
+/* ── The chat window (shared look) ── */
+#mini-guide dialog{position:fixed;z-index:99;margin:0;padding:0;border:1px solid var(--edge);color:inherit;background:var(--stock);box-shadow:0 18px 60px #391e1824;overflow:hidden}
+#mini-guide dialog[open]{display:flex;flex-direction:column;animation:mg-in .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes mg-in{from{opacity:0;transform:translateY(12px)}}
+#mini-guide header{display:flex;align-items:center;gap:10px;padding:12px 12px 10px 16px}
+#mini-guide header img{width:30px;height:30px}
+#mini-guide header b{display:block;font:650 20px/1.1 var(--sans,system-ui);letter-spacing:-.01em}
+#mini-guide header b em{font:italic 500 23px Fraunces,Georgia,serif;color:#9c3f23;padding-left:1px}
+#mini-guide .mg-title{min-width:0}
+#mini-guide header button{margin-left:auto;border-radius:50%;font-size:22px;width:34px;height:34px;color:var(--muted)}
+#mini-guide header button:hover{background:var(--soft);color:var(--ink)}
+#mini-guide .mg-body{display:flex;flex-direction:column;flex:1;min-height:0}
+#mini-guide .mg-tabs{display:flex;gap:2px;margin:0 14px 4px;padding:3px;border-radius:12px;background:var(--soft)}
+#mini-guide .mg-tabs button{flex:1 1 auto;border-radius:9px;padding:7px 6px;font-size:13.5px;font-weight:650;white-space:nowrap;color:var(--muted)}
+#mini-guide .mg-tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px #4b2a1822}
+#mini-guide .mg-log{overflow:auto;flex:1;padding:16px 20px 6px;overscroll-behavior:contain}
+#mini-guide .mg-who{display:flex;align-items:center;gap:7px;margin:4px 0 6px;font-size:13px;font-weight:650;color:var(--muted)}
+#mini-guide .mg-who img{width:22px;height:22px}
+#mini-guide p{margin:0 0 12px;line-height:1.6;font-size:16px;white-space:pre-line;overflow-wrap:anywhere}
+#mini-guide p.mg-you{width:fit-content;max-width:85%;margin:16px 0 8px auto;padding:9px 14px;border-radius:18px;background:var(--soft)}
+#mini-guide p.mg-typing{display:flex;gap:4px;padding:6px 0}
+#mini-guide p.mg-typing::before,#mini-guide p.mg-typing::after{content:"";width:6px;height:6px;border-radius:50%;background:#a2836a;animation:mg-dot 1s infinite alternate}
+#mini-guide p.mg-typing::after{animation-delay:.33s}
+@keyframes mg-dot{to{opacity:.25;transform:translateY(-2px)}}
+#mini-guide .mg-pic{display:block;width:100%;height:auto;aspect-ratio:16/10;max-height:260px;object-fit:cover;border-radius:14px;margin:2px 0 12px;background:var(--soft);animation:mg-fade .4s ease}
+#mini-guide .mg-card{display:flex;align-items:center;gap:12px;margin:2px 0 12px;padding:8px 12px 8px 8px;border:1px solid var(--edge);border-radius:16px;background:#fff;color:inherit;text-decoration:none;max-width:400px;transition:border-color .2s,transform .2s,box-shadow .2s;animation:mg-fade .4s ease}
+#mini-guide .mg-card:hover{border-color:#b99c7f;transform:translateY(-1px);box-shadow:0 6px 18px #4b2a1814}
+#mini-guide .mg-card:focus-visible{outline:2px solid var(--brown);outline-offset:2px}
+#mini-guide .mg-thumb{flex:none;width:52px;height:52px;border-radius:11px;object-fit:cover;background:var(--soft);display:grid;place-items:center;font:700 15px/1 var(--sans,system-ui);color:var(--brown)}
+#mini-guide img.mg-thumb[src*='Triceratops'],#mini-guide img.mg-thumb[src*='Threadit'],#mini-guide img.mg-thumb[src*='linkedin']{object-fit:contain;padding:4px}
+#mini-guide .mg-card-t{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+#mini-guide .mg-card-t b{font-size:15px;font-weight:650}
+#mini-guide .mg-card-t small{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mini-guide .mg-go{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--soft);font-size:16px;transition:background .2s,color .2s}
+#mini-guide .mg-card:hover .mg-go{background:var(--brown);color:#fff}
+@keyframes mg-fade{from{opacity:0;transform:translateY(6px)}}
+#mini-guide .mg-picks{padding:4px 16px 12px;display:flex;flex-wrap:wrap;gap:7px}
+#mini-guide .mg-picks button{border:1px solid var(--edge);border-radius:24px;padding:8px 14px;font-size:14px;background:#fffdf8}
+#mini-guide .mg-picks button:hover{background:#f4dfbd}
+#mini-guide .mg-picks button.mg-more{border-style:dashed;background:none;color:var(--muted)}
+#mini-guide .mg-done{font-size:12px;color:var(--muted);padding:6px 2px}
+#mini-guide form{display:flex;align-items:center;gap:6px;margin:0 12px 12px;padding:5px 5px 5px 14px;border:1px solid var(--edge);border-radius:999px;background:#fff}
+#mini-guide form:focus-within{border-color:var(--brown)}
+#mini-guide input{min-width:0;flex:1;background:transparent;color:inherit;border:0;outline:0;padding:6px 0;font:inherit;font-size:16px}
+#mini-guide form button{border-radius:50%;width:34px;height:34px;font-size:18px;background:var(--brown);color:#fff}
+
+/* Drawer: rises from the bottom center, like the answer area of a search bar */
+#mini-guide[data-win=drawer] dialog{left:50%;right:auto;top:auto;bottom:16px;transform:translateX(-50%);width:min(720px,calc(100vw - 32px));height:min(560px,calc(100dvh - 110px));border-radius:22px}
+#mini-guide[data-win=drawer] dialog[open]{animation:mg-rise .34s cubic-bezier(.2,.8,.2,1)}
+@keyframes mg-rise{from{opacity:0;transform:translate(-50%,24px)}}
+
+/* Phones: every window becomes a sheet on the bottom 62% of the screen, so the page above stays visible and scrollable. */
+@media(max-width:560px){
+  #mini-guide dialog,#mini-guide[data-win] dialog{left:0!important;right:0!important;top:auto!important;bottom:0!important;transform:none;width:100%;height:66dvh;border-radius:22px 22px 0 0;border-width:1px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+  #mini-guide[data-win] dialog[open]{animation:mg-up .32s cubic-bezier(.2,.8,.2,1)}
+  #mini-guide .mg-picks{gap:6px;padding:4px 14px 10px}
+  #mini-guide .mg-picks button{padding:7px 12px;font-size:13.5px}
+}
+@keyframes mg-up{from{transform:translateY(40px);opacity:0}}
 @media(max-height:510px){#mini-guide .mg-picks{display:none}}
+@media(prefers-reduced-motion:reduce){#mini-guide .mg-open,#mini-guide dialog[open],#mini-guide .mg-pic,#mini-guide .mg-card{animation:none!important;transition:none}#mini-guide p.mg-typing::before,#mini-guide p.mg-typing::after{animation:none}}
+@media(max-width:560px){#mini-guide p{font-size:15.5px}#mini-guide .mg-log{padding:14px 16px 6px}#mini-guide .mg-tabs button{font-size:13px}}
