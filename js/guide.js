@@ -114,8 +114,8 @@ function bubble(text,cls){
 const CARDS={
   'about.html':['assets/img/ab-portrait.webp','About Me','My story, experience and more'],
   'about.html#off-clock':['assets/img/dance-stage.webp','Off the Clock','Dance, blind boxes and Pokémon'],
-  'work/triceratops.html':['assets/img/Triceratops.png','Triceratops Case Study','Client project · 17 weeks'],
-  'work/threadit.html':['assets/img/Threadit.png','Threadit Case Study','Discovery page and Style Match'],
+  'work/triceratops.html':['assets/img/Triceratops.webp','Triceratops Case Study','Client project · 17 weeks'],
+  'work/threadit.html':['assets/img/Threadit.webp','Threadit Case Study','Discovery page and Style Match'],
   'shelf.html':['assets/img/ab-fix-blind1.webp','My Shelf','The figures you’ve collected']
 }
 function addPic([src,alt]){

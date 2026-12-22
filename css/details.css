@@ -20,7 +20,7 @@ html [data-binder] .bnd-book .turn-back,html [data-binder] .bnd-book .turn-back 
 .bio-flip .bio-action{z-index:3}
 .bio-flip #mini-me{transition:none}
 .paper-burst{position:absolute;left:50%;top:48%;z-index:3;pointer-events:none}
-.paper-burst i{position:absolute;left:-11px;top:-11px;width:22px;height:22px;background:url(../assets/img/foil-star.png) center/contain no-repeat;opacity:0}
+.paper-burst i{position:absolute;left:-11px;top:-11px;width:22px;height:22px;background:url(../assets/img/foil-star.webp) center/contain no-repeat;opacity:0}
 .paper-burst i:nth-child(even){width:7px;height:16px;background:#ed906e;border-radius:2px}
 .paper-burst i:nth-child(4n){background:#967253}
 
