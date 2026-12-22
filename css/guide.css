@@ -119,3 +119,62 @@
   #mini-guide .mg-picks{gap:0;padding:2px 10px 8px}
   #mini-guide .mg-picks button{padding:6px 8px;font-size:13.5px}
 }
+/* Side panel, built like AI Summarize: full height on the right, slides in, and on wide screens
+   the page moves over to make room (the same html.tcs-push the case studies use). */
+#mini-guide[data-win=side] dialog{top:0;right:0;bottom:0;left:auto;z-index:1200;width:min(420px,100vw);height:100dvh;max-height:none;max-width:none;border:0;border-radius:0;
+  background:#fcf8ed;box-shadow:-1px 0 0 #d9cfbe,-12px 0 55px rgba(73,50,18,.07);transform:translateX(104%);transition:transform .45s cubic-bezier(.2,.8,.2,1);animation:none!important}
+#mini-guide[data-win=side].is-in dialog{transform:none}
+#mini-guide[data-win=side] header{gap:9px;padding:22px 18px 16px 24px}
+#mini-guide[data-win=side] header img{width:24px;height:24px}
+#mini-guide[data-win=side] header b{font:600 16px/1.2 var(--sans,system-ui)}
+#mini-guide[data-win=side] header b em{font-size:18px}
+#mini-guide[data-win=side] header button{display:grid;place-items:center;width:34px;height:34px;margin:0;border-radius:10px;color:#554e43}
+#mini-guide[data-win=side] header .mg-new{margin-left:auto}
+#mini-guide[data-win=side] header button:hover{background:#efe6d6;color:#2b2a24}
+#mini-guide[data-win=side] header svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#mini-guide[data-win=side] .mg-tabs{margin:0 24px 8px}
+#mini-guide[data-win=side] .mg-log{padding:12px 24px 8px}
+#mini-guide[data-win=side] .mg-picks{padding:2px 18px 12px}
+#mini-guide[data-win=side] form{margin:0 24px 20px}
+/* the bar steps aside while the panel is open */
+#mini-guide[data-win=side] .mg-open{transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+#mini-guide[data-win=side].is-in .mg-open{opacity:0;pointer-events:none;transform:translate(-50%,16px)}
+/* messages fade up, like AI Summarize */
+#mini-guide[data-win=side] .mg-log>*{animation:mg-msg .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes mg-msg{from{opacity:0;transform:translateY(6px)}}
+/* "Thinking…" with the little 3×3 grid */
+#mini-guide .mg-think{display:flex;align-items:center;gap:9px;margin:0 0 14px;font-size:13px;color:#695f51}
+#mini-guide .mg-grid{display:grid;grid-template-columns:repeat(3,3px);gap:2px}
+#mini-guide .mg-grid i{width:3px;height:3px;border-radius:1px;background:#554e43;animation:mg-grid 1.2s infinite}
+#mini-guide .mg-grid i:nth-child(1),#mini-guide .mg-grid i:nth-child(5),#mini-guide .mg-grid i:nth-child(9){animation-delay:0s}
+#mini-guide .mg-grid i:nth-child(2),#mini-guide .mg-grid i:nth-child(6),#mini-guide .mg-grid i:nth-child(7){animation-delay:.2s}
+#mini-guide .mg-grid i:nth-child(3),#mini-guide .mg-grid i:nth-child(4),#mini-guide .mg-grid i:nth-child(8){animation-delay:.4s}
+@keyframes mg-grid{0%,100%{opacity:.2}50%{opacity:1}}
+#mini-guide .mg-think-t{background:linear-gradient(90deg,#8d806c 0%,#2b2a24 45%,#8d806c 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mg-shine 1.6s linear infinite}
+@keyframes mg-shine{from{background-position:120% 0}to{background-position:-100% 0}}
+/* phones: a tall sheet from the bottom, like AI Summarize */
+@media(max-width:560px){
+  #mini-guide[data-win=side] dialog{height:86dvh;border-radius:22px 22px 0 0;transform:translateY(104%);box-shadow:0 -1px 0 #d9cfbe,0 -30px 80px -20px rgba(73,50,18,.25)}
+  #mini-guide[data-win=side].is-in dialog{transform:none}
+  #mini-guide[data-win=side] header{padding:16px 12px 12px 18px}
+  #mini-guide[data-win=side] .mg-tabs{margin:0 18px 6px}
+  #mini-guide[data-win=side] .mg-log{padding:10px 18px 6px}
+  #mini-guide[data-win=side] .mg-picks{padding:2px 12px 10px}
+  #mini-guide[data-win=side] form{margin:0 18px calc(12px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+  #mini-guide[data-win=side] dialog,#mini-guide[data-win=side] .mg-open{transition:none}
+  #mini-guide[data-win=side] .mg-log>*,#mini-guide .mg-grid i,#mini-guide .mg-think-t{animation:none}
+  #mini-guide .mg-think-t{color:#695f51}
+}
+/* On wider screens the Ask Jared bar sits bottom-right, on the same side the panel slides in from.
+   Phones keep it centered, since the sheet rises from the bottom there. */
+@media(min-width:561px){
+  #mini-guide[data-btn=bar] .mg-open{left:auto;right:24px;transform:none;width:300px}
+  #mini-guide[data-win=side].is-in .mg-open{transform:translateX(24px)}
+}
+/* The opener is a plain "Ask Jared" button now, not a fake search bar */
+#mini-guide[data-btn=bar] .mg-open{width:auto;gap:9px;padding:6px 18px 6px 6px}
+#mini-guide[data-btn=bar] .mg-open-h,#mini-guide[data-btn=bar] .mg-open::after{display:none}
+#mini-guide[data-btn=bar] .mg-open-t{display:block;font:600 15px/1 var(--sans,system-ui);color:var(--ink)}
+@media(max-width:560px){#mini-guide[data-btn=bar] .mg-open{width:auto}}

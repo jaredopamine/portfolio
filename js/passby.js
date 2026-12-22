@@ -742,6 +742,7 @@
     touched = true; engaged = true; stopFly();
     if (touring) tour(false);
     if (editing) finishEdit();
+    root.classList.add('ptr-focus'); /* focus from the mouse or touch: no keyboard ring (it flashed black while Space-dragging) */
     view.focus({ preventScroll: true });
     try { view.setPointerCapture(e.pointerId); } catch (er) {}
     var p = viewPt(e);
@@ -909,6 +910,9 @@
     e.preventDefault(); space = false; root.classList.remove('spacey');
   }, true);
   window.addEventListener('blur', function () { space = false; root.classList.remove('spacey'); });
+  /* Tab brings the focus ring back for keyboard users. */
+  document.addEventListener('keydown', function (e) { if (e.key === 'Tab') root.classList.remove('ptr-focus'); }, true);
+  view.addEventListener('blur', function () { root.classList.remove('ptr-focus'); });
 
   // ---------- chrome events
   tools.addEventListener('click', function (e) {

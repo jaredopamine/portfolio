@@ -1,4 +1,4 @@
-/* Jarvis answers for the Threadit case study (preview only) */
+/* Ask Jared answers for the Threadit case study (preview only) */
 window.TCS_ASK = {
   step: 'Read the Threadit case study',
   card: { title: 'Threadit', sub: 'Wardrobe Recommender', img: 'th-hero.webp' },

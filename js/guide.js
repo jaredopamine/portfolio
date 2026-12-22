@@ -97,10 +97,11 @@ function pick(q){
 }
 const shell=document.createElement('div')
 shell.id='mini-guide'
-// Jared picked the bottom bar that opens a drawer.
+// The bottom bar opens a side panel that works like AI Summarize on the case studies:
+// it slides in from the right and pushes the page over on wide screens, and is a tall sheet on phones.
 shell.dataset.btn='bar'
-shell.dataset.win='drawer'
-shell.innerHTML='<button class="mg-open" aria-haspopup="dialog"><img src="assets/img/guide.webp" alt=""><span class="mg-open-t">Ask Jared</span><span class="mg-open-h" aria-hidden="true">Ask Jared anything…</span></button><dialog aria-label="Ask Jared"><header><img src="assets/img/guide.webp" alt=""><div class="mg-title"><b>Ask <em>Jared</em></b></div><button type="button" aria-label="Close">×</button></header><div class="mg-body"><div class="mg-tabs" role="tablist" aria-label="Question topics"><button type="button" role="tab" data-g="work">Career &amp; Design</button><button type="button" role="tab" data-g="life">About Jared</button></div><div class="mg-log" role="log" aria-live="polite"></div><div class="mg-picks"></div><form><input maxlength="220" aria-label="Ask me something" placeholder="Ask me something…" required><button aria-label="Send question">↑</button></form></div></dialog>'
+shell.dataset.win='side'
+shell.innerHTML='<button class="mg-open" aria-haspopup="dialog"><img src="assets/img/guide.webp" alt=""><span class="mg-open-t">Ask Jared</span><span class="mg-open-h" aria-hidden="true">Ask Jared anything…</span></button><dialog aria-label="Ask Jared"><header><img src="assets/img/guide.webp" alt=""><div class="mg-title"><b>Ask <em>Jared</em></b></div><button type="button" class="mg-new" aria-label="New chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.5H6.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V13"/><path d="M17.6 3.9a1.9 1.9 0 0 1 2.7 2.7L12.5 14.4l-3.4.7.7-3.4z"/></svg></button><button type="button" class="mg-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div class="mg-body"><div class="mg-tabs" role="tablist" aria-label="Question topics"><button type="button" role="tab" data-g="work">Career &amp; Design</button><button type="button" role="tab" data-g="life">About Jared</button></div><div class="mg-log" role="log" aria-live="polite"></div><div class="mg-picks"></div><form><input maxlength="220" aria-label="Ask me something" placeholder="Ask me something…" required><button aria-label="Send question">↑</button></form></div></dialog>'
 document.body.append(shell)
 const get=s=>shell.querySelector(s), dialog=get('dialog'),log=get('.mg-log'),input=get('input'),picks=get('.mg-picks')
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -200,8 +201,10 @@ function say(parts,link,next,img){
   const who=document.createElement('div')
   who.className='mg-who';who.innerHTML='<img src="assets/img/guide.webp" alt=""><span>Jared</span>'
   log.append(who)
-  const dots=bubble('','mg-typing')
-  dots.setAttribute('aria-label','Typing')
+  const dots=document.createElement('div')
+  dots.className='mg-think';dots.setAttribute('aria-label','Thinking')
+  dots.innerHTML='<span class="mg-grid" aria-hidden="true">'+'<i></i>'.repeat(9)+'</span><span class="mg-think-t" aria-hidden="true">Thinking…</span>'
+  log.append(dots);log.scrollTop=log.scrollHeight
   let i=0
   const step=()=>{
     if(i>=parts.length){busy--;skip=false;return choices(next)}
@@ -210,7 +213,7 @@ function say(parts,link,next,img){
     const last=i===parts.length-1
     typeOut(p,parts[i++],()=>{if(last){if(img)addPic(img);if(link)addLink(link)}step()})
   }
-  setTimeout(step,calm?0:550)
+  setTimeout(step,calm?0:900)
 }
 function ask(text,topic){
   if(busy)return
@@ -221,22 +224,35 @@ function ask(text,topic){
   else say(['Sorry, I don’t have an answer for that one yet 😅 Feel free to email me, or try one of these!'],['Email me','mailto:'+mail],null)
 }
 // The chat opens without blocking the page, so the portfolio stays usable while it's open.
+const wide=matchMedia('(min-width:1100px)')
+const pushPage=on=>document.documentElement.classList.toggle('tcs-push',on&&wide.matches)
+let shutT=0
+function greet(){say(['Hello! I’m Jared :) Ask me about my work or about me, or tap a question below!'],null,['intro','tricera','fun'])}
 function openChat(){
-  if(dialog.open)return closeChat()
-  dialog.show();shell.classList.add('is-open')
-  if(!log.children.length)say(['Hello! I’m Jared :) Ask me about my work or about me, or tap a question below!'],null,['intro','tricera','fun'])
-  if(matchMedia('(pointer:fine)').matches)input.focus({preventScroll:true})
+  if(dialog.open&&shell.classList.contains('is-in'))return closeChat()
+  clearTimeout(shutT)
+  if(!dialog.open)dialog.show()
+  shell.classList.add('is-open');void dialog.offsetWidth;shell.classList.add('is-in');pushPage(true)
+  if(!log.children.length)greet()
+  if(matchMedia('(pointer:fine)').matches)setTimeout(()=>input.focus({preventScroll:true}),calm?0:250)
 }
-// A quick fade down on close, so it doesn't just vanish.
+// Slides back out the way it came in.
 function closeChat(){
-  if(!dialog.open||shell.classList.contains('mg-leaving'))return
-  if(calm)return dialog.close()
-  shell.classList.add('mg-leaving')
-  setTimeout(()=>{shell.classList.remove('mg-leaving');dialog.close()},190)
+  if(!dialog.open||!shell.classList.contains('is-in'))return
+  shell.classList.remove('is-in');pushPage(false)
+  shutT=setTimeout(()=>dialog.close(),calm?0:450)
 }
-dialog.addEventListener('close',()=>{shell.classList.remove('is-open');get('.mg-open').focus({preventScroll:true})})
+// New chat: clears the conversation and starts over with the greeting.
+function newChat(){
+  if(busy)return
+  log.replaceChildren();picks.replaceChildren();asked.clear();input.value='';setTab('work')
+  greet()
+}
+wide.addEventListener&&wide.addEventListener('change',()=>pushPage(shell.classList.contains('is-in')))
+dialog.addEventListener('close',()=>{shell.classList.remove('is-open','is-in');pushPage(false);get('.mg-open').focus({preventScroll:true})})
 get('.mg-open').onclick=openChat
-get('header button').onclick=closeChat
+get('.mg-x').onclick=closeChat
+get('.mg-new').onclick=newChat
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dialog.open)closeChat()})
 // The bottom bar stays one size and never moves while someone scrolls, so it doesn't pull attention from the work.
 get('form').onsubmit=e=>{

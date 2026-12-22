@@ -2,7 +2,7 @@
  const panel=document.querySelector('#cm-blind')
  const shelf=panel.querySelector('.personal-shelf')
  const figures=[...shelf.querySelectorAll('.bb-fig')]
- const names=['Mew','Sylveon','Umbreon & Lunatone','Lapras','Dragonite','Whimsicott & Jumpluff','Pikachu & Zigzagoon','Kirby','Pochacco','Kuromi','Cinnamoroll','Mickey','Stitch & Scrump','Chip & Dale','TRON Stitch','Dash','Hirono','BMO','Hoppy Hopscotch','Forest dream']
+ const names=['Mew','Sylveon','Umbreon & Lunatone','Lapras','Dragonite','Whimsicott & Jumpluff','Pikachu & Zigzagoon','Kirby','Pochacco','Kuromi','Cinnamoroll','Mickey','Stitch & Scrump','Tom & Jerry','TRON Stitch','Dash','Hirono','BMO','Hoppy Hopscotch','Forest dream']
  const colors=['#f6dbdf','#f5e5d4','#dcdff3','#d1e9e9','#f5e3bd','#deeacb','#e4dcf4','#f6d7be']
  const nav=document.createElement('div'),view=document.createElement('div')
  nav.className='toy-nav'

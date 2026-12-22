@@ -80,7 +80,7 @@
       if (i === 1)
         brand.insertAdjacentHTML(
           "afterend",
-          '<div class="jm-prize">✦ Best Overall · Design Interactive</div>',
+          '<div class="jm-prize">✦ Won Best Overall · Design Interactive</div>',
         );
     });
     return;

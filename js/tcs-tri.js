@@ -1,4 +1,4 @@
-/* Jarvis answers for the Triceratops case study (preview only) */
+/* Ask Jared answers for the Triceratops case study (preview only) */
 window.TCS_ASK = {
   step: 'Read the Triceratops case study',
   card: { title: 'Triceratops', sub: 'Club Onboarding Website', img: 'tri-card.webp' },
