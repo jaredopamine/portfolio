@@ -6,18 +6,16 @@
 #off-clock{scroll-margin-top:100px}
 
 /* ── Buttons that open the chat ── */
-#mini-guide .mg-open{position:fixed;z-index:82;display:flex;align-items:center;gap:9px;font-weight:650;transition:opacity .2s,transform .2s,width .3s,padding .3s}
+#mini-guide .mg-open{position:fixed;z-index:82;display:flex;align-items:center;gap:9px;font-weight:650;transition:opacity .2s}
 #mini-guide .mg-open-h{display:none}
 :is(.gate-on,.cmo-lock) #mini-guide .mg-open,#mini-guide.is-open .mg-open{opacity:0;pointer-events:none}
-/* Bottom bar: looks like a search field; tucks into a circle while you scroll down */
-#mini-guide[data-btn=bar] .mg-open{bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(460px,calc(100vw - 32px));padding:7px 7px 7px 9px;border-radius:999px;background:var(--stock);border:1px solid var(--edge);font-weight:500;box-shadow:0 10px 34px #522a1424;overflow:hidden;white-space:nowrap}
+/* Bottom bar: looks like a search field, and stays the same size while you scroll */
+#mini-guide[data-btn=bar] .mg-open{bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(340px,calc(100vw - 48px));padding:6px 6px 6px 8px;border-radius:999px;background:var(--stock);border:1px solid var(--edge);font-weight:500;box-shadow:0 6px 22px #522a141a;overflow:hidden;white-space:nowrap}
 #mini-guide[data-btn=bar] .mg-open img{width:32px;height:32px;flex:none}
 #mini-guide[data-btn=bar] .mg-open-t{display:none}
 #mini-guide[data-btn=bar] .mg-open-h{display:block;color:var(--muted);font-size:16px}
 #mini-guide[data-btn=bar] .mg-open::after{content:"↑";margin-left:auto;flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brown);color:#fff;font-size:18px}
 #mini-guide[data-btn=bar] .mg-open:hover{border-color:#b99c7f}
-#mini-guide[data-btn=bar].mg-tuck .mg-open{width:48px;padding:7px}
-#mini-guide[data-btn=bar].mg-tuck .mg-open-h,#mini-guide[data-btn=bar].mg-tuck .mg-open::after{opacity:0}
 
 /* ── The chat window (shared look) ── */
 #mini-guide dialog{position:fixed;z-index:99;margin:0;padding:0;border:1px solid var(--edge);color:inherit;background:var(--stock);box-shadow:0 18px 60px #391e1824;overflow:hidden}
@@ -81,3 +79,9 @@
 @media(max-height:510px){#mini-guide .mg-picks{display:none}}
 @media(prefers-reduced-motion:reduce){#mini-guide .mg-open,#mini-guide dialog[open],#mini-guide .mg-pic,#mini-guide .mg-card{animation:none!important;transition:none}#mini-guide p.mg-typing::before,#mini-guide p.mg-typing::after{animation:none}}
 @media(max-width:560px){#mini-guide p{font-size:15.5px}#mini-guide .mg-log{padding:14px 16px 6px}#mini-guide .mg-tabs button{font-size:13px}}
+#mini-guide.mg-leaving dialog[open]{animation:mg-drop .19s ease-in forwards}
+@keyframes mg-drop{to{opacity:0;transform:translate(-50%,14px)}}
+@media(max-width:560px){#mini-guide.mg-leaving dialog[open]{animation-name:mg-drop-m}}
+@keyframes mg-drop-m{to{opacity:0;transform:translateY(36px)}}
+@media(prefers-reduced-motion:reduce){#mini-guide.mg-leaving dialog[open]{animation:none!important}}
+@media(max-width:560px){#mini-guide[data-btn=bar] .mg-open{width:264px}#mini-guide[data-btn=bar] .mg-open-h{font-size:15px}}

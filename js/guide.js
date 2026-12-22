@@ -223,22 +223,18 @@ function openChat(){
   if(!log.children.length)say(['Hello! I’m Jared :) Ask me about my work or about me, or tap a question below!'],null,['intro','tricera','fun'])
   if(matchMedia('(pointer:fine)').matches)input.focus({preventScroll:true})
 }
-function closeChat(){dialog.close()}
+// A quick fade down on close, so it doesn't just vanish.
+function closeChat(){
+  if(!dialog.open||shell.classList.contains('mg-leaving'))return
+  if(calm)return dialog.close()
+  shell.classList.add('mg-leaving')
+  setTimeout(()=>{shell.classList.remove('mg-leaving');dialog.close()},190)
+}
 dialog.addEventListener('close',()=>{shell.classList.remove('is-open');get('.mg-open').focus({preventScroll:true})})
 get('.mg-open').onclick=openChat
 get('header button').onclick=closeChat
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dialog.open)closeChat()})
-// The bottom bar tucks into a small circle while someone scrolls down, so it doesn't pull focus from the work.
-;(()=>{
-  let last=scrollY,t
-  addEventListener('scroll',()=>{
-    if(shell.dataset.btn!=='bar')return
-    const y=scrollY
-    if(y>last+4&&y>160)shell.classList.add('mg-tuck')
-    else if(y<last-4)shell.classList.remove('mg-tuck')
-    last=y;clearTimeout(t);t=setTimeout(()=>shell.classList.remove('mg-tuck'),1400)
-  },{passive:true})
-})()
+// The bottom bar stays one size and never moves while someone scrolls, so it doesn't pull attention from the work.
 get('form').onsubmit=e=>{
   e.preventDefault()
   const q=input.value.trim()
