@@ -4,10 +4,9 @@
    Never on case study pages. Off for reduced motion. */
 (function () {
   try { sessionStorage.setItem('jm-gate-seen', '1'); } catch (e) {}   /* the logo gate plays once per visit */
-  /* PREVIEW: shows up on every page load so it's easy to review.
-     Before launch, set EVERY_LOAD to false: it then appears once per visit, after a longer wait. */
+  /* Launch once per visit. */
   var EVERY_LOAD = false;
-  var DELAY = EVERY_LOAD ? 5000 : 15000;
+  var DELAY = 5500;
 
   if (!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   /* arriving on a case study after the ball rolled off: tell the page transition which way it went */
@@ -29,38 +28,44 @@
   if (!EVERY_LOAD && ss.get('jm-dot-seen')) return;
 
   var small = matchMedia('(max-width: 640px)').matches, S = small ? 36 : 44, RAD = S * 18 / 40, DEG = 180 / Math.PI;
-  var cheeks = '<g fill="#db5340" opacity=".65"><ellipse cx="10" cy="23" rx="3" ry="2"/><ellipse cx="30" cy="23" rx="3" ry="2"/></g>';
-  var eyes = '<ellipse cx="13" cy="18.8" rx="2.15" ry="3.15"/><ellipse cx="27" cy="18.8" rx="2.15" ry="3.15"/><g fill="#fff2ce"><circle cx="12.5" cy="17.6" r=".7"/><circle cx="26.5" cy="17.6" r=".7"/></g>';
+  // The cheeks, bridge and three freckles stay in place as the eyes change.
+  var features = '<path fill="#fa9c90" d="M7.6 20q.5 2.6 3.1 3.1-2.6.5-3.1 3.1-.5-2.6-3.1-3.1Q7.1 22.6 7.6 20ZM32.4 20q.5 2.6 3.1 3.1-2.6.5-3.1 3.1-.5-2.6-3.1-3.1Q31.9 22.6 32.4 20Z"/>' +
+    '<path fill="none" stroke="#fa9c90" stroke-width="1.55" stroke-linecap="round" d="M16 18.6Q20 15 24 18.6"/>' +
+    '<g fill="#381a13"><path d="M9.4 14.8l2.6.6-1.9 1.8ZM30.6 14.8l-2.6.6 1.9 1.8Z"/><circle cx="18" cy="20" r=".7"/><circle cx="20" cy="20" r=".7"/><circle cx="22" cy="20" r=".7"/></g>';
+  function pair(eye) {
+    return '<g fill="#381a13"><g transform="translate(13 18.8)">' + eye + '</g><g transform="translate(27 18.8)">' + eye + '</g></g>';
+  }
   var FACES = {
-    idle: eyes + '<path d="M18.4 23.3q1.6 .8 3.2 0" class="s"/>',
-    happy: '<path d="M12 19.2q2.5-3.4 5 0M23 19.2q2.5-3.4 5 0" class="s"/><path d="M16.5 23.5q3.5 3.6 7 0" class="s"/>',
-    blink: '<path d="M12.3 18.2h4.4M23.3 18.2h4.4" class="s"/><path d="M17.5 24.5q2.5 2 5 0" class="s"/>',
-    wow: eyes + '<ellipse cx="20" cy="23.7" rx="1.25" ry="1.6"/>',
-    sleep: '<path d="M12.2 18.6q2.3 1.8 4.6 0M23.2 18.6q2.3 1.8 4.6 0" class="s"/><circle cx="20" cy="25" r="1.1"/>',
-    love: '<path d="M14.5 21.2l-3-2.9a1.8 1.8 0 0 1 3-2 1.8 1.8 0 0 1 3 2zM25.5 21.2l-3-2.9a1.8 1.8 0 0 1 3-2 1.8 1.8 0 0 1 3 2z"/><path d="M16.5 24q3.5 3.4 7 0" class="s"/>',
-    dizzy: '<path class="s t" d="M14.5 18a.8.8 0 1 1-.8-.8 1.6 1.6 0 1 1 1.6 1.6 2.4 2.4 0 1 1-2.4-2.4M25.5 18a.8.8 0 1 1-.8-.8 1.6 1.6 0 1 1 1.6 1.6 2.4 2.4 0 1 1-2.4-2.4"/><path class="s" d="M15.5 25q1.1-1.4 2.2 0t2.2 0 2.2 0 2.2 0"/>'
+    idle: pair('<rect x="-3.6" y="-1.9" width="7.2" height="3.8" rx="1.9"/>'),
+    happy: pair('<path class="s" d="M-2.8.7Q0-3 2.8.7"/>'),
+    blink: pair('<path class="s" d="M-2.9 0h5.8"/>'),
+    wow: pair('<path d="M0-4Q.8-.8 3.8 0Q.8.8 0 4Q-.8.8-3.8 0Q-.8-.8 0-4Z"/>'),
+    sleep: pair('<path class="s" d="M-2.8 0Q0 2.8 2.8 0"/>'),
+    love: pair('<path d="M0 3C-7-1-2-5 0-2C2-5 7-1 0 3Z"/>'),
+    dizzy: pair('<path class="s" d="M0 0c1.4.2 1.3-1.6 0-1.6C-3-1.6-2.6 2.4.1 2.4C3.8 2.4 4-3 0-3"/>')
   };
   var el = document.createElement('div');
-  el.className = 'jd no-face'; el.setAttribute('aria-hidden', 'true'); el.style.setProperty('--s', S + 'px');
+  el.className = 'jd'; el.setAttribute('aria-hidden', 'true'); el.style.setProperty('--s', S + 'px');
   el.innerHTML = '<div class="jd-say"></div><div class="jd-flip">' +
     '<svg class="jd-chute" viewBox="0 0 60 44"><path class="jd-can" d="M4 22C4 8 16 2 30 2s26 6 26 20c-4-3-8-3-13 0-4-3-9-3-13 0-4-3-9-3-13 0-5-3-9-3-13 0z"/><path d="M5 22L24 41M18 22L26 41M42 22L34 41M55 22L36 41" class="jd-str"/></svg>' +
-    '<svg class="jd-bod" viewBox="0 0 40 40"><defs><linearGradient id="jdFoil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="jmf1"/><stop offset=".35" class="jmf2"/><stop offset=".7" class="jmf3"/><stop offset="1" class="jmf4"/></linearGradient></defs>' +
-    '<g class="jd-squish"><g class="jd-roll"><circle cx="20" cy="20" r="18" fill="url(#jdFoil)"/><g class="jd-face"></g></g>' +
-    '<ellipse cx="13" cy="11" rx="5.5" ry="3.2" fill="#fff" opacity=".35" transform="rotate(-28 13 11)"/></g></svg></div>';
+    '<svg class="jd-bod" viewBox="0 0 40 40"><defs><radialGradient id="jdFoil" cx=".53" cy=".58" r=".58" fx=".56" fy=".74"><stop stop-color="#ffbe48"/><stop offset=".28" stop-color="#ef8a1c"/><stop offset=".57" stop-color="#c25a0c"/><stop offset=".79" stop-color="#87360e"/><stop offset=".92" stop-color="#ab4c16"/><stop offset="1" stop-color="#ffb362"/></radialGradient></defs>' +
+    '<g class="jd-squish"><g class="jd-roll"><circle cx="20" cy="20" r="18" fill="url(#jdFoil)"/>' +
+    '<path fill="#fff5d8" opacity=".93" d="M7 14Q11 3 23 5Q26 6 21 7Q13 8 10 15Q7 17 7 14Z"/><ellipse cx="26.5" cy="7.7" rx="1.5" ry="1.1" fill="#fff8df"/><path d="M19 35 Q30 36 34 25 Q30 33 19 35" fill="#ffe49e"/><path d="M6 22 Q6 29 12 32" stroke="#ffc770" stroke-width="1.2" fill="none"/><g class="jd-face"></g></g></g></svg></div>';
   var flip, say, face, roll, mood = '';
 
   /* ---------- state ---------- */
   var x = 0, y = 0, vx = 0, vy = 0, dir = 1, tx = 0, ang = 0, scale = 1, st = 'off', until = 0, last = 0, lastAct = Date.now(), lastTalk = 0, raf = 0, born = 0, s0 = .1, grow0 = 0, rollT = 0, rock = null;
-  var TOP = 70, MAXV = 3600, hits = 0, airT = 0, curve = null, lastSpark = 0;
+  // The painted circle is inset two units on each side of its 40-unit SVG.
+  var EDGE = RAD - S / 2, MAXV = 3600, hits = 0, airT = 0, curve = null, lastSpark = 0;
   var SPARK = ['#b75a31','#edae4a','#6d4029','#fa9c90','#ffda8f'];
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-  function vw() { return window.innerWidth; }
-  function floorY() { return (window.visualViewport ? visualViewport.height : innerHeight) - S - 8; }
+  function vw() { return R.clientWidth || window.innerWidth; }
+  function floorY() { return (window.visualViewport ? visualViewport.height : innerHeight) - S - EDGE; }
   function place() {
     el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
     flip.style.setProperty('--k', scale.toFixed(3)); roll.style.transform = 'rotate(' + ang.toFixed(1) + 'deg)';
   }
-  function setMood(m) { if (m === mood) return; mood = m; face.innerHTML = cheeks + FACES[m]; }
+  function setMood(m) { if (m === mood) return; mood = m; face.innerHTML = features + FACES[m]; }
   function cls(c, on) { el.classList.toggle(c, !!on); }
   function retrig(c) { cls(c, 0); void el.offsetWidth; cls(c, 1); }
   function rnd(a, b) { return a + Math.random() * (b - a); }
@@ -103,7 +108,7 @@
     tx = x + dir * n * C; st = 'roll'; rollT = performance.now(); setMood('idle');
   }
   function leave() {
-    st = 'leave'; vx = 900; scale = 1; y = floorY(); cls('no-face', 0); cls('is-dizzy', 0); dir = x + S / 2 < vw() / 2 ? -1 : 1;
+    st = 'leave'; vx = 900; scale = 1; y = floorY(); cls('is-dizzy', 0); dir = x + S / 2 < vw() / 2 ? -1 : 1;
     cls('is-dance', 0); cls('is-sleep', 0); cls('is-chute', 0); setMood('happy'); talk('Gotta Roll!', 1600);
     /* the case study opens straight away; the page transition carries the ball and bubble off the same way */
     ss.set('jd-exit', dir < 0 ? 'l' : 'r'); flip.style.viewTransitionName = 'jd-ball'; say.style.viewTransitionName = 'jd-say';
@@ -132,7 +137,7 @@
     } else if (st === 'drop') {
       /* out of the logo: a little pop, then it falls, grows and bounces */
       if (grow0) { var k = Math.min(1, (now - grow0) / 1100); scale = s0 + (1 - s0) * (1 - Math.pow(1 - k, 3)); }
-      var fl = fy + S / 2 * (1 - scale);           /* the floor, for a ball this size */
+      var fl = fy + RAD * (1 - scale);           /* the floor, for a ball this size */
       vy += 1500 * dt; x += vx * dt; y += vy * dt; ang += vx * dt / (RAD * scale) * DEG;
       if (y >= fl) {
         y = fl;
@@ -140,7 +145,7 @@
         if (vy > 200) { ripple('b', vy * scale); vy = -vy * 0.55; vx *= 0.7; retrig('is-squash'); }
         else { vy = 0; vx *= 0.9; if (scale >= 0.999) { vx = 0; scale = 1; y = fy; dizzy(); } }
       }
-      x = Math.max(4, Math.min(vw() - S - 4, x));
+      x = clamp(x, EDGE, vw() - S - EDGE);
     } else if (st === 'drag') {
       /* twirled while held: it spins up and throws off sparks */
       if (drag && drag.charged && now - drag.turnTime > 125) {
@@ -169,10 +174,10 @@
         if (age > 1.5) unspin();
       }
       x += vx * dt; y += vy * dt; ang += vx * dt / RAD * DEG;
-      var R0 = 4, R1 = vw() - S - 4, imp = 0, side = '';
+      var R0 = EDGE, R1 = vw() - S - EDGE, imp = 0, side = '';
       if (x < R0) { x = R0; imp = Math.abs(vx); side = 'l'; vx = Math.abs(vx) * 0.78; }
       else if (x > R1) { x = R1; imp = Math.abs(vx); side = 'r'; vx = -Math.abs(vx) * 0.78; }
-      if (y < TOP) { y = TOP; if (Math.abs(vy) > imp) { imp = Math.abs(vy); side = 't'; } vy = Math.abs(vy) * 0.7; }
+      if (y < EDGE) { y = EDGE; if (Math.abs(vy) > imp) { imp = Math.abs(vy); side = 't'; } vy = Math.abs(vy) * 0.7; }
       if (y >= fy) {
         y = fy; if (Math.abs(vy) > imp) { imp = Math.abs(vy); side = 'b'; }
         if (vy > 160) { vy = -vy * 0.68; vx *= 0.9; }
@@ -187,7 +192,7 @@
     } else if (st === 'fall') {
       vy = Math.min(vy + 120 * dt, 70); y += vy * dt; x += Math.sin(now / 420) * 18 * dt;
       flip.style.setProperty('--sway', (Math.sin(now / 420) * 9).toFixed(1) + 'deg');
-      x = Math.max(4, Math.min(vw() - S - 4, x));
+      x = clamp(x, EDGE, vw() - S - EDGE);
       if (y >= fy) { y = fy; flip.style.setProperty('--sway', '0deg'); land(pick(['phew', 'nailed it', 'safe and sound'])); }
     } else if (st === 'drop2') {
       vy += 1600 * dt; y += vy * dt; if (y >= fy) { y = fy; land(); }
@@ -220,7 +225,7 @@
   function ripple(side, imp) {
     if (!side) return;
     var k = Math.max(0.45, Math.min(1.6, imp / 1400)), d = Math.round(S * (1.8 + 2 * k)), f = Math.round(d * 0.34);
-    var cx = side === 'l' ? x : side === 'r' ? x + S : x + S / 2, cy = side === 't' ? y : side === 'b' ? y + S : y + S / 2;
+    var cx = side === 'l' ? 0 : side === 'r' ? vw() : x + S / 2, cy = side === 't' ? 0 : side === 'b' ? floorY() + S + EDGE : y + S / 2;
     var v = side === 'l' || side === 'r', w = v ? f : d, h = v ? d : f;
 
     if(imp>540 && Element.prototype.animate){
@@ -243,9 +248,9 @@
     document.body.appendChild(r); setTimeout(function () { r.remove(); }, 1100);
   }
   function dizzy() {
-    unspin(); st = 'dizzy'; cls('is-top', 0); settle(); retrig('is-squash');
+    unspin(); st = 'dizzy'; settle(); retrig('is-squash');
     setTimeout(function () {
-      if (st !== 'dizzy') return; cls('no-face', 0); setMood('dizzy'); cls('is-dizzy', 1); talk('Oh, I\'m Dizzy!', 2400);
+      if (st !== 'dizzy') return; setMood('dizzy'); cls('is-dizzy', 1); talk('Oh, I\'m Dizzy!', 2400);
       setTimeout(function () { if (st !== 'dizzy') return; cls('is-dizzy', 0); setMood('happy'); retrig('is-hop'); st = 'pause'; until = Date.now() + 1200; }, 2600);
     }, 250);
   }
@@ -293,7 +298,7 @@
     }
     var tN = drag.hist[drag.hist.length - 1][0]; while (drag.hist.length > 2 && tN - drag.hist[0][0] > 150) drag.hist.shift();
     var h0 = drag.hist[Math.max(0, drag.hist.length - 3)], h1 = drag.hist[drag.hist.length - 1], v = (h1[1] - h0[1]) / Math.max(8, h1[0] - h0[0]) * 1000;
-    x = Math.max(0, Math.min(vw() - S, e.clientX - drag.dx)); y = Math.max(TOP, Math.min(floorY(), e.clientY - drag.dy));
+    x = clamp(e.clientX - drag.dx, EDGE, vw() - S - EDGE); y = Math.max(EDGE, Math.min(floorY(), e.clientY - drag.dy));
     flip.style.setProperty('--sway', Math.max(-28, Math.min(28, -v / 40)).toFixed(1) + 'deg');
   }
   function releaseSpeed(d, tUp) {
@@ -326,7 +331,7 @@
   }
 
   /* ---------- in and out of the logo ---------- */
-  function logoPoint() { var r = logoDot.getBoundingClientRect(); return { x: r.left + r.width / 2 - S / 2, y: r.top + r.height / 2 - S / 2, d: r.width }; }
+  function logoPoint() { var r = logoDot.getBoundingClientRect(); if(!r.width)r=document.querySelector('.portrait').getBoundingClientRect(); return { x: r.left + r.width / 2 - S / 2, y: r.top + r.height / 2 - S / 2, d: r.width }; }
   function goHome() {
     if (!logoDot) return; if (!EVERY_LOAD) ss.set('jm-dot-home', '1');
     cls('is-dance', 0); cls('is-sleep', 0); setMood('happy'); talk('okay, back to the logo 👋', 1500);
@@ -354,12 +359,12 @@
     R.classList.add('jd-out'); cls('is-top', 1); st = 'drop'; born = performance.now(); setMood('idle');
     place(); last = performance.now(); raf = requestAnimationFrame(tick);
     document.addEventListener('visibilitychange', function () { if (document.hidden) cancelAnimationFrame(raf); else if (el.isConnected && st !== 'off') { last = performance.now(); raf = requestAnimationFrame(tick); } });
-    addEventListener('resize', function () { x = Math.max(4, Math.min(vw() - S - 4, x)); if (st === 'pause' || st === 'sleep' || st === 'dance') y = floorY(); if (st === 'roll') tx = Math.max(12, Math.min(vw() - S - 12, tx)); });
+    addEventListener('resize', function () { x = clamp(x, EDGE, vw() - S - EDGE); if (st === 'pause' || st === 'sleep' || st === 'dance') y = floorY(); if (st === 'roll') tx = Math.max(12, Math.min(vw() - S - 12, tx)); });
     addEventListener('pageshow', function (e) { if (e.persisted && (st === 'gone' || st === 'leave')) { st = 'off'; cancelAnimationFrame(raf); el.remove(); R.classList.remove('jd-out'); } });
   }
   /* wait for the opening animation (home page) to finish, then a while longer */
   (function wait() {
-    if (document.getElementById('jm-gate') || R.classList.contains('gate-on')) return setTimeout(wait, 300);
-    setTimeout(start, DELAY);
+    if (document.querySelector('#arrival:not([hidden])') || R.classList.contains('gate-on')) return setTimeout(wait, 300);
+    setTimeout(function launch(){if(document.querySelector("#arrival:not([hidden])"))return setTimeout(launch,500);start()}, DELAY);
   })();
 })();

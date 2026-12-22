@@ -1,0 +1,27 @@
+html .navbar .nav-logo .portrait{width:46px;height:46px;object-fit:contain}
+html .navbar .nav-logo .dotletter{position:relative;font:inherit;display:inline-block}
+html .navbar .nav-logo .dotletter svg{position:absolute;width:.269em;height:.269em;bottom:.59em;left:50%;transform:translateX(-50%)}
+#arrival{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;background:#fcf8ed;cursor:pointer}
+@media(min-width:721px) and (max-width:1099px){html .navbar .nav-logo>span{display:inline;font-size:15px}html .navbar .nav-logo{gap:5px}html .navbar .nav-right{margin-left:10px}html .navbar .nav-links{gap:10px}}
+@media(prefers-reduced-motion:reduce){#arrival{display:none}}
+#arrival[hidden]{display:none!important}
+html .navbar .nav-logo .dotletter svg,#arrival .dotletter svg{
+ position:absolute;left:50%;bottom:.565em;width:.345em;height:.345em;transform:translateX(-50%);overflow:visible
+}
+html.jd-out .navbar .dotletter svg{visibility:hidden}
+html.landing .navbar .nav-logo{visibility:hidden}
+html.landing .jd{visibility:hidden}
+#arrival{background:#fcf8ed;touch-action:manipulation}
+#arrival .signature{display:flex;align-items:center;white-space:nowrap;line-height:normal;color:var(--ink);will-change:transform;transform-origin:center}
+#arrival .dotletter{display:inline-block;position:relative;font:inherit}
+#arrival .portrait{width:46px;height:46px;object-fit:contain}
+#arrival .signature>span{display:inline-block}
+#arrival .bead{position:fixed;pointer-events:none;overflow:visible;transform-origin:center}
+.dotletter .pin{display:inline-block;vertical-align:baseline;position:relative;width:0;height:0;font:inherit}
+html .navbar .nav-logo .dotletter .pin svg,#arrival .dotletter .pin svg{bottom:.585em;left:.12em;width:.31em;height:.31em;max-width:none}
+#arrival .signature{isolation:isolate}
+#arrival .strip{position:absolute;inset:-9px -15px;background:#fffcf4;box-shadow:0 3px 9px #6c452632;z-index:-1;border-radius:2px}
+#arrival .glyph{display:inline-block;white-space:pre}
+#arrival .sprite{position:absolute;width:46px;height:46px;left:0;top:50%;margin-top:-23px}
+#arrival{overflow:hidden}#arrival .signature{z-index:1}#arrival .bead{z-index:2}
+html.gate-skip #arrival{display:none}
