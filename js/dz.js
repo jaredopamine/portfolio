@@ -61,7 +61,7 @@
   root.innerHTML = '<div class="ch">' +
     '<div class="ch-banner dance-stage" aria-hidden="true"></div>' +
     '<div class="ch-head"><div class="ch-av">' + ME + '</div><div class="ch-hm"><h4>Dance Archive</h4>' +
-    '<p class="ch-stats"><b>Jared Martinez</b> · ' + plural(teams.length, 'playlist') + ' · ' + plural(NV, 'video') + ' · ' + plural(all.length - NV, 'photo') + '</p><p class="ch-bio">' + esc(BIO) + '</p></div></div>' +
+    '<p class="ch-stats"><b>Jared Martinez</b></p><p class="ch-bio">' + esc(BIO) + '</p></div></div>' +
     '<div class="ch-tabs" role="tablist" aria-label="Playlists">' + tabs + '</div><div class="ch-body" role="tabpanel"></div></div>';
   var body = root.querySelector('.ch-body');
 

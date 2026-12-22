@@ -127,3 +127,41 @@ html body .jd .jd-face .s {stroke:#522916;stroke-width:1.55}
 .carton img{filter:none!important}
 .carton{filter:drop-shadow(0 9px 7px #100d092f)}
 .bio-flip .carton{filter:drop-shadow(0 16px 10px #63381824)}
+/* Experience rows: bigger logo, company on top, role below in gray, dates on the right */
+.x-rows .x-row{grid-template-columns:52px minmax(0,1fr) auto;gap:24px;padding-block:24px}
+.x-rows .x-img{width:52px;height:52px}
+.x-rows .x-name{display:flex;flex-direction:column;gap:5px;font-size:17px;line-height:1.35}
+.x-rows .x-name b{font-size:21px;font-weight:500;color:var(--ink);letter-spacing:-.005em}
+.x-rows .x-role{color:var(--ink-soft)}
+.x-rows .x-date{font-size:16px;color:var(--ink-soft);opacity:.82}
+@media(max-width:720px){.x-rows .x-row{grid-template-columns:44px minmax(0,1fr) auto;gap:16px;padding-block:20px}.x-rows .x-img{width:44px;height:44px}.x-rows .x-name{font-size:15.5px}.x-rows .x-name b{font-size:18px}.x-rows .x-date{font-size:14px}}
+@media(max-width:520px){.x-rows .x-row{grid-template-columns:44px minmax(0,1fr);row-gap:6px}.x-rows .x-date{grid-column:2;text-align:left;font-size:14px}}
+
+/* Blind Boxes panel: room above the top shelf so a lifted figure isn't clipped, full content width like the other sections, more air between figures */
+.cmo #cm-blind .bb{padding-top:22px;margin-top:0}
+.cmo #cm-blind .personal-shelf .bb-in{max-width:none;margin-inline:0}
+.cmo #cm-blind .bb-row{gap:5%;padding-inline:2%}
+@media(max-width:700px){.cmo #cm-blind .bb-row{gap:4%;padding-inline:2%}}
+/* "What's a blind box?" sits above the shelf as a labelled pill instead of a loose icon */
+#cm-blind .box-term{position:relative;top:auto;left:auto;display:inline-block;margin:0 0 4px 2%;white-space:nowrap}
+#cm-blind #what{display:inline-flex;align-items:center;gap:8px;width:auto;height:auto;margin:0;padding:6px 14px 6px 7px;border:1px solid #dcc4a6;border-radius:999px;background:#fff8ec;color:#6a4a33;font:600 13.5px/1 Figtree,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+#cm-blind #what .bt-i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#f1dcbd;color:#774a30;font:italic 600 13px/1 Georgia,serif}
+#cm-blind #what:hover,#cm-blind #what[aria-expanded=true]{background:#f7e8d0;border-color:#c9a985}
+#cm-blind #definition{top:calc(100% + 8px);left:0}
+html.jm-dark #cm-blind #what{background:#2f2a24;border-color:#5a4a3a;color:#f0e2cf}
+html.jm-dark #cm-blind #what .bt-i{background:#4a3a2b;color:#f3dfc2}
+@media(max-width:700px){#cm-blind .box-term{margin-left:0}#cm-blind #what{font-size:12.5px;padding:5px 12px 5px 6px}#cm-blind #what .bt-i{width:18px;height:18px;font-size:12px}}
+
+/* Pokémon binder sits in the middle of the screen, top to bottom, whatever the screen size */
+.cmo-main:has(#cm-pokemon:not([hidden])){display:flex;flex-direction:column}
+.cmo-main:has(#cm-pokemon:not([hidden])) .cmo-body{margin-block:auto;width:100%;box-sizing:border-box}
+/* Pastel Mickey reads too large next to the others */
+.cmo #cm-blind .bb-fig[src*="blind/10."]{height:80%}
+.cmo-main:has(#cm-pokemon:not([hidden])) .cmo-body{padding-block:40px}
+@media(max-width:700px){.cmo-main:has(#cm-pokemon:not([hidden])) .cmo-body{padding-block:16px}}
+.cmo-main:has(#cm-pokemon:not([hidden])) #cm-pokemon .bnd{margin-top:0}
+/* Footer base line: same type as the footer links above it, not a monospace label */
+.footer .ft-base{font-family:inherit;font-size:14px;font-weight:500;line-height:1.4;letter-spacing:-.005em;text-transform:none}
+.footer .ft-top{font-weight:600}
+/* phones: leave room under the footer so the Ask Jared bar never sits on top of Back to Top */
+@media(max-width:560px){.footer .ft-inner{padding-bottom:calc(92px + env(safe-area-inset-bottom))}}

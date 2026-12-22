@@ -52,11 +52,7 @@
   }
   function insert(i) {
     return (
-      '<div class="jm-insert"><small>№ 0' +
-      (i + 1) +
-      "　 ·　 " +
-      projects[i] +
-      "</small><h2>" +
+      '<div class="jm-insert"><h2>' +
       names[i] +
       "</h2><p>" +
       notes[i] +
@@ -105,16 +101,14 @@
         (unlocked
           ? reveal(i) + insert(i)
           : image(i) +
-            '<div class="jm-insert"><small>№ 0' +
-            (i + 1) +
-            "</small><h2>" +
+            '<div class="jm-insert"><h2>' +
             projects[i] +
             "</h2><p>" +
             summary[i] +
             '</p><div class="stamp">' +
             (i === 2
-              ? "Sealed · Case study in progress"
-              : i===3 ? "Look behind the photo." : "Open the box at the end of the case study.") +
+              ? "Case study coming soon"
+              : i===3 ? "Look behind the photo" : "Open the box at the end of the case study") +
             "</div></div>") +
         "</div>";
       const panel = modal.firstChild,
@@ -124,16 +118,16 @@
           "Collected · " + date(unlocked);
         info.insertAdjacentHTML(
           "beforeend",
-          '<button class="again">Unbox again</button>',
+          '<button class="again">Unbox Again</button>',
         );
         info.querySelector("button").onclick = () => replay(panel);
       }
       if (i < 2)
         info.insertAdjacentHTML(
           "beforeend",
-          '<a href="work/' + links[i] + '.html">Read case study ↗</a>',
+          '<a class="jm-cta" href="work/' + links[i] + '.html">Read Case Study <span aria-hidden="true">→</span></a>',
         );
-      if(i===3)info.insertAdjacentHTML('beforeend','<a href="about.html">Visit About ↗</a>')
+      if(i===3)info.insertAdjacentHTML('beforeend','<a class="jm-cta" href="about.html">Visit About <span aria-hidden="true">→</span></a>')
       modal.showModal();
     }
     function update() {
@@ -150,9 +144,9 @@
             "　/　" +
             p +
             "</small><strong>" +
-            (s ? names[i] : i === 2 ? "Secret edition" : "Uncollected") +
-            "</strong><span>" +
-            (s ? date(s) : i === 2 ? "In progress" : "How to collect ↗") +
+            (s ? names[i] : "Uncollected") +
+            "</strong><span" + (s || i === 2 ? ">" : ' class="jm-how">') +
+            (s ? date(s) : i === 2 ? "In progress" : "How to Collect") +
             "</span></button>"
           );
         })
@@ -173,13 +167,9 @@
   end.dataset.project = links[i];
   end.innerHTML =
     reveal(i) +
-    '<div class="jm-insert prompt"><small>№ 0' +
-    (i + 1) +
-    "　 ·　 " +
-    projects[i] +
-    "</small><h2>" +
+    '<div class="jm-insert prompt"><h2>' +
     (i ? "Why a red thread?" : "Why a folded map?") +
-    '</h2><button class="open-jm" type="button">Open blind box ✦</button></div>';
+    '</h2><button class="open-jm" type="button">Open blind box</button></div>';
   target.before(end);
   const spot = end.querySelector(".jm-reveal");
 

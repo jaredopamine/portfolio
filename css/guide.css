@@ -85,3 +85,10 @@
 @keyframes mg-drop-m{to{opacity:0;transform:translateY(36px)}}
 @media(prefers-reduced-motion:reduce){#mini-guide.mg-leaving dialog[open]{animation:none!important}}
 @media(max-width:560px){#mini-guide[data-btn=bar] .mg-open{width:264px}#mini-guide[data-btn=bar] .mg-open-h{font-size:15px}}
+/* Smaller photos and link cards, so an answer stays mostly text */
+#mini-guide .mg-pic{width:200px;max-width:70%;aspect-ratio:16/10;max-height:none;border-radius:12px;margin:0 0 10px}
+#mini-guide .mg-card{gap:10px;padding:6px 10px 6px 6px;border-radius:13px;max-width:300px;margin:0 0 10px}
+#mini-guide .mg-thumb{width:36px;height:36px;border-radius:9px;font-size:12.5px}
+#mini-guide .mg-card-t b{font-size:14px}
+#mini-guide .mg-card-t small{font-size:12px}
+#mini-guide .mg-go{width:26px;height:26px;font-size:14px}

@@ -720,3 +720,25 @@
     min-height: 440px;
   }
 }
+
+/* Shelf collector card: one typeface, fewer lines, real buttons */
+.jm-dialog .jm-insert{display:grid;grid-template-columns:auto auto 1fr;justify-items:start;align-items:center;column-gap:10px}
+.jm-dialog .jm-insert>:not(.again):not(.jm-cta){grid-column:1/-1}
+.jm-dialog .jm-insert h2{font:700 clamp(30px,3.2vw,42px)/1.05 Figtree,sans-serif;letter-spacing:-.03em;margin:0 0 12px;color:#3a2a20}
+.jm-dialog .jm-insert p{font:400 16.5px/1.55 Figtree,sans-serif;margin:0 0 18px;color:#4c3c31}
+.jm-dialog .stamp{border:0;margin:0 0 24px;padding:7px 13px;border-radius:999px;background:#efe0c9;color:#6a4a33;font:600 13px/1.2 Figtree,sans-serif;letter-spacing:0;text-transform:none}
+.jm-dialog .jm-cta,.jm-dialog .again{display:inline-flex;align-items:center;gap:8px;margin:0;padding:12px 20px;border-radius:999px;font:600 15px/1 Figtree,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s}
+.jm-dialog .jm-cta{background:#352b20;color:#fff;border:1px solid #352b20}
+.jm-dialog .jm-cta:hover{background:#4a3a2b}
+.jm-dialog .jm-cta span{transition:transform .2s}
+.jm-dialog .jm-cta:hover span{transform:translateX(3px)}
+.jm-dialog .again{background:transparent;color:#352b20;border:1px solid #352b2045}
+.jm-dialog .again:hover{border-color:#352b20}
+@media(max-width:560px){.jm-dialog .jm-insert{grid-template-columns:1fr;row-gap:10px}.jm-dialog .jm-cta,.jm-dialog .again{justify-content:center;width:100%}}
+
+/* Shelf: How to Collect reads as a small button that matches the site's pills */
+#collection .jm-shelf button .jm-how{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:7px 14px;border:1px solid #352b2038;border-radius:999px;font:600 13px/1 Figtree,sans-serif;color:#4a3a2b;background:#fffaf0;transition:background .2s,border-color .2s,color .2s}
+#collection .jm-shelf button .jm-how:after{content:"\2192";transition:transform .2s}
+#collection .jm-shelf button:is(:hover,:focus-visible) .jm-how{background:#352b20;border-color:#352b20;color:#fff}
+#collection .jm-shelf button:is(:hover,:focus-visible) .jm-how:after{transform:translateX(2px)}
+@media(max-width:700px){#collection .jm-shelf button .jm-how{padding:6px 10px;font-size:11.5px;gap:4px}}

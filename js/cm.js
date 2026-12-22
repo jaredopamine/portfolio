@@ -47,10 +47,18 @@
   function dealGhost(j, r, rad) {
     var g = items[j].cloneNode(true), cap = tiles[j].querySelector('.cm-cap');
     g.classList.add('cmo-ghost'); g.setAttribute('aria-hidden', 'true'); g.tabIndex = -1; g.removeAttribute('aria-current');
-    if (cap) g.appendChild(cap.cloneNode(true));
+    if (cap) { /* the caption keeps the page tile's own dark band, so it fades with the caption instead of popping in at the end */
+      var cc = cap.cloneNode(true), cs = getComputedStyle(cap);
+      ['backgroundImage', 'backgroundColor', 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft', 'top', 'right', 'bottom', 'left', 'textShadow'].forEach(function (k) { cc.style[k] = cs[k]; });
+      g.appendChild(cc);
+    }
     /* both shadings as real layers (the rail's starts higher up the card than the page tile's), so they can blend into each other in flight */
     var img0 = g.querySelector('img'), sr = document.createElement('span'), stl = document.createElement('span');
     sr.className = 'cmo-gs cmo-gs-r'; stl.className = 'cmo-gs cmo-gs-t'; img0.after(sr, stl);
+    /* copy the exact shading the real rail card and page tile use, so the hand-off at either end doesn't change how dark they look */
+    var gr = getComputedStyle(items[j], '::after').backgroundImage, gt = getComputedStyle(tiles[j], '::after').backgroundImage;
+    if (gr && gr !== 'none') sr.style.backgroundImage = gr;
+    if (gt && gt !== 'none') stl.style.backgroundImage = gt;
     Object.assign(g.style, box(r)); g.style.borderRadius = rad; document.body.appendChild(g); ghosts.push(g);
     var rc = g.querySelector('.cmo-rc');
     return { el: g, img: img0, rc: rc, cap: g.querySelector('.cm-cap'), sr: sr, st: stl, rcOp: rc ? +getComputedStyle(rc).opacity : 1 };
@@ -71,7 +79,11 @@
   function radius(el) { return getComputedStyle(el).borderRadius; }
   function nudge() { window.dispatchEvent(new Event('resize')); }
   function full() { return { left: 0, top: 0, width: innerWidth, height: innerHeight }; }
-  function bgColor() { return document.documentElement.classList.contains('jm-dark') ? '18,18,20' : '255,255,255'; }
+  function bgColor() { /* the layer's real background, so the fade ends on exactly the colour it settles on */
+    var c = card.style.backgroundColor; card.style.backgroundColor = '';
+    var m = getComputedStyle(card).backgroundColor.match(/[\d.]+/g); card.style.backgroundColor = c;
+    return m && m.length >= 3 ? m.slice(0, 3).join(',') : (document.documentElement.classList.contains('jm-dark') ? '18,18,20' : '255,255,255');
+  }
   // everything on the page behind the layer (used by Push)
   function pageEls() { return [].filter.call(document.body.children, function (n) { return n !== L && n.tagName !== 'SCRIPT' && !n.classList.contains('cmo-ghost') && getComputedStyle(n).display !== 'none'; }); }
 
