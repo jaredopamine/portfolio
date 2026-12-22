@@ -14,7 +14,7 @@
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
   <link rel="stylesheet" href="../css/theme-toggle.css">
 <link rel="stylesheet" href="../css/studio.css?v=13">
-<link rel="stylesheet" href="../css/editions.css"><link rel="stylesheet" href="../css/details.css?v=32"><script defer src="../js/details.js?v=14"></script><link rel="stylesheet" href="../identity.css?v=16"></head>
+<link rel="stylesheet" href="../css/editions.css"><link rel="stylesheet" href="../css/details.css?v=32"><script defer src="../js/details.js?v=14"></script><link rel="stylesheet" href="../identity.css?v=16"><style>img.summary-head,img.tcs-ask-av{filter:brightness(0);background:transparent;object-fit:contain;flex:none}html.jm-dark img.summary-head,html.jm-dark img.tcs-ask-av{filter:brightness(0) invert(1)}</style></head>
 <body id="top">
 
 <body id="top">
@@ -38,7 +38,7 @@
           <button type="button" role="radio" aria-checked="true" data-mode="full">Full</button>
           <button type="button" role="radio" aria-checked="false" data-mode="tldr">TL;DR</button>
         </div>
-        <button class="tcs-ask-m" type="button" data-ask-open aria-controls="tcs-ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17h-8l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z"/><path d="M8.5 11.25h.01M12 11.25h.01M15.5 11.25h.01"/></svg>AI Summarize</button>
+        <button class="tcs-ask-m" type="button" data-ask-open aria-controls="tcs-ask"><img class="summary-head" src="../Brown-tight.png" width="21" height="21" alt="">AI Summarize</button>
         <nav class="tcs-toc" aria-label="Sections">
           <a href="#overview">Overview</a>
           <a href="#challenge">Challenge</a>
@@ -54,7 +54,7 @@
           <a href="#reflection" data-full>Reflection</a>
         </nav>
         <div class="tcs-tools">
-          <button type="button" data-ask-open aria-controls="tcs-ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17h-8l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z"/><path d="M8.5 11.25h.01M12 11.25h.01M15.5 11.25h.01"/></svg>AI Summarize</button>
+          <button type="button" data-ask-open aria-controls="tcs-ask"><img class="summary-head" src="../Brown-tight.png" width="21" height="21" alt="">AI Summarize</button>
           <button type="button" data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><span>Copy Link</span></button>
         </div>
       </div>
@@ -290,7 +290,7 @@
     <!-- ═══ AI SUMMARIZE PANEL ═══ -->
     <div class="tcs-ask" id="tcs-ask" role="complementary" aria-labelledby="tcs-ask-id" hidden>
       <div class="tcs-ask-top">
-        <span class="tcs-ask-id" id="tcs-ask-id"><img class="tcs-ask-av" src="../assets/img/guide.webp" alt="" width="24" height="24"><b>Ask <em>Jared</em></b></span>
+        <span class="tcs-ask-id" id="tcs-ask-id"><img class="tcs-ask-av" src="../Brown-tight.png" alt="" width="24" height="24"><b>Ask <em>Jared</em></b></span>
         <button type="button" data-ask-reset aria-label="New chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.5H6.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V13"/><path d="M17.6 3.9a1.9 1.9 0 0 1 2.7 2.7L12.5 14.4l-3.4.7.7-3.4z"/></svg></button>
         <button type="button" data-ask-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>

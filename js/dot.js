@@ -6,7 +6,7 @@
   try { sessionStorage.setItem('jm-gate-seen', '1'); } catch (e) {}   /* the logo gate plays once per visit */
   /* Launch once per visit. */
   var EVERY_LOAD = false;
-  var DELAY = 5500;
+  var DELAY = 3 * 60 * 1000;
 
   if (!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   /* arriving on a case study after the ball rolled off: tell the page transition which way it went */
@@ -351,7 +351,7 @@
   function start() {
     if (!logoDot) return;
     if (!EVERY_LOAD) { if (ss.get('jm-dot-home')) return; ss.set('jm-dot-seen', '1'); }
-    document.body.appendChild(el);
+    lastAct = Date.now(); document.body.appendChild(el);
     flip = el.querySelector('.jd-flip'); say = el.querySelector('.jd-say'); face = el.querySelector('.jd-face'); roll = el.querySelector('.jd-roll');
     el.addEventListener('pointerdown', down); el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
     el.addEventListener('dragstart', function (e) { e.preventDefault(); });
@@ -362,9 +362,22 @@
     addEventListener('resize', function () { x = clamp(x, EDGE, vw() - S - EDGE); if (st === 'pause' || st === 'sleep' || st === 'dance') y = floorY(); if (st === 'roll') tx = Math.max(12, Math.min(vw() - S - 12, tx)); });
     addEventListener('pageshow', function (e) { if (e.persisted && (st === 'gone' || st === 'leave')) { st = 'off'; cancelAnimationFrame(raf); el.remove(); R.classList.remove('jd-out'); } });
   }
-  /* wait for the opening animation (home page) to finish, then a while longer */
+  // Count only uninterrupted idle time in a visible tab after the intro.
+  var idleTimer, events = ['pointermove','pointerdown','pointerup','scroll','keydown','touchstart','touchmove','wheel','click','focus','pageshow'];
+  function arm() {
+    clearTimeout(idleTimer);
+    if (!document.hidden) idleTimer = setTimeout(launch, DELAY);
+  }
+  function launch() {
+    if (document.hidden) return;
+    events.forEach(function (type) { window.removeEventListener(type, arm, true); });
+    document.removeEventListener('visibilitychange', arm);
+    start();
+  }
   (function wait() {
     if (document.querySelector('#arrival:not([hidden])') || R.classList.contains('gate-on')) return setTimeout(wait, 300);
-    setTimeout(function launch(){if(document.querySelector("#arrival:not([hidden])"))return setTimeout(launch,500);start()}, DELAY);
+    events.forEach(function (type) { window.addEventListener(type, arm, {capture:true, passive:true}); });
+    document.addEventListener('visibilitychange', arm);
+    arm();
   })();
 })();
