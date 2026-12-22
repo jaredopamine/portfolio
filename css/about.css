@@ -49,7 +49,7 @@
 /* ABOUT v2: personal intro + polaroid, experience rows, communities (Leif/Claire-style) */
 .x-hero{position:relative;padding:clamp(120px,14vw,160px) 0 0}
 .x-hero .orb.o1{width:420px;height:420px;right:-120px;top:60px;opacity:.35}
-.x-title{position:relative;font-size:clamp(40px,5vw,64px);font-weight:500;letter-spacing:-.035em;line-height:1.05}
+.x-title{position:relative;font-size:clamp(44px,7vw,96px);font-weight:700;letter-spacing:-.035em;line-height:1.05}
 .x-intro{position:relative;margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:start}
 .x-copy{max-width:36em}
 .x-copy p{font-size:17px;line-height:1.65;color:var(--ink-soft)}

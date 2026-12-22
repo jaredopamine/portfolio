@@ -130,3 +130,5 @@
 
 .hero-sub strong,.hero-seek strong{color:var(--ink);font-weight:600}
 .hero-seek{margin-top:14px;max-width:34em;font-size:clamp(16px,1.35vw,19px);line-height:1.5;color:var(--ink-soft)}
+/* page headings share Keepsakes' bold weight */
+.hero h1{font-weight:700}
