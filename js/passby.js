@@ -180,7 +180,7 @@
   };
   var TOOLS = [['pick', 'Select', 'V'], ['hand', 'Hand', 'H'], ['pen', 'Pen', 'P'], ['note', 'Sticky Note', 'S'], ['erase', 'Eraser', 'E']];
   root.innerHTML =
-    '<div class="db-top"><div class="db-file">' + I.file + '<span class="db-path"><span class="db-root">Jared’s Portfolio <i>/</i> </span><b>Doodle Board</b></span><span class="db-live local">This Browser</span></div>' +
+    '<div class="db-top"><div class="db-file">' + I.file + '<span class="db-path"><b>Doodle Board</b></span><span class="db-live local">This Browser</span></div>' +
     '<div class="db-right"><div class="db-avs" aria-label="People on this board"></div>' +
     '<button type="button" class="db-me" aria-haspopup="dialog" aria-expanded="false"><span class="db-av"></span><span></span></button>' +
     '<button type="button" class="db-listbtn" aria-expanded="false">List</button>' +
@@ -896,7 +896,19 @@
     if (k === 'Enter' && sel && byKey[sel] && byKey[sel].own && byKey[sel].e.k === 'n') { e.preventDefault(); editNote(byKey[sel], false); }
   });
   root.addEventListener('keyup', function (e) { if (e.key === ' ') { space = false; root.classList.remove('spacey'); } });
-  view.addEventListener('blur', function () { space = false; root.classList.remove('spacey'); });
+  /* Hold Space to grab and move the board, like FigJam, wherever focus is on the page (a tool button, the page itself),
+     except while typing in a note or the name field. Stopping the default also keeps Space from pressing a focused button. */
+  function typing(t) { return t && t.closest && t.closest('input,textarea,select,[contenteditable="true"]'); }
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== ' ' || e.metaKey || e.ctrlKey || e.altKey || typing(e.target)) return;
+    e.preventDefault();
+    if (!space) { space = true; root.classList.add('spacey'); }
+  }, true);
+  document.addEventListener('keyup', function (e) {
+    if (e.key !== ' ' || typing(e.target)) return;
+    e.preventDefault(); space = false; root.classList.remove('spacey');
+  }, true);
+  window.addEventListener('blur', function () { space = false; root.classList.remove('spacey'); });
 
   // ---------- chrome events
   tools.addEventListener('click', function (e) {

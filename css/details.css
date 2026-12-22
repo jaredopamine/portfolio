@@ -165,3 +165,11 @@ html.jm-dark #cm-blind #what .bt-i{background:#4a3a2b;color:#f3dfc2}
 .footer .ft-top{font-weight:600}
 /* phones: leave room under the footer so the Ask Jared bar never sits on top of Back to Top */
 @media(max-width:560px){.footer .ft-inner{padding-bottom:calc(92px + env(safe-area-inset-bottom))}}
+/* AI Summarize open on wide screens: the nav gets narrower, so the links sit between the logo and the button and tighten up instead of running into them */
+@media(min-width:1100px){
+  html.tcs-push .navbar .nav-right{flex:1;min-width:0;justify-content:flex-end}
+  html.tcs-push .navbar .nav-links{position:static;transform:none;margin:0 auto;padding:0 16px;gap:clamp(18px,calc((100vw - 1380px) / 4 + 18px),56px)}
+  html.tcs-push .navbar .nav-link{font-size:14px;white-space:nowrap}
+}
+@media(min-width:1100px) and (max-width:1499px){html.tcs-push .navbar .nav-logo span{display:none}}
+@media(min-width:1100px) and (max-width:1239px){html.tcs-push .navbar{padding-left:32px;padding-right:32px}html.tcs-push .navbar .nav-links{gap:16px;padding:0 10px}html.tcs-push .navbar .nav-link{font-size:13px;letter-spacing:.07em}}
