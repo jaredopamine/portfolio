@@ -133,7 +133,7 @@ html body .jd .jd-face .s {stroke:#522916;stroke-width:1.55}
 .x-rows .x-name{display:flex;flex-direction:column;gap:5px;font-size:17px;line-height:1.35}
 .x-rows .x-name b{font-size:21px;font-weight:500;color:var(--ink);letter-spacing:-.005em}
 .x-rows .x-role{color:var(--ink-soft)}
-.x-rows .x-date{font-size:16px;color:var(--ink-soft);opacity:.82}
+.x-rows .x-date{font-size:16px;color:var(--ink-soft)}
 @media(max-width:720px){.x-rows .x-row{grid-template-columns:44px minmax(0,1fr) auto;gap:16px;padding-block:20px}.x-rows .x-img{width:44px;height:44px}.x-rows .x-name{font-size:15.5px}.x-rows .x-name b{font-size:18px}.x-rows .x-date{font-size:14px}}
 @media(max-width:520px){.x-rows .x-row{grid-template-columns:44px minmax(0,1fr);row-gap:6px}.x-rows .x-date{grid-column:2;text-align:left;font-size:14px}}
 
@@ -183,3 +183,5 @@ html.jm-dark #cm-blind #what .bt-i{background:#4a3a2b;color:#f3dfc2}
 .tcs-ask-id b{font-weight:600}
 /* the Ask Jared bar sits bottom-right on wider screens: keep the footer's Back to Top above it */
 @media(min-width:561px){body:has(#mini-guide) .footer .ft-inner{padding-bottom:calc(88px + env(safe-area-inset-bottom))}}
+/* phones get a lighter Triceratops hero (the full one is 1800px wide) */
+@media(max-width:700px){.case-hero .work-still[style*="tri-hero.webp"]{background-image:url(../assets/img/tri-hero-1280.webp)!important}}

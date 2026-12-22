@@ -13,7 +13,7 @@
     '" alt="' +
     (figure ? projects[i] : "Keepsakes") +
     (figure ? " collectible figure" : " blind box") +
-    '">';
+    '" loading="lazy" decoding="async">';
   const read = (i) => {
     try {
       return localStorage.getItem(key(i));

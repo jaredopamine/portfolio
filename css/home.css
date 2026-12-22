@@ -132,3 +132,6 @@
 .hero-seek{margin-top:14px;max-width:34em;font-size:clamp(16px,1.35vw,19px);line-height:1.5;color:var(--ink-soft)}
 /* page headings share Keepsakes' bold weight */
 .hero h1{font-weight:700}
+/* what I'm looking for: one line under the role, centered like it */
+.hero .hero-seek{margin:12px auto 0;max-width:48em;text-wrap:balance}
+.hero-seek .seek-where{white-space:nowrap}

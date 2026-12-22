@@ -181,7 +181,7 @@
   var TOOLS = [['pick', 'Select', 'V'], ['hand', 'Hand', 'H'], ['pen', 'Pen', 'P'], ['note', 'Sticky Note', 'S'], ['erase', 'Eraser', 'E']];
   root.innerHTML =
     '<div class="db-top"><div class="db-file">' + I.file + '<span class="db-path"><b>Doodle Board</b></span><span class="db-live local">This Browser</span></div>' +
-    '<div class="db-right"><div class="db-avs" aria-label="People on this board"></div>' +
+    '<div class="db-right"><div class="db-avs" role="group" aria-label="People on this board"></div>' +
     '<button type="button" class="db-me" aria-haspopup="dialog" aria-expanded="false"><span class="db-av"></span><span></span></button>' +
     '<button type="button" class="db-listbtn" aria-expanded="false">List</button>' +
     '<button type="button" class="db-tour">' + I.play + 'Tour</button></div>' +
