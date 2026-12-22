@@ -258,7 +258,10 @@
     if (!drag) return;
     if (!drag.moved && tool === 'move' && e.type === 'pointerup') {
       var el = drag.target.closest('.fc-item, .fc-sec');
-      select(el ? itemFor(el.dataset.i) : null);
+      /* clicking a frame zooms in on it, like picking it in the layers list;
+         clicking empty canvas while something is selected zooms back out to the whole page */
+      if (el) select(itemFor(el.dataset.i), true);
+      else { var had = !!sel; select(null); if (had) fit(true); }
     }
     drag = null; root.classList.remove('is-drag');
   }
