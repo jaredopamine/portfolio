@@ -50,8 +50,15 @@
 }
 .jm-prize {
   color: var(--pc-ink);
-  font: 500 14px Figtree;
+  font: 600 15px Figtree;
   margin: 14px 0 0;
+}
+/* the award's star in a warm gold, with a faint glow, so it catches the eye against the plum card */
+.jm-prize-star {
+  display: inline-block;
+  color: #f4c55b;
+  font-size: 1.12em;
+  text-shadow: 0 0 10px rgba(244, 197, 91, 0.45);
 }
 #collection {
   margin: 96px 0 50px;

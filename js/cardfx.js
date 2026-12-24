@@ -14,6 +14,13 @@
       glimpse.classList.add("hd-glimpse");
       glimpse.alt = "";
       base.after(glimpse);
+      // a cut-out of the figure in the card's own colour, behind it, so the hover pixels don't show through the see-through silhouette
+      const knock = document.createElement("span");
+      knock.className = "hd-knock";
+      knock.setAttribute("aria-hidden", "true");
+      const url = 'url("' + base.getAttribute("src") + '")';
+      knock.style.webkitMaskImage = knock.style.maskImage = url;
+      base.before(knock);
     }
     let frame = 0,
       event;

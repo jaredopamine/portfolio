@@ -679,6 +679,9 @@ html.jm-dark .fc-nb{background:#e9cf6c}
 .fc.is-present .fc-item{outline:0}
 .fc-frame{transition:opacity .45s}
 .fc.is-present .fc-frame:not(.is-cur){opacity:0;pointer-events:none}
+/* presenting: the real mouse shows over the black, and nothing hidden in it can be clicked or hovered */
+.fc.is-present .fc-view,.fc.is-present .fc-view .fc-frame.is-cur,.fc.is-present .fc-view .fc-frame.is-cur *{cursor:default!important}
+.fc.is-present .fc-item:not(.is-cur),.fc.is-present .fc-sec,.fc.is-present .fc-you{pointer-events:none}
 @media(max-width:760px){.fc-body{grid-template-columns:0 minmax(0,1fr);height:520px}.fc-side{visibility:hidden}.fc-top{padding-left:12px}.fc-chat{font-size:13px}.fc-root{display:none}}
 @media (prefers-reduced-motion:reduce){.fc.in .fc-item{animation:none}.fc-cur{transition:none}}
 

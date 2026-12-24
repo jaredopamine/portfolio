@@ -30,7 +30,9 @@
       var left = rows[0].right + 28, top = rows[1].top - h + 8;
       /* measured as if the page were at the very top, so being scrolled down never pushes the note under the role line */
       var fixedNav = nav && getComputedStyle(nav).position === 'fixed';
-      var roomTop = fixedNav ? top + scrollY >= navBottom + 8 : top >= navBottom + 8;
+      /* leave room for the tape too: it sticks up 11px above the paper, and the nav's paper band would cover it */
+      var clear = navBottom + 11 + 12;
+      var roomTop = fixedNav ? top + scrollY >= clear : top >= clear;
       if (left + w <= innerWidth - 24 && roomTop) {
         wrap.style.left = (left - box.left) + 'px';
         wrap.style.top = (top - box.top) + 'px';

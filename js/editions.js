@@ -86,7 +86,7 @@
       if (has("pc-th"))
         brand.insertAdjacentHTML(
           "afterend",
-          '<div class="jm-prize">✦ Won Best Overall · Design Interactive</div>',
+          '<div class="jm-prize"><span class="jm-prize-star" aria-hidden="true">✦</span> Won Best Overall</div>',
         );
     });
     return;

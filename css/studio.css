@@ -509,11 +509,10 @@ html[data-style="paper"] .tcs-ask {
   color: #5b5145;
   letter-spacing: normal;
 }
-/* the hover texture: square pixels on a grid, with a second, fainter set in between so it reads like a screen */
+/* the hover texture: square pixels on an even grid */
 #projects .pc .cfx-grid {
   background:
-    conic-gradient(at 3px 3px, transparent 75%, rgba(var(--pc-dot), 0.6) 0) 0 0/12px 12px,
-    conic-gradient(at 3px 3px, transparent 75%, rgba(var(--pc-dot), 0.3) 0) 6px 6px/24px 24px;
+    conic-gradient(at 3px 3px, transparent 75%, rgba(var(--pc-dot), 0.6) 0) 0 0/12px 12px;
   mask-image: radial-gradient(
     circle 210px at var(--mx) var(--my),
     black,
@@ -1043,8 +1042,7 @@ main.about:has(.bio-wrap) {
   z-index: 0;
   pointer-events: none;
   background:
-    conic-gradient(at 3px 3px, transparent 75%, rgba(229, 200, 255, 0.5) 0) 0 0/12px 12px,
-    conic-gradient(at 3px 3px, transparent 75%, rgba(229, 200, 255, 0.25) 0) 6px 6px/24px 24px;
+    conic-gradient(at 3px 3px, transparent 75%, rgba(229, 200, 255, 0.5) 0) 0 0/12px 12px;
   -webkit-mask-image: radial-gradient(circle 230px at calc(var(--tx, -999px) + 100vmax) var(--ty, -999px), #000, transparent), linear-gradient(90deg, #000 calc(100vmax + 24px), #0002 calc(100vmax + 70px) calc(100vmax + 400px), #000 calc(100vmax + 470px));
   -webkit-mask-composite: source-in;
   mask-image: radial-gradient(circle 230px at calc(var(--tx, -999px) + 100vmax) var(--ty, -999px), #000, transparent), linear-gradient(90deg, #000 calc(100vmax + 24px), #0002 calc(100vmax + 70px) calc(100vmax + 400px), #000 calc(100vmax + 470px));

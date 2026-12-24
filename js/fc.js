@@ -236,8 +236,9 @@
       if (e.pointerType !== 'mouse') return;
       var r = view.getBoundingClientRect(), over = e.target.closest('.fc-tools, .fc-pnav, a, button');
       you.style.transform = 'translate(' + (e.clientX - r.left) + 'px,' + (e.clientY - r.top) + 'px)';
-      you.classList.toggle('on', !over && tool === 'move');
-      view.classList.toggle('native', !!over || tool !== 'move');
+      // presenting hides the drawn cursor, so the real one comes back
+      you.classList.toggle('on', !over && tool === 'move' && present < 0);
+      view.classList.toggle('native', !!over || tool !== 'move' || present >= 0);
     });
     view.addEventListener('pointerleave', function () { you.classList.remove('on'); });
   }
@@ -246,6 +247,7 @@
   var drag = null;
   view.addEventListener('pointerdown', function (e) {
     if (e.button !== 0 || e.target.closest('.fc-tools, .fc-pnav, a, button')) return;
+    if (present >= 0) return; // presenting: only the arrows and keys move between frames; the hidden canvas doesn't react
     drag = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y, moved: false, id: e.pointerId, target: e.target };
   });
   view.addEventListener('pointermove', function (e) {
@@ -268,6 +270,7 @@
   view.addEventListener('pointerup', endDrag); view.addEventListener('pointercancel', endDrag);
   view.addEventListener('wheel', function (e) {
     if (!(e.ctrlKey || e.metaKey)) return; // plain scrolling keeps scrolling the page
+    if (present >= 0) { e.preventDefault(); return; }
     e.preventDefault();
     var r = view.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY * 0.01), e.clientX - r.left, e.clientY - r.top, false);
   }, { passive: false });
@@ -304,7 +307,7 @@
   function exitPresent() { present = -1; root.classList.remove('is-present'); pnav.hidden = true; select(null); fit(true); }
   root.querySelector('.fc-present').addEventListener('click', function () {
     if (present >= 0) { exitPresent(); return; }
-    root.classList.add('is-present'); pnav.hidden = false; show(0); view.focus({ preventScroll: true });
+    root.classList.add('is-present'); pnav.hidden = false; view.classList.add('native'); you.classList.remove('on'); show(0); view.focus({ preventScroll: true });
   });
   pnav.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
