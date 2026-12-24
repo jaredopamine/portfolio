@@ -131,10 +131,10 @@
       if (i < 2 || i === 4)
         info.insertAdjacentHTML(
           "beforeend",
-          '<a class="jm-cta" href="work/' + links[i] + '.html">Read Case Study <span aria-hidden="true">→</span></a>',
+          '<a class="jm-cta" href="work/' + links[i] + '.html">Read Case Study <span class="jm-arrow jm-right" aria-hidden="true"></span></a>',
         );
-      if(i===3)info.insertAdjacentHTML('beforeend','<a class="jm-cta" href="about.html">Visit About <span aria-hidden="true">→</span></a>')
-      if(i===5)info.insertAdjacentHTML('beforeend','<a class="jm-cta" href="studio.html#studio-box">Visit Studio <span aria-hidden="true">→</span></a>')
+      if(i===3)info.insertAdjacentHTML('beforeend','<a class="jm-cta" href="about.html">Visit About <span class="jm-arrow jm-right" aria-hidden="true"></span></a>')
+      if(i===5)info.insertAdjacentHTML('beforeend','<a class="jm-cta" href="studio.html#studio-box">Visit Studio <span class="jm-arrow jm-right" aria-hidden="true"></span></a>')
       modal.showModal();
     }
     const firstRow = shelf.querySelector(".jm-shelf");
@@ -208,7 +208,7 @@
     info.querySelector(".stamp").textContent = stamp;
     info.insertAdjacentHTML(
       "beforeend",
-      '<button class="again" type="button">Replay</button><a href="' + root + 'shelf.html">View Collection ↗</a>',
+      '<button class="again" type="button">Replay</button><a href="' + root + 'shelf.html">View Collection <span class="jm-arrow jm-out" aria-hidden="true"></span></a>',
     );
     info.querySelector(".again").onclick = () => replay(end);
     end.classList.remove("jm-sealed");

@@ -25,3 +25,30 @@ html .navbar .nav-logo .dotletter .pin svg,#arrival .dotletter .pin svg{bottom:.
 #arrival .sprite{position:absolute;width:46px;height:46px;left:0;top:50%;margin-top:-23px}
 #arrival{overflow:hidden}#arrival .signature{z-index:1}#arrival .bead{z-index:2}
 html.gate-skip #arrival{display:none}
+
+/* Mirror just the Vector Artist, independently of the unboxing transforms. */
+img.jm-figure[src*="vector-artist.webp"]{scale:-1 1}
+
+/* Draw navigation arrows without relying on a fallback symbol font. */
+html body .jm-arrow,
+html #collection .jm-shelf button .jm-how:after,
+html body .hero-sub .role-flip a::after,
+html #mini-guide .mg-picks button::before,
+html body .tcs-ask-chips button::before{
+  display:inline-block; width:.9em; height:.9em; flex:none; vertical-align:-.09em;
+  background:currentColor;
+  clip-path:polygon(0 43%,72% 43%,43% 14%,53% 4%,100% 50%,53% 96%,43% 86%,72% 57%,0 57%);
+}
+.jm-arrow.jm-up{rotate:-90deg}
+.jm-arrow.jm-left{rotate:180deg}
+.jm-arrow.jm-out,html body .hero-sub .role-flip a::after{rotate:-45deg}
+html #collection .jm-shelf button .jm-how:after,
+html body .hero-sub .role-flip a::after,
+html #mini-guide[data-btn=bar] .mg-open::after,
+html #mini-guide .mg-picks button::before,
+html body .tcs-ask-chips button::before{content:""}
+html #mini-guide .mg-picks button::before,
+html body .tcs-ask-chips button::before{
+  align-self:center;
+  clip-path:polygon(0 0,14% 0,14% 53%,72% 53%,48% 29%,58% 19%,100% 60%,58% 100%,48% 90%,72% 67%,0 67%);
+}
