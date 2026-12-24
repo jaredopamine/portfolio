@@ -11,8 +11,7 @@
     "assets/img/" +
     (figure ? ["Triceratops.webp", "Threadit.webp?v=7", "hack-signature.webp","jared-hands.webp"][i] : "keepsakes-new.webp") +
     '" alt="' +
-    (figure ? projects[i] : "Keepsakes") +
-    (figure ? " collectible figure" : " blind box") +
+    (figure ? projects[i] + " collectible figure" : "Blind box") +
     '" loading="lazy" decoding="async">';
   const read = (i) => {
     try {
@@ -69,15 +68,17 @@
       location.replace("shelf.html");
       return;
     }
-    grid.querySelectorAll(".pc").forEach((card, i) => {
+    grid.querySelectorAll(".pc").forEach((card) => {
       const brand = card.querySelector(".pc-brand");
       const link = card.querySelector(".pc-link");
+      const has = (c) => card.classList.contains(c);
+      const name = has("pc-tri") ? "Triceratops" : has("pc-th") ? "Threadit" : has("pc-lc") ? "Linguistics Club" : "HackDavis";
       if (link)
         link.setAttribute(
           "aria-label",
-          "Read the " + projects[i] + " case study",
+          "Read the " + name + " case study",
         );
-      if (i === 1)
+      if (has("pc-th"))
         brand.insertAdjacentHTML(
           "afterend",
           '<div class="jm-prize">✦ Won Best Overall · Design Interactive</div>',
@@ -160,8 +161,9 @@
     return;
   }
   const target = document.querySelector(".tcs-more");
-  if (!target) return;
-  const i = location.pathname.includes("threadit") ? 1 : 0;
+  const path = location.pathname;
+  if (!target || !/triceratops|threadit/.test(path)) return;
+  const i = path.includes("threadit") ? 1 : 0;
   const end = document.createElement("section");
   end.className = "edition-end jm-sealed";
   end.dataset.project = links[i];
@@ -189,7 +191,7 @@
     info.querySelector(".stamp").textContent = stamp;
     info.insertAdjacentHTML(
       "beforeend",
-      '<button class="again" type="button">Replay</button><a href="../shelf.html">View shelf ↗</a>',
+      '<button class="again" type="button">Replay</button><a href="../shelf.html">View Collection ↗</a>',
     );
     info.querySelector(".again").onclick = () => replay(end);
     end.classList.remove("jm-sealed");

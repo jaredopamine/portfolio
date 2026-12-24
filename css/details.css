@@ -71,7 +71,7 @@ html [data-binder] .bnd-book .turn-back,html [data-binder] .bnd-book .turn-back 
 .hero-sub .role-flip a:is(:hover,:focus-visible)::after{opacity:1;transform:none}
 #projects .pc-hd .hd-media .night-shift{filter:brightness(0);opacity:.67}
 #projects .pc-hd .hd-media .hd-glimpse{filter:none;opacity:0;pointer-events:none;mask-image:radial-gradient(circle 102px at var(--hx) var(--hy),black 10%,transparent 100%)}
-#projects .pc-hd.cfx-hover:hover .hd-media .hd-glimpse{opacity:.16;transition:opacity .16s}
+#projects .pc-hd.cfx-hover:hover .hd-media .hd-glimpse{opacity:.12;transition:opacity .16s}
 #collection .jm-shelf{grid-template-columns:1fr 1fr 1.45fr 1fr;container-type:inline-size}
 #collection .jm-shelf button div{display:flex;align-items:flex-end;justify-content:center}
 #collection .jm-shelf button div img{object-position:center bottom;max-width:91%}

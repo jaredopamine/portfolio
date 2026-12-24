@@ -1504,6 +1504,7 @@ html.jm-dark .navbar::before{background:rgba(14,14,16,.84)!important}
 .tcs-more-row .lg{flex:none;width:0;height:44px;margin-right:0;opacity:0;transform:scale(.5);transform-origin:left center;transition:width .45s var(--e),margin .45s var(--e),opacity .3s,transform .45s var(--e)}
 .tcs-more-row .lg img{display:block;width:44px;height:44px;border-radius:11px;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 8px 18px -8px rgba(0,0,0,.8)}
 .tcs-more-row .lg.is-light img{object-fit:contain;padding:6px;background:#f7f8f3}
+.tcs-more-row .lg.is-round img{border-radius:50%;object-fit:contain;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 8px 18px -8px rgba(0,0,0,.8)}
 .tcs-more-row .t{flex:1;min-width:0;transition:opacity .3s}
 .tcs-more-row .t b{display:block;font-size:22px;font-weight:600;letter-spacing:-.01em;color:#c9c7d0;transition:color .3s}
 .tcs-more-row .t > span{display:block;margin-top:4px;font-size:15px;color:var(--t-faint);transition:color .3s}
@@ -1999,3 +2000,8 @@ a.tcs-more-row:active .go{background:rgba(255,255,255,.08)}
 }
 @media (max-width:560px){.yb-sigs{column-count:1}.yb-msg{font-size:calc(23px * var(--pz))}}
 @media (prefers-reduced-motion:reduce){.yb-sig.is-ink .yb-ink{animation:none}}
+
+/* Text selection: the portfolio's brown (the Ask Jared brown) on every page.
+   On dark pages and in dark mode, a light tan of the same brown so it still shows. */
+html ::selection,html .footer ::selection,html:not(.jm-dark) .footer ::selection{background:#693e24;color:#fff}
+html.jm-dark ::selection,html.jm-dark .footer ::selection,html .tcs ::selection{background:#e2c4a6;color:#2a170b}

@@ -77,11 +77,16 @@
     sans-serif;
   margin: 12px 0;
 }
+/* Collection: the card numbers and names under each edition, in the site's text font */
+#collection small {
+  font: 600 13px/1.6 Figtree, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
 .shelf-head p,
 .shelf-foot {
   color: var(--ink-soft);
 }
-#collection small,
 .edition-end small,
 .stamp {
   font:

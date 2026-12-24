@@ -1,0 +1,100 @@
+/* Linguistics Club: the Home card and the case study (preview only) */
+
+/* ---- card: lavender, from the club's palette ---- */
+.pc-lc{--pc-bg:#ecebfa;--pc-ink:#26215e;--pc-soft:#5b5699;--pc-line:rgba(38,33,94,.08);--pc-dot:104,96,224;--pc-glow:104,96,224;--pc-prev:#dedcf7;--aur2:150,140,255}
+html[data-style="paper"] #projects .pc-lc,html[data-style="paper"] .case-hero.pc-lc{--pc-bg:#e7e5f4;--pc-ink:#25205a}
+.pc-lc .pc-brand img{border-radius:7px;object-fit:cover}
+
+/* the screens: Home behind, About in front, the phone on the right */
+.pv-stage.pv-lc{left:50%;translate:-50% -50%;width:min(100%,calc(100cqh * 1800 / 1011 * .9));height:auto;aspect-ratio:1800 / 1011}
+.pv-lc .pv{border-radius:1.6% / 2.6%;box-shadow:0 0 0 1px rgba(38,33,94,.12),0 14px 34px -10px rgba(38,33,94,.32)}
+.pv-lc .pv img{border-radius:inherit}
+.pv-lc .pv:nth-child(2){z-index:2}
+.pv-lc .pv-m{z-index:3;border-radius:12% / 6%;overflow:hidden;box-shadow:0 0 0 1px rgba(38,33,94,.14),0 18px 34px -12px rgba(38,33,94,.42)}
+.pv-lc .pv::after{box-shadow:0 30px 50px -14px rgba(38,33,94,.38)}
+
+/* ---- case study accents ---- */
+.tcs.is-lc .tcs-hero .tcs-lede::before{background:linear-gradient(#8f86ff,#5e55d8)}
+.tcs.is-lc .tcs-hero .tcs-lede u{text-decoration-color:rgba(110,100,230,.7)}
+
+/* two competitor columns */
+.lc-vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.lc-vs .tcs-col{display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:18px;background:var(--t-panel2)}
+.lc-vs .tcs-checks{margin:0}
+.lc-vs .tcs-checks li{font-size:14.5px}
+
+/* a single figure with a caption */
+.lc-figure img{display:block;width:100%;height:auto;border-radius:12px}
+.lc-figure figcaption,.lc-ia figcaption{margin-top:14px}
+.lc-banner{background:linear-gradient(180deg,#f7f6ff,#ecebfb)}
+html.jm-dark .lc-banner{background:linear-gradient(180deg,#2a2748,#211e3a)}
+.lc-banner img{border-radius:0}
+
+/* the ripple: three page headers */
+.lc-ripple{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:clamp(12px,2vw,22px);align-items:end}
+.lc-ripple figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.lc-ripple img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px rgba(38,33,94,.1)}
+.lc-ripple figcaption{margin:0;font-size:13.5px;font-weight:600;color:var(--t-soft);text-align:left}
+
+/* site map + my branch */
+.lc-ia{display:grid;grid-template-columns:1.75fr 1fr;gap:clamp(12px,2vw,22px);align-items:center}
+.lc-ia img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 1px rgba(38,33,94,.08)}
+.lc-ia figcaption{grid-column:1 / -1}
+
+/* final design: desktop page that scrolls on hover, the FAQ tab, and the phone */
+.lc-final{display:grid;grid-template-columns:1.3fr 1.1fr .62fr;gap:clamp(14px,2vw,26px);align-items:start}
+.lc-final figure{margin:0;display:flex;flex-direction:column;gap:14px;min-width:0}
+.lc-final figcaption{margin:0;text-align:left;font-size:13.5px;line-height:1.5;color:var(--t-soft)}
+.lc-final figcaption b{display:block;margin-bottom:3px;font-size:14.5px;font-weight:600;color:var(--t-ink)}
+.lc-final .tcs-shot{aspect-ratio:4 / 5}
+.lc-final .lc-f-desk:hover .tcs-shot img{transform:translateY(calc(-100% + var(--sh,400px)))}
+.lc-final .lc-f-faq > img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 1px rgba(38,33,94,.1)}
+.lc-phone{border-radius:24px;overflow:hidden;box-shadow:0 0 0 6px #1c1a2b,0 0 0 7px rgba(38,33,94,.3),0 20px 36px -18px rgba(38,33,94,.5);margin:6px}
+.lc-phone img{display:block;width:100%;height:auto}
+
+/* a visible note for what's still missing (preview only) */
+.lc-todo{padding:18px 20px;border:1.5px dashed #8f86ff;border-radius:16px;background:rgba(143,134,255,.08);color:var(--t-soft);font-size:15px;line-height:1.55}
+.lc-todo b{display:block;margin-bottom:6px;color:var(--t-ink);font-size:15px}
+.lc-todo ul{margin:0;padding-left:20px}
+
+@media (max-width:860px){
+  .lc-vs,.lc-ia{grid-template-columns:minmax(0,1fr)}
+  .lc-ripple{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .lc-ripple figure:first-child{grid-column:1 / -1}
+  .lc-final{grid-template-columns:minmax(0,1fr) minmax(0,.62fr)}
+  .lc-final .lc-f-faq{grid-column:1 / -1;order:3}
+}
+@media (max-width:560px){
+  .lc-final{grid-template-columns:minmax(0,1fr)}
+  .lc-final .lc-f-m{max-width:200px;justify-self:center}
+}
+@media (prefers-reduced-motion:reduce){.lc-final .lc-f-desk:hover .tcs-shot img{transform:none}}
+/* numbered goals list */
+.tcs.is-lc ol.tcs-list{counter-reset:lcg}
+.tcs.is-lc ol.tcs-list li{padding-left:34px}
+.tcs.is-lc ol.tcs-list li::before{counter-increment:lcg;content:counter(lcg);top:.18em;left:0;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#e4e2fb;color:#3d3b85;font:600 12px/1 "DM Mono",ui-monospace,monospace}
+html.jm-dark .tcs.is-lc ol.tcs-list li::before{background:#34306a;color:#d9d7ff}
+/* hi-fi board card */
+.lc-card{background:linear-gradient(180deg,#f7f6ff,#ecebfb)}
+html.jm-dark .lc-card{background:linear-gradient(180deg,#2a2748,#211e3a)}
+.lc-card img{max-width:780px;margin:0 auto;border-radius:0}
+.lc-card figcaption{text-align:center}
+/* mid-fi vs hi-fi board card */
+.lc-cards .tcs-ba-col img{margin:auto 0;border-radius:0;box-shadow:none}
+@media (max-width:700px){.tcs .tcs-ba.lc-cards{grid-template-columns:1fr}.lc-cards .tcs-ba-col+.tcs-ba-col{margin-top:8px}}
+/* iPhone frame: titanium rim, black bezel, side buttons, Dynamic Island, status bar, home bar */
+.tcs .tcs-phone.lc-iphone{position:relative;aspect-ratio:71.6/147.6;padding:0;background:none;border-radius:0;box-shadow:none;container-type:size;filter:drop-shadow(0 22px 26px rgba(38,33,94,.28)) drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+.lc-ip-body{position:absolute;inset:0;border-radius:16.5cqw;background:linear-gradient(135deg,#c9c5bf 0%,#77736d 12%,#46443f 34%,#2f2e2b 52%,#55524d 74%,#a9a49d 92%,#d6d2cc 100%);box-shadow:inset 0 0 0 .35cqw rgba(255,255,255,.22),inset 0 0 0 .9cqw rgba(0,0,0,.35)}
+.lc-ip-body::after{content:"";position:absolute;inset:1.15cqw;border-radius:15.4cqw;background:#050506;box-shadow:inset 0 0 0 .3cqw #1b1b1d}
+/* action button, then volume up and down on the left; power on the right */
+.lc-ip-body::before{content:"";position:absolute;left:-.95cqw;top:18%;width:1.15cqw;height:4.4%;border-radius:.6cqw 0 0 .6cqw;background:linear-gradient(90deg,#8a867f,#4d4a45)}
+.lc-ip-vol{position:absolute;left:-.95cqw;width:1.15cqw;height:7.4%;border-radius:.6cqw 0 0 .6cqw;background:linear-gradient(90deg,#8a867f,#4d4a45)}
+.lc-ip-power{position:absolute;right:-.95cqw;top:27%;width:1.15cqw;height:10.5%;border-radius:0 .6cqw .6cqw 0;background:linear-gradient(270deg,#8a867f,#4d4a45)}
+.lc-ip-screen{position:absolute;inset:4.3cqw;border-radius:12.6cqw;overflow:hidden;background:#fffcf9;display:flex;flex-direction:column;z-index:1}
+.lc-ip-status{flex:none;height:13.4cqw;display:flex;align-items:center;justify-content:space-between;padding:1.2cqw 7.2cqw 0 10.4cqw;color:#0a0a0a;font:600 4.5cqw/1 -apple-system,"SF Pro Text",var(--sans);letter-spacing:-.01em}
+.lc-ip-status svg{width:19.5cqw;height:auto}
+.lc-ip-island{position:absolute;top:3.2cqw;left:50%;width:29cqw;height:8.6cqw;margin-left:-14.5cqw;border-radius:5cqw;background:#000;z-index:2}
+.lc-ip-island::after{content:"";position:absolute;right:3.2cqw;top:50%;width:2.8cqw;height:2.8cqw;margin-top:-1.4cqw;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2b3a5c,#0a0d16 60%)}
+.tcs .tcs-phone.lc-iphone video{flex:1 1 0;min-height:0;width:100%;height:auto;object-fit:cover;object-position:top;border-radius:0;box-shadow:none}
+.lc-ip-home{position:absolute;left:50%;bottom:2.2cqw;width:36cqw;height:1.45cqw;margin-left:-18cqw;border-radius:1cqw;background:#111;z-index:2}
+.lc-ip-vol.is-up{top:26.5%}.lc-ip-vol.is-down{top:35.5%}

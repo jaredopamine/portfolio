@@ -1,0 +1,48 @@
+/* Home: pins the "looking for" sticky note in the space beside the headline's first line,
+   resting on the end of "solutions." When there isn't room, it stays under the role line. */
+(function () {
+  var wrap = document.querySelector('.seek-wrap'), h1 = document.querySelector('.hero h1');
+  if (!wrap || !h1) return;
+  var inner = wrap.parentNode, nav = document.querySelector('.navbar');
+  function lines() {
+    var rows = [];
+    Array.prototype.forEach.call(h1.querySelectorAll('.w'), function (w) {
+      var r = w.getBoundingClientRect(), row = null;
+      rows.forEach(function (o) { if (Math.abs(o.top - r.top) < r.height / 2) row = o; });
+      if (!row) { row = { top: r.top, left: r.left, right: r.right }; rows.push(row); }
+      row.left = Math.min(row.left, r.left); row.right = Math.max(row.right, r.right);
+    });
+    return rows.sort(function (a, b) { return a.top - b.top; });
+  }
+  /* try the note at full size first, then smaller, so it can stay beside the headline on narrower windows */
+  var SIZES = ['', 'is-compact', 'is-mini'];
+  function place() {
+    wrap.classList.remove('is-pinned', 'is-compact', 'is-mini');
+    wrap.style.left = wrap.style.top = '';
+    if (innerWidth < 900) return;
+    var rows = lines();
+    if (rows.length < 2) return;
+    var box = inner.getBoundingClientRect(), note = wrap.firstElementChild;
+    var navBottom = nav ? nav.getBoundingClientRect().bottom : 64;
+    for (var k = 0; k < SIZES.length; k++) {
+      if (SIZES[k]) wrap.classList.add(SIZES[k]);
+      var w = note.offsetWidth, h = note.offsetHeight;
+      var left = rows[0].right + 28, top = rows[1].top - h + 8;
+      /* measured as if the page were at the very top, so being scrolled down never pushes the note under the role line */
+      var fixedNav = nav && getComputedStyle(nav).position === 'fixed';
+      var roomTop = fixedNav ? top + scrollY >= navBottom + 8 : top >= navBottom + 8;
+      if (left + w <= innerWidth - 24 && roomTop) {
+        wrap.style.left = (left - box.left) + 'px';
+        wrap.style.top = (top - box.top) + 'px';
+        wrap.classList.add('is-pinned');
+        return;
+      }
+      if (SIZES[k]) wrap.classList.remove(SIZES[k]);
+    }
+  }
+  place();
+  addEventListener('resize', place);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  setTimeout(place, 1500);
+  setTimeout(place, 4000);
+})();

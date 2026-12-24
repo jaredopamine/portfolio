@@ -36,11 +36,29 @@ html:not(.jm-dark) .tcs {
   --t-faint: var(--ink-faint);
   --t-rule: var(--rule);
   --t-panel: #ffffffb8;
-  --t-panel2: #ede9e2;
-  --t-good: #166047;
-  --t-bad: #9c2928;
-  --t-good-bg: #d9f2e6;
-  --t-bad-bg: #f9dfdb;
+  --t-panel2: #f5efe3;
+  --t-good: #1d5b3d;
+  --t-bad: #8f2a1d;
+  --t-good-bg: #d4e8d8;
+  --t-bad-bg: #f6d8cc;
+}
+/* light mode: tags read as solid chips on the warm boxes */
+html:not(.jm-dark) .tcs .tcs-pill {
+  box-shadow: inset 0 0 0 1px #cfc2aa;
+}
+html:not(.jm-dark) .tcs .tcs-pill:not(.is-good, .is-bad) {
+  background: #fffdf7;
+  color: var(--ink);
+}
+html:not(.jm-dark) .tcs .tcs-pill.is-good,
+html:not(.jm-dark) .tcs .tcs-mine {
+  box-shadow: inset 0 0 0 1px #9fc6ab;
+}
+html:not(.jm-dark) .tcs .tcs-pill.is-bad {
+  box-shadow: inset 0 0 0 1px #e2a693;
+}
+html:not(.jm-dark) .tcs :is(.tcs-three, .lc-vs) .tcs-col {
+  box-shadow: inset 0 0 0 1px #e5dac6;
 }
 html:not(.jm-dark) .tcs-mode:before {
   background: var(--surface);
@@ -491,13 +509,11 @@ html[data-style="paper"] .tcs-ask {
   color: #5b5145;
   letter-spacing: normal;
 }
+/* the hover texture: square pixels on a grid, with a second, fainter set in between so it reads like a screen */
 #projects .pc .cfx-grid {
-  background: radial-gradient(
-      circle,
-      rgba(var(--pc-dot), 0.62) 1.2px,
-      transparent 1.5px
-    )
-    0 0/16px 16px;
+  background:
+    conic-gradient(at 3px 3px, transparent 75%, rgba(var(--pc-dot), 0.6) 0) 0 0/12px 12px,
+    conic-gradient(at 3px 3px, transparent 75%, rgba(var(--pc-dot), 0.3) 0) 6px 6px/24px 24px;
   mask-image: radial-gradient(
     circle 210px at var(--mx) var(--my),
     black,
@@ -996,3 +1012,46 @@ main.about:has(.bio-wrap) {
 .jd.is-spin .jd-bod{filter:drop-shadow(0 0 7px #fa9c90) drop-shadow(0 0 12px #edae4a77)}
 .jd.is-spin:after{content:"";position:absolute;inset:-16%;border:2px dashed #c07942;border-radius:50%;animation:dot-orbit .8s linear infinite;pointer-events:none}
 @keyframes dot-orbit{to{transform:rotate(360deg)}}
+/* light mode: the phone/tablet case study toolbar matches the cream nav */
+@media (max-width: 1099px) {
+  html:not(.jm-dark) .tcs-side {
+    background: rgba(252, 248, 237, 0.92);
+    border-bottom-color: var(--rule);
+  }
+}
+
+/* the side-by-side cards that stack their text on top (Threadit, Linguistics): the dots fade out over the text from the top, not the left */
+@media (min-width: 901px) {
+  #projects .pc.pc-half .cfx-grid {
+    mask-image:
+      radial-gradient(circle 210px at var(--mx) var(--my), #000, transparent),
+      linear-gradient(
+        180deg,
+        #0002 0%,
+        #0002 var(--copy-end, 50%),
+        black calc(var(--copy-end, 50%) + 48px)
+      );
+  }
+}
+
+/* The Studio band: the same pixels follow the pointer across the whole width of the band, edge to edge,
+   thinning out only behind the words. The band's ::after (in mw-cards.css) makes all of it part of the link. */
+.mw[href]::before {
+  content: "";
+  position: absolute;
+  inset: 0 -100vmax;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    conic-gradient(at 3px 3px, transparent 75%, rgba(229, 200, 255, 0.5) 0) 0 0/12px 12px,
+    conic-gradient(at 3px 3px, transparent 75%, rgba(229, 200, 255, 0.25) 0) 6px 6px/24px 24px;
+  -webkit-mask-image: radial-gradient(circle 230px at calc(var(--tx, -999px) + 100vmax) var(--ty, -999px), #000, transparent), linear-gradient(90deg, #000 calc(100vmax + 24px), #0002 calc(100vmax + 70px) calc(100vmax + 400px), #000 calc(100vmax + 470px));
+  -webkit-mask-composite: source-in;
+  mask-image: radial-gradient(circle 230px at calc(var(--tx, -999px) + 100vmax) var(--ty, -999px), #000, transparent), linear-gradient(90deg, #000 calc(100vmax + 24px), #0002 calc(100vmax + 70px) calc(100vmax + 400px), #000 calc(100vmax + 470px));
+  mask-composite: intersect;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.mw[href]:hover::before { opacity: 1; }
+.mw[href] .mw-art { z-index: 1; }
+@media (hover: none) { .mw[href]::before { display: none; } }

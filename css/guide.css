@@ -178,3 +178,5 @@
 #mini-guide[data-btn=bar] .mg-open-h,#mini-guide[data-btn=bar] .mg-open::after{display:none}
 #mini-guide[data-btn=bar] .mg-open-t{display:block;font:600 15px/1 var(--sans,system-ui);color:var(--ink)}
 @media(max-width:560px){#mini-guide[data-btn=bar] .mg-open{width:auto}}
+/* the tab you're not on stays readable on the beige track */
+#mini-guide .mg-tabs button:not([aria-selected=true]){color:#6b4e39}

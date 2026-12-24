@@ -1,0 +1,32 @@
+/* The site nav inside the Off The Clock layer and an open Studio piece (see js/np.js) */
+.np-rail ul,.np-dock ul{margin:0;padding:0;list-style:none}
+.np-rail a,.np-dock a{color:var(--ink);text-decoration:none;font:600 13px/1 Figtree,sans-serif;letter-spacing:-.005em}
+:is(.np-rail,.np-dock) a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* rail header: the logo and the links above the cards in the left rail */
+.np-rail{display:flex;flex:none;flex-direction:column;gap:14px;padding:6px 6px 8px}
+.np-logo{display:inline-flex;align-items:center;gap:9px;font:700 15px/1 Figtree,sans-serif!important;letter-spacing:-.02em!important}
+.np-logo img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:var(--surface)}
+.np-rail ul{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.np-rail li a{display:block;padding:9px 10px;border-radius:10px;background:#f6f1e6}
+.np-rail li a:hover{background:#efe6d5}
+.np-rail li a[aria-current]{background:var(--ink);color:var(--bg)}
+
+/* phones: a dock at the bottom; it tucks away while you scroll down */
+.np-dock{display:none;position:absolute;left:50%;bottom:16px;z-index:7;transform:translateX(-50%);padding:6px;border-radius:999px;background:rgba(252,248,237,.92);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 0 0 1px #e5dac6,0 14px 30px -12px rgba(43,42,36,.35);transition:transform .45s cubic-bezier(.3,.7,.2,1),opacity .3s}
+.np-dock ul{display:flex;gap:2px}
+.np-dock a{display:block;padding:10px 14px;border-radius:999px;font-size:13px;white-space:nowrap}
+.np-dock a:hover{background:#f2ebdc}
+.np-dock a[aria-current]{background:var(--ink);color:var(--bg)}
+.np-dock.is-tucked{transform:translate(-50%,calc(100% + 40px));opacity:0}
+
+html.jm-dark .np-rail li a{background:#232327}
+html.jm-dark .np-rail li a:hover{background:#2c2c31}
+html.jm-dark .np-dock{background:rgba(28,28,31,.92);box-shadow:0 0 0 1px #333,0 14px 30px -12px #000}
+
+@media (max-width:760px){
+  .np-rail{display:none}
+  .np-dock{display:flex}
+}
+@media (max-width:400px){.np-dock a{padding:9px 10px;font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){.np-dock{transition:none}}

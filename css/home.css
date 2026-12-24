@@ -128,10 +128,75 @@
 .hw-p{right:-3.6px;top:23%;height:10%}
 .win.phone-win .win-view::before{content:"";position:absolute;z-index:4;top:1.5%;left:50%;width:27%;height:2.6%;transform:translateX(-50%);background:#000;border-radius:99px}
 
-.hero-sub strong,.hero-seek strong{color:var(--ink);font-weight:600}
-.hero-seek{margin-top:14px;max-width:34em;font-size:clamp(16px,1.35vw,19px);line-height:1.5;color:var(--ink-soft)}
+.hero-sub strong{color:var(--ink);font-weight:600}
 /* page headings share Keepsakes' bold weight */
 .hero h1{font-weight:700}
-/* what I'm looking for: one line under the role, centered like it */
-.hero .hero-seek{margin:12px auto 0;max-width:48em;text-wrap:balance}
-.hero-seek .seek-where{white-space:nowrap}
+.hero .hero-sub{font-size:clamp(19px,1.8vw,25px)}
+/* what I'm looking for: a sticky note. On wide screens js/seek-note.js pins it to the end of the headline; otherwise it sits under the role line */
+.hero-inner{position:relative}
+.seek-wrap{display:flex;justify-content:center;margin-top:30px}
+.seek-wrap.is-pinned{position:absolute;z-index:2;margin:0}
+.seek-note{position:relative;width:max-content;max-width:230px;margin:0;text-align:left;--rot:-2deg;transform:rotate(var(--rot));transform-origin:50% 0}
+.seek-wrap.is-pinned .seek-note{--rot:5deg}
+/* smaller notes, used when the window is too narrow for the full one beside the headline */
+.seek-wrap.is-compact .seek-note{max-width:196px}.seek-wrap.is-compact .seek-paper{padding:13px 15px 16px;font-size:18px}.seek-wrap.is-compact .seek-paper small{font-size:14px;margin-top:5px}
+.seek-wrap.is-mini .seek-note{max-width:168px}.seek-wrap.is-mini .seek-paper{padding:11px 13px 14px;font-size:16px}.seek-wrap.is-mini .seek-paper small{font-size:13px;margin-top:4px}
+/* the paper: slightly uneven yellow, a curl at the bottom right, shade where it lifts off the wall */
+.seek-paper{position:relative;display:block;padding:16px 18px 19px;border-radius:2px 2px 16px 5px/2px 2px 6px 3px;background:linear-gradient(174deg,#fff3ab 0%,#ffea8c 42%,#fde27c 86%,#f5d66a 100%);box-shadow:0 1px 1px #3a2a1a1c,inset 0 -12px 16px -14px #9a741c55,inset -10px 0 14px -14px #9a741c40;font:700 21px/1.05 Gaegu,"Comic Sans MS",cursive;color:#4a3a12;transform-origin:50% 0}
+.seek-paper small{display:block;margin-top:7px;font:400 16px/1.1 Gaegu,"Comic Sans MS",cursive}
+/* soft shadow under the paper, deeper at the bottom where it curls away */
+.seek-note::after{content:"";position:absolute;z-index:-1;left:7%;right:5%;bottom:4px;height:30px;border-radius:50%;background:#3a2a1a;opacity:.3;filter:blur(10px);transform-origin:50% 0}
+/* the tape: the top half is stuck to the wall and never moves, the bottom half is stuck to the note and lifts with it.
+   Both turn around the same point on the note's top edge, and overlap by 1px there like a crease */
+.seek-note::before{content:"";position:absolute;z-index:2;left:50%;width:78px;margin-left:-39px;top:-11px;height:11px;transform-origin:50% 100%;background:linear-gradient(180deg,#ffffff40 0,#ffffff12 70%),#c9c3b7b3;box-shadow:inset 0 1px 0 #ffffff59;clip-path:polygon(100% 0%,97.5% 25%,100% 50%,97.5% 75%,100% 100%,0% 100%,2.5% 75%,0% 50%,2.5% 25%,0% 0%)}
+.seek-paper::before{content:"";position:absolute;z-index:2;left:50%;width:78px;margin-left:-39px;top:-1px;height:12px;transform-origin:50% 1px;background:linear-gradient(180deg,#ffffff12 0,#00000008 100%),#c9c3b7b3;box-shadow:inset 0 -1px 0 #0000000f;clip-path:polygon(100% 0%,97.5% 25%,100% 50%,97.5% 75%,100% 100%,0% 100%,2.5% 75%,0% 50%,2.5% 25%,0% 0%)}
+@media(prefers-reduced-motion:no-preference){
+ /* a faint breeze so it never sits dead still */
+ .seek-paper{animation:noteBreeze 6s ease-in-out 2s infinite}
+ /* on hover the bottom lifts off the wall, one corner a little more, then flutters back down */
+ .seek-note:hover .seek-paper{animation:noteLift 1.4s cubic-bezier(.25,.6,.3,1)}
+ .seek-note:hover::after{animation:noteShade 1.4s cubic-bezier(.25,.6,.3,1)}
+}
+@keyframes noteBreeze{0%,100%{transform:perspective(900px) rotateX(0)}50%{transform:perspective(900px) rotateX(9deg)}}
+@keyframes noteLift{0%,100%{transform:none}24%{transform:perspective(700px) rotateX(40deg)}50%{transform:perspective(700px) rotateX(4deg)}70%{transform:perspective(700px) rotateX(17deg)}86%{transform:perspective(700px) rotateX(3deg)}}
+@keyframes noteShade{0%,100%{transform:none;opacity:.3}26%{transform:translateY(12px) scaleX(.9);opacity:.16}52%{transform:translateY(1px);opacity:.28}72%{transform:translateY(5px) scaleX(.96);opacity:.22}}
+@media(max-width:560px){.seek-wrap{margin-top:26px}.seek-note{max-width:250px}.seek-paper{font-size:20px}}
+
+/* More Work: Studio as a card in the case-study stack, but clearly not a case study:
+   cream paper with a dashed edge, a "Personal Work" stamp instead of a logo, and the pieces
+   pinned on like prints with white borders */
+.mw{position:relative;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);align-items:center;gap:28px 56px;margin:34px 0 0;padding:44px 52px;border-radius:12px;
+  background:radial-gradient(circle at 1px 1px,rgba(43,42,36,.09) 1px,transparent 1.4px) 0 0/18px 18px,var(--surface);
+  box-shadow:inset 0 0 0 1.5px transparent;outline:1.5px dashed #c9bea8;outline-offset:-10px;color:inherit;text-decoration:none;min-height:clamp(300px,24vw,360px)}
+.mw-head{display:flex;flex-direction:column;align-items:flex-start}
+.mw-eye{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1.5px solid currentColor;border-radius:6px;font:500 11.5px/1 "DM Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);transform:rotate(-2deg)}
+.mw-title{margin-top:18px;font-size:clamp(36px,3.4vw,50px);font-weight:700;line-height:.95;letter-spacing:-.04em;color:var(--ink)}
+.mw-desc{margin-top:12px;font-size:16px;line-height:1.5;color:var(--ink-soft);max-width:19em}
+.mw-go{display:inline-flex;margin-top:22px;padding-bottom:3px;border-bottom:1.5px solid currentColor;font-size:15px;font-weight:600;color:var(--ink)}
+.mw-go span{display:inline-block;margin-left:5px;transition:transform .3s cubic-bezier(.3,.7,.3,1)}
+.mw-strip{display:flex;gap:18px;align-items:center;padding:6px 4px}
+.mw-tile{flex:var(--ar) 1 0;min-width:0;aspect-ratio:var(--ar);display:grid;place-items:center;overflow:hidden;border-radius:4px;background:var(--tint);border:7px solid #fff;
+  box-shadow:0 1px 2px rgba(43,42,36,.14),0 14px 24px -14px rgba(43,42,36,.45);container-type:size;transition:transform .5s cubic-bezier(.3,.7,.3,1)}
+.mw-tile:nth-child(1){transform:rotate(-2.5deg)}
+.mw-tile:nth-child(2){transform:rotate(1.5deg) translateY(-6px)}
+.mw-tile:nth-child(3){transform:rotate(-1deg) translateY(4px)}
+.mw-tile:nth-child(4){transform:rotate(2.5deg)}
+.mw-tile img{display:block;transition:transform .55s cubic-bezier(.3,.7,.3,1)}
+.mw-box{width:min(64cqw,84cqh);height:auto;border-radius:3px;transform:rotate(-5deg);box-shadow:0 2px 2px #1b14241f,0 14px 22px -8px #1b142480}
+.mw-logo{width:min(76cqw,120cqh);height:auto;border-radius:3px;box-shadow:0 10px 20px -10px #1b142466}
+.mw-poster{width:auto;height:auto;max-height:80cqh;max-width:84cqw;border-radius:2px;box-shadow:0 1px 2px #1b14241f,0 12px 22px -10px #1b142466}
+.mw:hover .mw-go span{transform:translateX(5px)}
+.mw:hover .mw-tile{transform:rotate(0) translateY(-6px)}
+.mw:hover .mw-tile:nth-child(2){transition-delay:.04s}
+.mw:hover .mw-tile:nth-child(3){transition-delay:.08s}
+.mw:hover .mw-tile:nth-child(4){transition-delay:.12s}
+.mw:hover .mw-box{transform:rotate(-2deg) scale(1.04)}
+.mw:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+html.jm-dark .mw{background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.07) 1px,transparent 1.4px) 0 0/18px 18px,var(--surface);outline-color:rgba(255,255,255,.22)}
+@media (max-width:980px){.mw{grid-template-columns:minmax(0,1fr);gap:28px;padding:36px 32px}.mw-desc{max-width:none}}
+@media (max-width:700px){
+  .mw{margin-top:28px;padding:30px 22px 26px}
+  .mw-strip{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .mw-tile{aspect-ratio:1;border-width:5px}
+}
+@media (prefers-reduced-motion:reduce){.mw-tile,.mw-tile img,.mw-go span{transition:none}.mw:hover .mw-tile{transform:none}}

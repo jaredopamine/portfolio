@@ -1,0 +1,528 @@
+/* ─── STUDIO: graphic & visual work ─────────────────────────────
+   Each piece is a flat tinted tile with the work centered on it.
+   Header and filters on top, the work below (top to bottom).
+   Clicking a tile grows it into the piece's own page.
+   Art inside tiles is sized in container units, so it stays centered
+   and whole at any tile size, and while a tile grows. */
+.st{width:min(1200px,calc(100% - 48px));margin:0 auto;padding:128px 0 72px;color:var(--ink)}
+.st img{display:block;max-width:100%;height:auto}
+.st-h{margin:0;font:700 20px/1.2 Figtree,sans-serif;letter-spacing:-.01em;color:var(--ink)}
+.st .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* header: top to bottom, no sidebar */
+.st-head h1{margin:0;font:700 clamp(56px,8vw,96px)/.95 Figtree,sans-serif;letter-spacing:-.045em;color:var(--ink)}
+.st-head p{margin:18px 0 0;font-size:18px;line-height:1.6;color:var(--ink-soft);max-width:40em;text-wrap:pretty}
+
+/* each kind of work has its own little sparkle color (filters and captions) */
+[data-cat="all"]{--c:#693e24}
+[data-cat="branding"]{--c:#c2447a}
+[data-cat="packaging"]{--c:#7b55c7}
+[data-cat="posters"]{--c:#2a8a80}
+.sw-spark{flex:none;width:12px;height:12px;fill:var(--c,var(--accent))}
+
+/* filters: paper chips, each with its own little mark and a count.
+   The picked chip fills with that kind of work's color. */
+.sv-filters{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 36px}
+.sv-filters button{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 11px;border:1px solid #d9cfbd;border-radius:999px;background:#fffdf7;color:var(--ink);font:500 14px/1.2 Figtree,sans-serif;cursor:pointer;box-shadow:0 1px 0 #e9e0cf;transition:background .2s,border-color .2s,box-shadow .2s,transform .2s}
+.sv-filters button:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--c) 45%,#d9cfbd);box-shadow:0 3px 0 color-mix(in srgb,var(--c) 18%,#e9e0cf)}
+.sv-filters button[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fffdf7);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 35%,transparent);font-weight:600}
+.sv-filters button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.f-ic{display:grid;place-items:center;width:16px;height:16px;color:var(--c);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.f-ic svg{width:16px;height:16px;overflow:visible}
+.sv-filters button:hover .f-ic{transform:rotate(-12deg) scale(1.08)}
+.sv-filters button[aria-pressed="true"] .f-ic{transform:scale(1.12)}
+.f-c{min-width:20px;padding:3px 6px;border-radius:999px;background:color-mix(in srgb,var(--c) 10%,#f2ebdc);color:color-mix(in srgb,var(--c) 70%,var(--ink));font:600 11.5px/1 Figtree,sans-serif;font-variant-numeric:tabular-nums;text-align:center}
+.sv-filters button[aria-pressed="true"] .f-c{background:var(--c);color:#fffdf7}
+@media (prefers-reduced-motion:reduce){.sv-filters button,.f-ic{transition:none}.sv-filters button:hover{transform:none}}
+
+/* tiles */
+.sv-grid{margin:0;padding:0;list-style:none}
+.sv-grid>li[hidden]{display:none!important}
+.sw-tile{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.sw-cover{position:relative;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:var(--tint);container-type:size;transition:background .3s}
+.sw-cover>*{transition:transform .55s cubic-bezier(.3,.7,.3,1)}
+.sw-tile:hover .sw-cover{background:color-mix(in srgb,var(--tint) 90%,var(--ink))}
+.sw-tile:hover .sw-cover>*{transform:scale(1.035)}
+.sw-tile:focus-visible{outline:none}
+.sw-tile:focus-visible .sw-cover{outline:2px solid var(--accent);outline-offset:4px}
+.sw-cap{display:block;margin-top:14px}
+.sw-t{display:flex;align-items:center;gap:9px;font:500 19px/1.3 Figtree,sans-serif;letter-spacing:-.01em;color:var(--ink)}
+
+/* art, in container units */
+.cv-card{width:min(70cqw,112cqh)}
+/* Out the Dough: the logo card on top of two business cards; hovering the tile deals them out */
+.cv-otd{position:relative;display:block;width:min(70cqw,112cqh);aspect-ratio:1200/673}
+.cv-otd>.cv-card{position:absolute;inset:0;width:auto;transition:transform .65s cubic-bezier(.3,.7,.25,1)}
+.cv-otd img{display:block;width:100%;height:auto}
+.cv-otd-r{transform:scale(.94)}
+.sw-tile:hover .cv-otd-top,.sw-tile:focus-visible .cv-otd-top{transform:translate(-21%,-24%) rotate(-5deg) scale(.66)}
+.sw-tile:hover .cv-otd-r1,.sw-tile:focus-visible .cv-otd-r1{transform:translate(19%,-6%) rotate(5deg) scale(.66);transition-delay:.05s}
+.sw-tile:hover .cv-otd-r2,.sw-tile:focus-visible .cv-otd-r2{transform:translate(-4%,25%) rotate(-2deg) scale(.66);transition-delay:.1s}
+@media (prefers-reduced-motion:reduce){.cv-otd>.cv-card{transition:none}}
+.cv-card img,.cv-print img{border-radius:4px;box-shadow:0 1px 2px #1b14241f,0 16px 30px -12px #1b142466}
+.cv-print{display:grid;place-items:center}
+.cv-print img{width:auto;height:auto;max-width:78cqw;max-height:80cqh}
+
+/* the FEEL IT! box in 3D: a two-piece box lying flat, folded from the real dielines.
+   The lid (logo on top) sits over the base (How to Play on the bottom).
+   Each sheet is built flat, then its four walls fold down on their hinges. */
+.bx-scene{--bw:min(56cqw,76cqh);--bh:calc(var(--bw) * .719);--bd:calc(var(--bw) * .227);--br:calc(var(--bw) * .02);
+  position:relative;display:block;width:var(--bw);height:calc(var(--bw) * .82)}
+.bx-zoomer{position:absolute;inset:0;perspective:calc(var(--bw) * 3.2);transform:translateY(var(--bty,0%)) scale(calc(var(--bz,1) * var(--bzo,1)));transform-origin:var(--bo,50% 50%);transition:transform .5s cubic-bezier(.3,.7,.2,1),perspective .45s ease}
+.bx-stage.is-flat .bx-zoomer{perspective:calc(var(--bw) * 40)}
+.bx{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(var(--rx,-56deg)) rotateY(var(--ry,-20deg)) rotateZ(var(--rz,0deg))}
+.bx-lid,.bx-base{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.bx-lid{--sw:var(--bw);--sl:var(--bh);--sd:var(--bd);transform:var(--lift,translate3d(0,0,0) rotateX(0deg)) translateY(calc(var(--bd) / -2)) rotateX(90deg);transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+.bx-base{--sw:calc(var(--bw) * .97);--sl:calc(var(--sw) * .709);--sd:calc(var(--sw) * .2276);transform:translateY(calc(var(--bd) / 2)) rotateX(-90deg)}
+.bx-sheet{position:absolute;left:calc(var(--sw) / -2);top:calc(var(--sl) / -2);width:var(--sw);height:var(--sl);transform-style:preserve-3d}
+.bx-f,.bx-i,.bx-card{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bx-f{background-size:100% 100%;border-radius:var(--br);box-shadow:inset 0 0 0 1px #ffffff1c,inset 0 0 calc(var(--bw) * .014) #ffffff2e}
+.bx-i{background:#1c1a21}
+.bx-panel{inset:0}
+.bx-top{left:0;top:calc(var(--sd) * -1);width:100%;height:var(--sd);transform-origin:50% 100%}
+.bx-bottom{left:0;top:100%;width:100%;height:var(--sd);transform-origin:50% 0}
+.bx-left{top:0;left:calc(var(--sd) * -1);width:var(--sd);height:100%;transform-origin:100% 50%}
+.bx-right{top:0;left:100%;width:var(--sd);height:100%;transform-origin:0 50%}
+.bx-f.bx-top{transform:rotateX(90deg);filter:brightness(.78)}
+.bx-f.bx-bottom{transform:rotateX(-90deg);filter:brightness(.9)}
+.bx-f.bx-left{transform:rotateY(-90deg);filter:brightness(.72)}
+.bx-f.bx-right{transform:rotateY(90deg);filter:brightness(.82)}
+/* the inside of each piece, facing in: dark card stock */
+.bx-i.bx-panel{transform:rotateY(180deg)}
+.bx-i.bx-top{transform:rotateX(90deg) rotateY(180deg)}
+.bx-i.bx-bottom{transform:rotateX(-90deg) rotateY(180deg)}
+.bx-i.bx-left{transform:rotateY(-90deg) rotateX(180deg)}
+.bx-i.bx-right{transform:rotateY(90deg) rotateX(180deg)}
+.bx-base .bx-i{background:#2a2630}
+.bx-base .bx-i.bx-panel{background:#232029}
+/* How to Play is printed to read when you flip the box over sideways, left to right */
+.bx-base .bx-f.bx-panel{transform:rotateZ(180deg)}
+/* cards waiting inside the base: a face-down draw pile and a face-up wild */
+.bx-card{top:12%;height:76%;width:calc(var(--sl) * .76 * .733);border-radius:calc(var(--sw) * .012);background-size:100% 100%;box-shadow:0 0 0 1px #00000026;
+  transform:translateZ(calc(-2px - var(--k) * 2px)) rotateX(180deg)}
+.bx-pile-a{left:16%;background-image:url(../assets/img/studio/fi-back.webp)}
+.bx-pile-b{left:54%;background-image:url(../assets/img/studio/fi-wild.webp);transform:translateZ(calc(-2px - var(--k) * 2px)) rotateZ(7deg) rotateX(180deg)}
+.bx-shadow{position:absolute;left:6%;right:6%;bottom:4%;height:18%;border-radius:50%;background:#2b1d3a;opacity:.26;filter:blur(calc(var(--bw) * .04))}
+.sw-tile .bx,.zv-ghost .bx{animation:bxTurn 14s ease-in-out infinite}
+@keyframes bxTurn{0%,30%{transform:rotateX(-56deg) rotateY(-20deg) rotateZ(0deg)}50%,80%{transform:rotateX(-56deg) rotateY(-20deg) rotateZ(180deg)}100%{transform:rotateX(-56deg) rotateY(-20deg) rotateZ(360deg)}}
+.bx-stage{display:grid;place-items:center;width:100%;height:100%;cursor:grab;touch-action:pan-y;outline:none}
+.bx-stage.is-zoomed{touch-action:none}
+.bx-stage:active{cursor:grabbing}
+.bx-stage:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
+.bx-ui{position:absolute;z-index:3;left:18px;right:18px;bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}
+.bx-hint{font:500 13px/1.2 Figtree,sans-serif;color:color-mix(in srgb,var(--ink) 80%,var(--tint))}
+.bx-tools{display:flex;gap:8px;margin-left:auto}
+.bx-hint{transition:opacity .25s}
+.bx-stage.is-zoomed~.bx-ui .bx-hint{opacity:0}
+.bx-btns{display:flex;gap:4px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--bg) 94%,transparent);box-shadow:0 2px 10px #2b1d3a1f;pointer-events:auto}
+.bx-btns button{padding:8px 14px;border:0;border-radius:999px;background:none;color:var(--ink);font:600 13px/1 Figtree,sans-serif;cursor:pointer}
+.bx-zoom button{width:32px;padding:6px 0;font-size:18px;line-height:20px}
+.bx-btns button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.bx-btns button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.bx-btns button:disabled{opacity:.35;cursor:default;background:none}
+.bx-btns button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+
+
+/* Fitted Rows: each frame is the work's own shape; rows share a height and fill the width (sized in JS) */
+.sv-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:40px 22px}
+.sv-grid>li{width:calc(var(--ar) * 300px);flex:none}
+.sv-grid .sw-cover{height:var(--h,300px)}
+
+
+/* ── a piece, once open: the tile grows into this page ── */
+html.zv-lock{overflow:hidden}
+.zv{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow:hidden;color:var(--ink)}
+.zv::backdrop{background:transparent}
+.zv-page{position:absolute;inset:0;display:grid;grid-template-columns:clamp(220px,21vw,320px) minmax(0,1fr);background:var(--bg);opacity:0;transition:opacity .4s ease}
+.zv.is-in .zv-page{opacity:1}
+/* the rail of pieces, like the Off The Clock cards (.cmo-rail / .cmo-ri / .cmo-x come from theme-toggle.css) */
+.zv-rail{min-height:0}
+.zv-list{display:flex;flex-direction:column;gap:10px;flex:1 1 0;min-height:0}
+.zv .cmo-ri{background:var(--tint,#e9e5dc)}
+.zv .cmo-ri::after{background:linear-gradient(transparent 5%,#0c0908b8)}
+.zv .cmo-ri img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 40%}
+.zv-main{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0}
+.zv-x{right:28px;top:18px}
+.zv-body{flex:1;overflow:auto;overscroll-behavior:contain;outline:none}
+.zv-body:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
+.zv-piece{max-width:1240px;margin:0 auto;padding:30px 90px 88px clamp(28px,3.6vw,64px)}
+.zv-hero{height:min(62vh,580px);border-radius:22px}
+.zv-optima .zv-hero,.zv-nexus .zv-hero{height:min(80vh,820px)}
+.zv-feelit .zv-hero{height:min(72vh,660px)}
+.zv-hero>*{transition:none}
+.zv-art{display:grid;place-items:center;width:100%;height:100%}
+.zv:not(.is-landed) .zv-hero{visibility:hidden}
+.zv-rest{opacity:0;transform:translateY(22px);transition:opacity .45s ease .25s,transform .55s cubic-bezier(.3,.7,.3,1) .25s}
+.zv.is-in .zv-rest{opacity:1;transform:none}
+.zv-ph{max-width:42em;margin-top:34px}
+.zv-ph h2{margin:10px 0 0;font:700 clamp(32px,3.6vw,46px)/1.04 Figtree,sans-serif;letter-spacing:-.03em;color:var(--ink)}
+.zv-ph p{margin:14px 0 0;font-size:17px;line-height:1.6;color:var(--ink-soft)}
+.zv-ghost{position:fixed;z-index:5;display:grid;place-items:center;overflow:hidden;border-radius:14px;background:var(--tint);container-type:size;pointer-events:none;visibility:hidden}
+.zv-ghost.is-go{transition:top .58s cubic-bezier(.3,.7,.2,1),left .58s cubic-bezier(.3,.7,.2,1),width .58s cubic-bezier(.3,.7,.2,1),height .58s cubic-bezier(.3,.7,.2,1),border-radius .58s,--gt .58s cubic-bezier(.3,.7,.2,1)}
+
+.st-chips{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0;padding:0;list-style:none}
+.st-chips li{padding:7px 12px;border-radius:999px;background:var(--surface);font:600 12px/1 Figtree,sans-serif;color:var(--ink)}
+.st-stage{display:grid;grid-template-columns:minmax(0,1fr);gap:56px;margin-top:40px;padding:48px clamp(20px,4vw,48px);border-radius:22px;background:var(--tint)}
+.st-block{display:grid;gap:20px;justify-items:center}
+.st-h{justify-self:start}
+
+/* FEEL IT!: real cards, white border and rounded corners included */
+.fi-fan,.fi-row{margin:0;padding:0;list-style:none}
+.fi-fan img,.fi-row img{width:100%;border-radius:5.4% / 4%;box-shadow:0 1px 2px #2b1d3a1f,0 10px 22px -6px #2b1d3a40}
+.fi-fan{--cw:clamp(76px,11vw,150px);position:relative;width:100%;height:calc(var(--cw) * 1.62)}
+.fi-fan li{position:absolute;left:50%;bottom:0;width:var(--cw);margin-left:calc(var(--cw) / -2);transform-origin:50% 135%;
+  transform:translateX(calc(var(--i) * var(--cw) * var(--sp,.34))) rotate(calc(var(--i) * var(--rot,7deg))) translateY(var(--lift,0));transition:transform .45s cubic-bezier(.3,.7,.3,1)}
+.fi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,2vw,22px);width:100%;max-width:600px}
+.fi-row figure,.fi-box figure{margin:0}
+.fi-row figcaption,.fi-box figcaption{margin-top:12px;text-align:center;font:600 14px/1.3 Figtree,sans-serif;color:color-mix(in srgb,var(--ink) 82%,var(--tint))}
+.fi-row img{transition:transform .35s cubic-bezier(.3,.7,.3,1)}
+.fi-box{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.4vw,26px);width:100%}
+.fi-box img{width:100%;aspect-ratio:1500/1254;object-fit:cover;border-radius:6px;box-shadow:0 1px 2px #1b14241f,0 14px 30px -10px #1b142459}
+
+/* Out the Dough business cards that flip */
+.otd-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.2vw,24px);width:100%;margin:0;padding:0;list-style:none;align-items:start}
+.otd-cards li{display:grid;gap:10px;justify-items:center}
+.otd-card{position:relative;display:block;width:100%;aspect-ratio:1200/673;border-radius:5px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.3,1)}
+.otd-card img{width:100%;height:100%;border-radius:5px}
+.otd-still,.otd-face{box-shadow:0 1px 2px #2a10181f,0 12px 26px -10px #2a101866;border-radius:5px}
+.otd-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.otd-back{transform:rotateY(180deg)}
+.otd-flip{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;perspective:1100px;border-radius:5px}
+.otd-flip[aria-pressed="true"] .otd-card{transform:rotateY(180deg)}
+.otd-flip:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.otd-hint{font:500 13px/1.2 Figtree,sans-serif;color:color-mix(in srgb,var(--ink) 80%,var(--tint))}
+
+@media (hover:hover){
+  .fi-fan:hover li{transform:translateX(calc(var(--i) * var(--cw) * .5)) rotate(calc(var(--i) * 9deg)) translateY(var(--lift,0))}
+  .fi-fan li:hover{--lift:-20px}
+  .fi-row figure:hover img{transform:translateY(-8px) rotate(-1.5deg)}
+}
+
+/* preview-only switcher */
+
+@media (prefers-reduced-motion:reduce){
+  .f-ring path,.f-sw{transition:none!important}
+  .sw-tile .bx,.zv-ghost .bx{animation:none}
+  .sw-cover,.sw-cover>*,.bx-zoomer,.fi-fan li,.fi-row img,.otd-card,.zv-page,.zv-rest{transition:none!important}
+}
+
+@media (max-width:700px){
+  .st{width:calc(100% - 32px);padding-top:104px}
+  .st-head p{font-size:15px}
+  .sv-filters{margin:24px 0 28px}
+  .sw-t{font-size:17px}
+  .sv-grid{gap:28px 12px}
+  .zv-piece{width:calc(100% - 32px);padding-top:16px}
+  .zv-hero{height:min(58vh,440px);border-radius:18px}
+  .zv-optima .zv-hero,.zv-nexus .zv-hero{height:min(72vh,600px)}
+  .zv-ph p{font-size:16px}
+  .bx-ui{left:12px;right:12px;bottom:12px}
+  .bx-hint{display:none}
+  .bx-ui{justify-content:center}
+  .bx-btns button{padding:8px 12px}
+  .st-stage{gap:44px;padding:32px 16px;border-radius:18px}
+  .fi-fan{--cw:clamp(70px,21vw,110px);--sp:.22;--rot:5deg}
+  .fi-row{grid-template-columns:repeat(2,1fr);max-width:280px;gap:16px}
+  .fi-box{grid-template-columns:1fr}
+  .otd-cards{grid-template-columns:1fr;max-width:320px}
+}
+@media (max-width:700px){.sv-filters{gap:8px}.sv-filters button{padding:7px 12px 7px 10px;font-size:13.5px}}
+
+
+/* Sticker chips: die-cut stickers with a white edge, each stuck on a little crooked */
+.st[data-chip="4"] .sv-filters{gap:14px;padding:4px}
+.st[data-chip="4"] .sv-filters button{padding:9px 16px 9px 12px;border:0;background:#fff;box-shadow:0 0 0 3px #fff,0 0 0 4px #e5dac6,0 4px 10px rgba(80,50,20,.12);font-weight:600}
+.st[data-chip="4"] .sv-filters button:hover{transform:translateY(-1px)}
+.st[data-chip="4"] .sv-filters button[aria-pressed="true"]{background:color-mix(in srgb,var(--c) 16%,#fff);box-shadow:0 0 0 3px #fff,0 0 0 4.5px var(--c),0 6px 14px rgba(80,50,20,.16)}
+.st[data-chip="4"] .f-ic,.st[data-chip="4"] .f-ic svg{width:18px;height:18px}
+
+/* phones: the rail becomes a strip across the top, as in Off The Clock */
+@media (max-width:760px){
+  .zv-page{display:flex;flex-direction:column}
+  .zv-rail{flex:none;flex-direction:row;height:96px;padding:10px 64px 10px 10px}
+  .zv-list{flex-direction:row;gap:8px}
+  .zv-x{top:36px;right:12px;width:42px;height:42px}
+  .zv-main{flex:1;position:static}
+  .zv-piece{padding:18px 18px 96px}
+}
+
+/* ── FEEL IT!: every card, as a Spotlight with a bar for every card, or a Grid ── */
+.dk{--cw:clamp(118px,12vw,158px);gap:18px;justify-items:stretch;min-width:0;width:100%}
+.dk>*{min-width:0}
+.dk-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.dk-sub{margin-left:8px;font-weight:500;font-size:15px;color:var(--ink-soft);letter-spacing:0}
+.dk-views{display:flex;gap:2px;padding:3px;border-radius:12px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.dk-views button{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:0;border-radius:9px;background:none;color:var(--ink-soft);font:600 14px/1 Figtree,sans-serif;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.dk-views svg{width:17px;height:17px}
+.dk-views button[aria-pressed="true"]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(43,42,36,.12),0 2px 8px -2px rgba(43,42,36,.14)}
+.dk-filters,.dk-colors{display:flex;flex-wrap:wrap;gap:6px}
+.dk-colors[hidden]{display:none}
+.dk-filters button,.dk-colors button{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:0;border-radius:999px;background:#fff;color:var(--ink);font:600 13px/1 Figtree,sans-serif;cursor:pointer;box-shadow:0 0 0 1px var(--rule);transition:box-shadow .2s,background .2s}
+.dk-filters button:hover,.dk-colors button:hover{box-shadow:0 0 0 1px #bdb29c}
+.dk-filters button[aria-pressed="true"],.dk-colors button[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:none}
+.dk-filters .f-c{min-width:0;padding:0;background:none;font:500 12px/1 Figtree,sans-serif;font-variant-numeric:tabular-nums;color:#6a6458}
+.dk-filters button[aria-pressed="true"] .f-c{color:#e6dfd0}
+.dk-colors button{padding:6px 11px;font-size:12.5px}
+.dk-colors i{width:10px;height:10px;border-radius:50%}
+:is(.dk-filters,.dk-colors,.dk-views) button:focus-visible,.dk-arrow:focus-visible,.dk-card:focus-visible,.dk-shuffle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.dk-stage{position:relative}
+.dk-list{margin:0;padding:0;list-style:none}
+.dk-list>li[hidden]{display:none!important}
+.dk-h{display:none}
+.dk-card{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:6.5% / 4.8%}
+.dk-card img{display:block;width:100%;height:auto;border-radius:6.5% / 4.8%;box-shadow:0 1px 2px #2b1d3a24,0 12px 22px -10px #2b1d3a55;transition:transform .4s cubic-bezier(.3,.7,.3,1),box-shadow .4s}
+.dk-arrow{position:absolute;top:50%;z-index:110;display:grid;place-items:center;width:42px;height:42px;margin-top:-21px;padding:0;border:0;border-radius:50%;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 0 0 1px var(--rule),0 10px 20px -10px #2b1d3a66}
+.dk-arrow svg{width:16px;height:16px}
+.dk-arrow:disabled{opacity:.35;cursor:default}
+.dk-prev{left:8px}.dk-next{right:8px}
+
+/* Grid: everything at once, in labeled groups */
+.dk[data-view="grid"] .dk-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:18px 14px}
+.dk[data-view="grid"] .dk-h{display:none}   /* one unbroken grid: no headings between kinds */
+.dk[data-view="grid"] .dk-card:hover img{transform:translateY(-6px);box-shadow:0 2px 3px #2b1d3a24,0 22px 30px -12px #2b1d3a66}
+.dk[data-view="grid"] :is(.dk-arrow,.dk-under,.dk-tl){display:none}
+
+/* Spotlight: one card big in front, its neighbors turned away on either side */
+.dk[data-view="spot"] .dk-list{position:relative;height:calc(var(--cw) * 1.4 * 1.364 + 110px);padding-bottom:70px;margin-bottom:-70px;pointer-events:none;perspective:1100px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.dk[data-view="spot"] .dk-list>li{position:absolute;left:50%;top:14px;width:calc(var(--cw) * 1.4);margin-left:calc(var(--cw) * -.7);
+  pointer-events:auto;
+  transform:translateX(calc(var(--o,0) * var(--cw) * .3 + var(--sg,0) * var(--cw) * .52)) translateZ(calc(var(--ao,0) * -70px - var(--sg,0) * var(--sg,0) * 60px)) rotateY(calc(var(--sg,0) * -42deg));
+  z-index:calc(100 - var(--ao,0));transition:transform .55s cubic-bezier(.3,.7,.3,1),opacity .4s,z-index .32s linear;transform-style:preserve-3d}
+.dk[data-view="spot"] .dk-list>li:not(.is-cur) .dk-card{cursor:pointer}
+/* the cards behind dim with a light veil instead of a filter, which is much cheaper to redraw as they move */
+.dk[data-view="spot"] .dk-list>li .dk-card::after{content:"";position:absolute;inset:0;border-radius:6.5% / 4.8%;background:#1d1626;opacity:0;transition:opacity .4s;pointer-events:none}
+/* the cards beside it stack up, each one fading a little more into the paper, so they melt into each other instead of showing through */
+.dk[data-view="spot"] .dk-list>li .dk-card::after{background:var(--bg)}
+.dk[data-view="spot"] .dk-list>li:not(.is-cur) .dk-card::after{opacity:min(calc(.18 + var(--ao,0) * .13), .8)}
+.dk[data-view="spot"] .dk-list>li:not(.is-cur) .dk-card img{box-shadow:0 0 0 1px #2b1d3a0d,0 8px 20px -10px #2b1d3a33}
+
+/* under the spotlight: the card's name, Shuffle, then the bars */
+/* spotlight: the card's name centered under it, Shuffle off to the right */
+.dk-under{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;margin-top:-4px}
+.dk-now{grid-column:2;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:46px;text-align:center}
+.dk-now b{font:700 19px/1.2 Figtree,sans-serif;letter-spacing:-.01em;color:var(--ink)}
+.dk-now span{font-size:14.5px;color:var(--ink-soft)}
+.dk-shuffle{grid-column:3;justify-self:end;display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border:1px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--ink);font:600 13.5px/1 Figtree,sans-serif;cursor:pointer;transition:background .2s}
+.dk-shuffle svg{width:16px;height:16px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.dk-shuffle:hover{background:var(--surface)}
+.dk-shuffle:hover svg{transform:rotate(90deg)}
+/* the timeline: a rounded bar for every few cards, colored by kind; the kind shows under the bar you're on */
+.dk-tl{position:relative;padding:12px 10px 40px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.dk-tl::-webkit-scrollbar{display:none}
+.dk-bars{display:flex;align-items:flex-end;justify-content:center;gap:6px;height:62px;min-width:calc(var(--n,33) * 15px);touch-action:none;cursor:pointer}
+.dk-bar{--h:28;flex:1 1 0;min-width:10px;max-width:20px;height:calc(var(--h) * 1px);padding:0;border:0;border-radius:999px;background:var(--bc,#bbb);opacity:.88;transition:height .35s cubic-bezier(.3,.8,.3,1),opacity .2s,transform .2s;cursor:pointer}
+.dk-tl.is-scrub .dk-bar{transition:height .18s ease-out}
+.dk-bar:hover{opacity:1;transform:scaleY(1.06);transform-origin:50% 100%}
+.dk-bar.is-cur{opacity:1;box-shadow:0 0 0 2.5px var(--bg),0 0 0 4px var(--ink)}
+.dk-bar:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.dk-bar[data-c="orange"]{--bc:#f08a3c}.dk-bar[data-c="green"]{--bc:#62c92a}.dk-bar[data-c="yellow"]{--bc:#f2c018}.dk-bar[data-c="purple"]{--bc:#9a5fe0}
+.dk-bar[data-k="action"]{background:repeating-linear-gradient(0deg,var(--bc) 0 6px,color-mix(in srgb,var(--bc) 60%,#fff) 6px 9px)}
+.dk-bar[data-k="special"]{background:linear-gradient(0deg,#ff5f6d,#ffb347,#ffe259,#7be495,#56ccf2,#a17fe0)}
+.dk-bar[data-k="wild"]{background:linear-gradient(0deg,#f08a3c 0 25%,#62c92a 25% 50%,#f2c018 50% 75%,#9a5fe0 75%)}
+.dk-bar[data-k="power"]{--bc:#e0403a}
+.dk-bar[data-k="event"]{--bc:#25b8ad}
+.dk-bar[data-k="back"]{--bc:#1f1c24}
+.dk-tipname{position:absolute;bottom:6px;left:0;transform:translateX(-50%) translateY(-4px);padding:6px 10px;border-radius:8px;background:var(--ink);color:var(--bg);font:600 12.5px/1 Figtree,sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+.dk-tipname::before{content:"";position:absolute;left:50%;top:-4px;width:8px;height:8px;margin-left:-4px;border-radius:1.5px;background:inherit;transform:rotate(45deg)}
+.dk-tipname.is-on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* the close-up */
+.zv .dk-zoom{position:fixed;inset:0;z-index:40}
+.dk-zoom[hidden]{display:none}
+.dk-zb{position:absolute;inset:0;background:rgba(22,16,30,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .45s ease;cursor:zoom-out}
+.dk-zoom.is-on .dk-zb{opacity:1}
+.dk-zf{position:absolute;margin:0;transform-origin:0 0;transition:transform .52s cubic-bezier(.3,.75,.2,1),opacity .3s;pointer-events:none}
+.dk-zi{display:block;width:100%;height:auto;border-radius:6.5% / 4.8%;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.dk-zc{position:absolute;left:0;right:0;top:calc(100% + 14px);display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;color:#fff;opacity:0;transition:opacity .3s ease}
+.dk-zoom.is-on .dk-zc{opacity:1;transition-delay:.3s}
+.dk-zc b{font:700 18px/1.1 Figtree,sans-serif}
+.dk-zc span{font:500 14px/1.2 Figtree,sans-serif;opacity:.8}
+.dk-zbtn{position:absolute;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#2b2a24;font-size:15px;cursor:pointer;opacity:0;transition:opacity .3s,transform .3s}
+.dk-zoom.is-on .dk-zbtn{opacity:1}
+.dk-zbtn svg{width:18px;height:18px}
+.dk-zbtn:hover{transform:scale(1.06)}
+.dk-zbtn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.dk-zx{right:24px;top:20px}
+.dk-zp{left:24px;top:50%;margin-top:-24px}
+.dk-zn{right:24px;top:50%;margin-top:-24px}
+
+@media (max-width:700px){
+  .dk{--cw:104px}
+  .dk-top{flex-direction:column;align-items:flex-start}
+  .dk-filters{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none}
+  .dk-filters button{flex:none}
+  .dk[data-view="grid"] .dk-list{grid-template-columns:repeat(3,1fr);gap:14px 10px}
+  .dk-prev{left:-4px}.dk-next{right:-4px}
+  .dk-now b{font-size:17px}
+  .dk-zp,.dk-zn{top:auto;bottom:22px;margin-top:0}
+  .dk-zp{left:calc(50% - 60px)}.dk-zn{right:calc(50% - 60px)}
+  .dk-zx{right:14px;top:14px}
+}
+@media (prefers-reduced-motion:reduce){.dk-list>li,.dk-card img,.dk-zf,.dk-zb,.dk-zc{transition:none!important}}
+
+/* ── the filters inside an open piece: a bar across the top ── */
+.zv .zv-list .cmo-ri[hidden]{display:none}
+.zv .zf-top{display:flex;flex:none;flex-wrap:wrap;gap:12px;margin:0;padding:22px 90px 4px clamp(28px,3.6vw,64px)}
+/* the bar lines up with the close button: same top, centered on it */
+.st .zv .zf-top.sv-filters{padding:21px 96px 4px clamp(28px,3.6vw,64px);align-items:center}
+/* the close button reacts like the one on Off the Clock: it fills brown, no spin */
+.zv .cmo-x,.zv .cmo-x:hover{transform:none;transition:background .18s,color .18s}
+.zv .cmo-x:hover{opacity:1;background:#603b27;color:#fffaf1}
+.zv .zv-piece{padding-top:20px}
+@media (max-width:760px){
+  .zv .zf-top{flex-wrap:nowrap;overflow-x:auto;gap:10px;padding:10px 16px 6px;scrollbar-width:none}
+  .st .zv .zf-top.sv-filters{padding:12px 16px 8px}
+  .zv .zf-top button{flex:none}
+  .zv .zv-piece{padding-top:12px}
+}
+
+/* open, the box lies flat, so it can fill more of its space */
+.zv-hero .bx-scene{--bw:min(68cqw,96cqh)}
+.zv[data-pl="2"] .zv-hero .bx-scene{--bw:min(80cqw,104cqh)}
+
+/* ── an open piece: the work and its story side by side, no colored frame ── */
+.zv[data-pl] .zv-piece{padding-bottom:110px}
+.zv[data-pl] .zv-ghost.is-go{transition:top .58s cubic-bezier(.3,.7,.2,1),left .58s cubic-bezier(.3,.7,.2,1),width .58s cubic-bezier(.3,.7,.2,1),height .58s cubic-bezier(.3,.7,.2,1),border-radius .58s,background .58s,--gt .58s cubic-bezier(.3,.7,.2,1)}
+/* the work itself sits on the page, sections split by a thin line */
+.zv[data-pl] .st-stage{gap:0;margin-top:34px;padding:0;border-radius:0;background:none}
+.zv[data-pl] .st-block{padding:40px 0;border-top:1px solid var(--rule)}
+.zv[data-pl] .st-block:last-child{padding-bottom:0}
+.zv[data-pl] .dk-views{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.zv[data-pl] .fi-row figcaption,.zv[data-pl] .fi-box figcaption,.zv[data-pl] .otd-hint{color:var(--ink-soft)}
+.zv[data-pl="2"] .zv-piece{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);gap:0 48px;align-items:center}
+.zv[data-pl="2"] .zv-rest{display:contents}
+.zv[data-pl="2"] .zv-hero{grid-column:1;grid-row:1;height:min(58vh,520px);background:var(--surface)}
+.zv[data-pl="2"] .zv-ph{grid-column:2;grid-row:1;margin:0}
+.zv[data-pl="2"] .st-stage{grid-column:1/-1;grid-row:2}
+.zv[data-pl="2"] .zv-ghost.is-go{background:var(--surface)}
+/* the story and the work fade in on their own */
+.zv[data-pl="2"] :is(.zv-ph,.st-stage){opacity:0;transform:translateY(22px);transition:opacity .45s ease .25s,transform .55s cubic-bezier(.3,.7,.3,1) .25s}
+.zv.is-in[data-pl="2"] :is(.zv-ph,.st-stage){opacity:1;transform:none}
+
+@media (max-width:760px){
+  .zv[data-pl] .zv-piece{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-bottom:150px}
+  .zv[data-pl] .zv-ph{position:static;margin:24px 0 0}
+  .zv[data-pl] .zv-hero{height:min(48vh,380px)}
+  .zv[data-pl] .st-block{padding:32px 0}
+}
+
+/* grid: hover a card for its name and kind */
+.dk-card{position:relative}
+.dk-lab{position:absolute;left:7px;right:7px;bottom:7px;display:flex;flex-direction:column;gap:3px;padding:8px 9px;border-radius:9px;background:rgba(30,24,30,.88);color:#fff;text-align:left;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .4s cubic-bezier(.3,.7,.3,1);pointer-events:none}
+.dk-lab b{font:700 12.5px/1.15 Figtree,sans-serif}
+.dk-lab span{font:500 11px/1.2 Figtree,sans-serif;color:#e4dccd}
+.dk:not([data-view="grid"]) .dk-lab{display:none}
+.dk[data-view="grid"] .dk-card:is(:hover,:focus-visible) .dk-lab{opacity:1;transform:translateY(-6px)}
+.dk[data-view="grid"] .dk-card:focus-visible img{transform:translateY(-6px)}
+
+/* the kind and color filters, kept together */
+.dk-ctl{display:grid;gap:10px;justify-items:start;min-width:0}
+
+/* Side Column: in both views the filters stand in a column beside the cards and stay put while you scroll */
+@media (min-width:761px){
+  .dk{grid-template-columns:176px minmax(0,1fr);column-gap:28px;align-items:start}
+  .dk-top{grid-column:1/-1}
+  .dk-ctl{grid-column:1;grid-row:2;position:sticky;top:16px;display:flex;flex-direction:column;align-items:stretch;gap:18px}
+  .dk-stage{grid-column:2;grid-row:2;min-width:0}
+  /* in spotlight the title, Shuffle and the timeline sit under the cards, beside the column */
+  .dk:not([data-view="grid"]) .dk-ctl{grid-row:2/span 3}
+  .dk-under{grid-column:2;grid-row:3}
+  .dk-tl{grid-column:2;grid-row:4;min-width:0}
+  .dk :is(.dk-filters,.dk-colors){flex-direction:column;flex-wrap:nowrap;gap:2px}
+  .dk :is(.dk-filters,.dk-colors) button{justify-content:space-between;padding:9px 12px;border-radius:9px;background:none;box-shadow:none}
+  .dk :is(.dk-filters,.dk-colors) button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+  .dk :is(.dk-filters,.dk-colors) button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  .dk .dk-colors{padding-top:14px;border-top:1px solid var(--rule)}
+  .dk .dk-colors button{justify-content:flex-start;gap:10px;font-size:13px}
+}
+@media (max-width:760px){
+  /* on phones the column becomes a bar that sticks to the top of the grid */
+  .dk[data-view="grid"] .dk-ctl{position:sticky;top:0;z-index:20;margin:0 -14px;padding:10px 14px;border-bottom:1px solid var(--rule);background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .dk[data-view="grid"] :is(.dk-filters,.dk-colors){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
+  .dk[data-view="grid"] :is(.dk-filters,.dk-colors) button{flex:none}
+  .dk-under{display:flex;flex-direction:column;align-items:center;gap:10px}
+}
+/* the spotlight's own arrows step back while a card is open big, so only the close-up's arrows show */
+.zv.dk-zooming .dk-arrow{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.dk-lab{transition:none}}
+
+/* the print layout art: tap to see it big */
+.fi-zoom{display:block;width:100%;padding:0;border:0;border-radius:6px;background:none;cursor:zoom-in;transition:transform .35s cubic-bezier(.3,.7,.3,1)}
+.fi-zoom:hover{transform:translateY(-3px)}
+.fi-zoom:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.fi-zoom img{display:block}
+@media (prefers-reduced-motion:reduce){.fi-zoom{transition:none}.fi-zoom:hover{transform:none}}
+
+/* the nudge that shows when you scroll past the box without holding Ctrl / ⌘ */
+.bx-wheel{position:absolute;z-index:4;left:50%;top:50%;padding:10px 16px;border-radius:999px;background:rgba(36,28,40,.86);color:#fff;font:600 14px/1.2 Figtree,sans-serif;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.96);transition:opacity .2s,transform .3s cubic-bezier(.3,.7,.3,1)}
+.bx-wheel.is-on{opacity:1;transform:translate(-50%,-50%)}
+@media (hover:none){.bx-wheel{display:none}}
+
+/* the Spotlight / Grid switch, docked upright in the right margin while you scroll the grid */
+.dk-views.is-docked{position:fixed;z-index:30;right:auto;left:calc(100% - 92px);top:calc(50% - 46px);flex-direction:column;gap:3px;padding:4px;border-radius:14px;background:var(--bg);box-shadow:0 0 0 1px var(--rule),0 14px 30px -14px rgba(43,42,36,.45)}
+.dk-views.is-docked button{justify-content:center;padding:11px}
+.dk-views.is-docked{transition:opacity .25s,translate .3s cubic-bezier(.3,.7,.2,1)}
+.dk-views.is-away{opacity:0;translate:14px 0;pointer-events:none}
+.dk-views.is-docked button[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:none}
+.dk-views.is-docked .dk-vl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dk-views.is-docked button::after{content:attr(data-tip);position:absolute;right:calc(100% + 10px);top:50%;translate:0 -50%;padding:6px 9px;border-radius:7px;background:var(--ink);color:var(--bg);font:600 12px/1 Figtree,sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.dk-views.is-docked button:is(:hover,:focus-visible)::after{opacity:1}
+.dk-views.is-docked button{position:relative}
+@media (max-width:760px){.dk-views.is-docked{left:auto;right:12px;top:auto;bottom:96px}}
+
+/* Out the Dough: the business cards (front and back) and the logo ideas, three across */
+.otd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,28px) clamp(14px,2vw,22px);width:100%;margin:0;padding:0;list-style:none}
+.otd-grid li{display:grid;gap:10px;align-content:start}
+.otd-tile{border-radius:5px}
+.otd-tile img{width:100%;height:auto;border-radius:5px;box-shadow:0 1px 2px #2a10181f,0 12px 26px -10px #2a101866}
+.otd-cap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0;font:600 14px/1.3 Figtree,sans-serif;color:var(--ink)}
+.otd-kind{padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);font:600 11.5px/1.2 Figtree,sans-serif;color:var(--ink-soft)}
+.otd-kind.is-logo{background:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 55%,transparent);color:var(--accent)}
+@media (max-width:700px){.otd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Studio sits under Work, so its header starts with a way back, like the case studies' */
+.st-back{display:inline-flex;align-items:center;gap:7px;margin:0 0 14px;font:600 14px/1 Figtree,sans-serif;color:var(--ink-soft);text-decoration:none;transition:color .2s,gap .25s}
+.st-back:hover{color:var(--ink);gap:10px}
+.st-back:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){.st-back{transition:none}}
+
+/* the card in front of the spotlight lifts a little and casts a deeper, darker shadow, so it stands apart from its neighbors */
+.dk[data-view="spot"] .dk-list>li.is-cur .dk-card img{transform:translateY(-8px);box-shadow:0 2px 4px #2b1d3a1a,0 18px 30px -14px #2b1d3a47,0 34px 60px -32px #2b1d3a40}
+@media (prefers-reduced-motion:reduce){.dk[data-view="spot"] .dk-list>li.is-cur .dk-card img{transform:none}}
+
+/* Out the Dough: the business card, as a real card you can turn over */
+.c3-stage{position:relative;display:grid;place-items:center;width:100%;height:100%;cursor:grab;touch-action:pan-y;outline:none;container-type:size}
+.c3-stage:active{cursor:grabbing}
+.c3-stage:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
+.c3-scene{position:relative;width:min(70cqw,calc(68cqh * 1200 / 673));aspect-ratio:1200/673;perspective:1600px}
+.c3-card{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.c3-face{position:absolute;inset:0;border-radius:clamp(6px,1.4cqw,14px);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#000;box-shadow:0 0 0 1px #ffffff14 inset}
+.c3-face img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.c3-back{transform:rotateY(180deg)}
+.c3-shadow{position:absolute;inset:8% 6% -6%;border-radius:50%;background:radial-gradient(closest-side,#1d16264d,transparent);filter:blur(14px);transform:translateY(10%)}
+.c3-ui .c3-swap{display:flex;align-items:center;gap:9px;padding:4px 12px 4px 4px;border:0;border-radius:999px;background:color-mix(in srgb,var(--bg) 94%,transparent);box-shadow:0 2px 10px #2b1d3a1f;color:var(--ink);font:600 13px/1 Figtree,sans-serif;cursor:pointer;pointer-events:auto;transition:transform .2s}
+.c3-swap img{width:54px;height:auto;aspect-ratio:1200/673;border-radius:5px;display:block;box-shadow:0 1px 3px #0003;transition:transform .25s}
+.c3-swap:hover img{transform:rotate(-4deg) scale(1.06)}
+.c3-swap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:760px){.c3-scene{width:84cqw}.c3-swap img{width:44px}}
+@media (prefers-reduced-motion:reduce){.c3-swap img,.c3-swap{transition:none}}
+
+/* the Studio tiles sit on the same warm paper as the open piece, instead of a purple or pink tint for each */
+.sv-grid .sw-cover{background:var(--surface);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 6%,transparent)}
+.sv-grid .sw-tile:hover .sw-cover{background:color-mix(in srgb,var(--surface) 93%,var(--ink))}
+
+/* the flying box blends from its size on the tile to its size in the open piece as it travels */
+@property --gt{syntax:'<number>';inherits:true;initial-value:0}
+.zv-ghost .bx-scene{--bw:calc(min(56cqw,76cqh) * (1 - var(--gt,0)) + min(68cqw,96cqh) * var(--gt,0))}
+.zv[data-pl="2"] .zv-ghost .bx-scene{--bw:calc(min(56cqw,76cqh) * (1 - var(--gt,0)) + min(80cqw,104cqh) * var(--gt,0))}
+/* the flying copy is measured before it has a size; without this its camera eased in from zero, which ballooned the box */
+.zv-ghost .bx-zoomer{transition:none}
+
+/* the deck is for clicking and dragging, not for selecting: a stray drag no longer paints the cards in the brown selection color */
+.dk-list,.dk-tl,.dk-arrow,.dk-card,.dk-under,.dk button,.dk-zoom .dk-zi,.c3-stage,.c3-ui,.bx-stage,.bx-ui,.otd-grid{-webkit-user-select:none;user-select:none}
+.dk-card img,.otd-tile img{-webkit-user-drag:none}
+.dk-card img::selection,.dk-card::selection{background:transparent}
+
+/* the tile that flies open is on the same paper as the tiles now, not the old purple tint */
+.zv .zv-ghost,.zv[data-pl] .zv-ghost{background:var(--surface)}

@@ -1,0 +1,375 @@
+<!doctype html>
+<html data-style="paper" lang="en">
+<head><link rel="icon" type="image/png" sizes="16x16" href="../fav16.png?v=16"><link rel="icon" type="image/png" sizes="32x32" href="../fav32.png?v=16"><link rel="icon" type="image/png" sizes="64x64" href="../fav64.png?v=16">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Linguistics Club | Jared Martinez</title>
+  <meta name="description" content="Case study: the UC Davis Linguistics Club website, built with #include. I focused on competitive research, user interviews and the club’s visual identity, and designed the About Us page.">
+  <meta name="theme-color" content="#fcf8ed">
+
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/case-study.css">
+  <link rel="stylesheet" href="../css/lc.css?v=6">
+  <link rel="stylesheet" href="../css/dark.css">
+  <script>(function(){try{history.scrollRestoration='manual'}catch(e){}if(location.hash)return;var m=false;['wheel','touchstart','keydown','mousedown'].forEach(function(e){addEventListener(e,function(){m=true},{passive:true,once:true})});var de=document.documentElement;de.style.scrollBehavior='auto';setTimeout(function(){de.style.scrollBehavior=''},1800);function top(){if(!m&&(window.scrollY||de.scrollTop)){try{scrollTo({top:0,left:0,behavior:'instant'})}catch(e){scrollTo(0,0)}}}top();addEventListener('DOMContentLoaded',top);addEventListener('load',function(){top();var n=0;(function t(){top();if(++n<30)setTimeout(t,50)})()});addEventListener('pageshow',function(){m=false;top()})})()</script>
+  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+  <link rel="stylesheet" href="../css/theme-toggle.css">
+<link rel="stylesheet" href="../css/studio.css?v=17">
+<link rel="stylesheet" href="../css/editions.css"><link rel="stylesheet" href="../css/details.css?v=35"><script defer src="../js/details.js?v=14"></script><link rel="stylesheet" href="../identity.css?v=16"><style>img.summary-head,img.tcs-ask-av{filter:brightness(0);background:transparent;object-fit:contain;flex:none}html.jm-dark img.summary-head,html.jm-dark img.tcs-ask-av{filter:brightness(0) invert(1)}</style></head>
+<body id="top">
+
+<body id="top">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0.000" stop-color="#ff6fb8"/><stop offset="0.167" stop-color="#9b7bff"/><stop offset="0.333" stop-color="#4db3ff"/><stop offset="0.500" stop-color="#46d9ae"/><stop offset="0.667" stop-color="#ffcf4d"/><stop offset="0.833" stop-color="#ff9a6b"/><stop offset="1.000" stop-color="#ff6fb8"/><animateTransform attributeName="gradientTransform" type="rotate" from="0 .5 .5" to="360 .5 .5" dur="9s" repeatCount="indefinite"/></linearGradient></defs></svg>
+  <nav class="navbar" aria-label="Main">
+    <a class="nav-logo" href="../index.html" aria-label="Jared Martinez, home"><img class="portrait" src="../figure-head.webp?v=1" alt=""><span aria-label="Jared Martinez">Jared Mart<b class="dotletter"><i class="pin"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="dropcolor" cx=".53" cy=".58" r=".58" fx=".56" fy=".74"><stop stop-color="#ffbe48"/><stop offset=".28" stop-color="#ef8a1c"/><stop offset=".57" stop-color="#c25a0c"/><stop offset=".79" stop-color="#87360e"/><stop offset=".92" stop-color="#ab4c16"/><stop offset="1" stop-color="#ffb362"/></radialGradient></defs><circle cx="20" cy="20" r="18" fill="url(#dropcolor)"/><path fill="#fff5d8" opacity=".93" d="M7 14Q11 3 23 5Q26 6 21 7Q13 8 10 15Q7 17 7 14Z"/><ellipse cx="26.5" cy="7.7" rx="1.5" ry="1.1" fill="#fff8df"/><path d="M19 35 Q30 36 34 25 Q30 33 19 35" fill="#ffe49e"/><path d="M6 22 Q6 29 12 32" stroke="#ffc770" stroke-width="1.2" fill="none"/></svg></i>ı</b>nez</span></a>
+    <div class="nav-right">
+      <div class="nav-links" id="nav-menu"><a class="nav-link" href="../index.html">Work</a><a class="nav-link" href="../shelf.html">Collection</a><a class="nav-link" href="../passersby.html">Doodle Board</a><a class="nav-link" href="../about.html">About</a><a class="nav-link nav-contact-m" data-site="email" href="#">Email</a><a class="nav-link nav-contact-m" data-site="linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="nav-link nav-contact-m" href="https://x.com/jaredmartinezux" target="_blank" rel="noopener noreferrer">X (Twitter)</a><a class="nav-link nav-contact-m" data-site="resume" data-root="../" href="#" target="_blank" rel="noopener noreferrer">Résumé</a></div><div class="wt" data-wt><button class="wt-btn" type="button" aria-expanded="false" aria-controls="wt-menu">Let’s work together<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="wt-menu" id="wt-menu"><button class="wt-item" type="button" data-copy-email><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><span>Email<small data-email-text></small></span><i>Copy</i></button><a class="wt-item" data-site="linkedin" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8 10.5V16M8 7.8v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6V16"/></svg><span>LinkedIn</span><i>↗</i></a><a class="wt-item" href="https://x.com/jaredmartinezux" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h5L21 21h-5ZM21 3l-7.6 8.6M3 21l7.5-8.5"/></svg><span>X (Twitter)</span><i>↗</i></a><a class="wt-item" data-site="resume" data-root="../" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z"/><path d="M14 3.5V8h4M9.5 12.5h5M9.5 15.5h5"/></svg><span>Résumé</span><i>↗</i></a></div></div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span class="nav-toggle-bars" aria-hidden="true"></span></button>
+    </div>
+  </nav>
+
+
+  <section class="work-card pc case-hero pc-lc" style="view-transition-name:vt-linguistics" aria-label="Linguistics Club"><div class="pc-text"><a class="case-back" href="../index.html#projects"><span aria-hidden="true">←</span> Work</a><div class="pc-brand" style="view-transition-name:vt-linguistics-brand"><img src="../assets/img/logo-linguistics.webp" alt="" width="28" height="28">Linguistics Club</div><h1 class="pc-title" style="view-transition-name:vt-linguistics-title">Club Website &amp; Visual Identity</h1><p class="pc-desc">A first website and brand for a new club. I led its creative direction, building the look around its mascot, the Wug, so it feels like a student club and not a department.</p></div><div class="work-cover pc-media" style="view-transition-name:vt-linguistics-media"><div class="work-still has-pv" role="img" aria-label="The Linguistics Club site: the home page and the About Us page on desktop, and About Us on a phone"><div class="pv-stage pv-lc"><span class="pv" style="--i:0;left:3%;top:6%;width:52%"><img src="../assets/img/lc-pv-home.webp" alt="" width="1000" height="625" loading="lazy"></span><span class="pv" style="--i:1;left:31%;top:34%;width:52%"><img src="../assets/img/lc-pv-about.webp" alt="" width="1000" height="625" loading="lazy"></span><span class="pv pv-m" style="--i:2;left:81%;top:14%;width:15%"><img src="../assets/img/lc-pv-m.webp" alt="" width="360" height="725" loading="lazy"></span></div></div></div></section>
+  <div class="tcs is-lc" id="tcs">
+    <aside class="tcs-side" aria-label="Case study">
+      <div class="tcs-side-in">
+        <a class="tcs-back" href="../index.html#projects"><span aria-hidden="true">←</span> Back</a>
+        <div class="tcs-mode" role="radiogroup" aria-label="Reading mode">
+          <button type="button" role="radio" aria-checked="true" data-mode="full">Full</button>
+          <button type="button" role="radio" aria-checked="false" data-mode="tldr">TL;DR</button>
+        </div>
+        <button class="tcs-ask-m" type="button" data-ask-open aria-controls="tcs-ask"><img class="summary-head" src="../Brown-tight.png" width="21" height="21" alt="">AI Summarize</button>
+        <nav class="tcs-toc" aria-label="Sections">
+          <a href="#overview">Overview</a>
+          <a href="#context">Context</a>
+          <a href="#research">Research</a>
+          <a href="#synthesis" data-full>Synthesis</a>
+          <a href="#brand">Visual Identity</a>
+          <a href="#ia" data-full>Information Architecture</a>
+          <a href="#wireframes">Wireframes</a>
+          <a href="#testing">Usability Testing</a>
+          <a href="#final">Final Design</a>
+          <a href="#reflection" data-full>Reflection</a>
+        </nav>
+        <div class="tcs-tools">
+          <button type="button" data-ask-open aria-controls="tcs-ask"><img class="summary-head" src="../Brown-tight.png" width="21" height="21" alt="">AI Summarize</button>
+          <button type="button" data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><span>Copy Link</span></button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="tcs-main">
+      <!-- ═══ OVERVIEW ═══ -->
+      <header class="tcs-hero" id="overview" data-sec>
+        <div class="tcs-meta">
+          <dl>
+            <div><dt>Role</dt><dd>Product Designer<br>Brand &amp; Creative Direction</dd></div>
+            <div><dt>Team</dt><dd>8 Designers, 8 Developers<br>2 Leads on Each Team</dd></div>
+            <div><dt>Timeline</dt><dd>Jan – May 2026<br>Winter – Spring</dd></div>
+            <div><dt>Tools</dt><dd>Figma, FigJam</dd></div>
+          </dl>
+          <div class="stat-row" data-case="linguistics" data-count-view><span class="stat-pill stat-read" title="Estimated reading time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span data-read-full>5 min read</span><span data-read-tldr>2 min read</span></span></div>
+        </div>
+        <p class="tcs-lede"><strong>Linguistics Club</strong> started at UC Davis this school year, and with <strong>#include</strong> our team designed its first website. The club had a mascot but no real brand, so I led <u>branding and creative direction</u>: I built the <u>visual identity around the Wug</u> and made the first graphics the team designed from. I also ran four user interviews and a competitive analysis, and designed the About Us page.</p>
+      </header>
+
+      <!-- ═══ CONTEXT ═══ -->
+      <section class="tcs-row" id="context" data-sec>
+        <h2>Context</h2>
+        <div class="tcs-body">
+          <p>Linguistics Club is mostly a <strong>community space</strong>: casual talks, shared research, and anyone curious about language is welcome, major or not. The club didn’t want a recruiting page. They wanted a <strong>home base for members</strong>: meeting archives, club resources, and what the club is and does.</p>
+        </div>
+      </section>
+      <div class="tcs-panel tcs-pad tcs-three reveal" role="group" aria-label="Who the site is for, and its job">
+        <div class="tcs-col"><span class="tcs-pill">Primary</span><p class="tcs-think">Current members</p><p class="tcs-who">Need meetings, notes and resources in one place</p></div>
+        <div class="tcs-col"><span class="tcs-pill">Secondary</span><p class="tcs-think">Curious students</p><p class="tcs-who">Interested in linguistics, not always majors</p></div>
+        <div class="tcs-col"><span class="tcs-pill is-good">The Site’s Job</span><p class="tcs-think">A resource hub</p><p class="tcs-who">Not a recruiting tool</p></div>
+      </div>
+      <div class="tcs-cards" data-full>
+        <div class="tcs-card"><h3>What the Club Had</h3><p>A few colors (blue, cream and purple) and the Wug, from the famous <strong>Wug Test</strong>, where children are shown a made-up bird-like creature and asked to pluralize it. There was <strong>no brand system</strong> to build a website on: no type, graphics or guidelines.</p></div>
+        <div class="tcs-card"><h3>How It Should Feel</h3><p>Friendly, playful and community-minded. It should <strong>feel like a student club</strong>, not a department or an academic institution.</p></div>
+      </div>
+      <section class="tcs-row tcs-row-tight">
+        <h3>What We Set Out to Solve</h3>
+        <div class="tcs-body">
+          <ol class="tcs-list">
+            <li><strong>A central resource hub</strong> for meetings, notes and club resources.</li>
+            <li><strong>A source of linguistic discovery</strong>, pointing students to linguistics programs and research at UC Davis.</li>
+            <li><strong>A club identity and brand</strong> that feels like the club’s own.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ═══ RESEARCH ═══ -->
+      <section class="tcs-row" id="research" data-sec>
+        <h2>Research</h2>
+        <div class="tcs-body">
+          <p>I started with a <strong>competitive analysis</strong> of two language clubs’ websites, looking at what worked and what was missing.</p>
+        </div>
+      </section>
+      <div class="tcs-panel tcs-pad lc-vs reveal" role="group" aria-label="Competitive analysis of two club websites">
+        <div class="tcs-col"><span class="tcs-pill">Oxford Language Club</span><ul class="tcs-checks is-good"><li>Strong interactions and animations</li></ul><ul class="tcs-checks is-bad"><li>Color palette underused, weak branding</li><li>Hard to tell page sections apart</li></ul></div>
+        <div class="tcs-col"><span class="tcs-pill">Bruin Linguists Society</span><ul class="tcs-checks is-good"><li>Good use of a wug logo for branding</li></ul><ul class="tcs-checks is-bad"><li>No consistent colors or fonts</li><li>Homepage too sparse, a weak first impression</li></ul></div>
+      </div>
+      <section class="tcs-row tcs-row-tight">
+        <h3>The Gap</h3>
+        <div class="tcs-body">
+          <p class="tcs-callout">Neither site had a <strong>strong visual identity or consistent branding</strong>. That was the gap for us to fill.</p>
+        </div>
+      </section>
+      <section class="tcs-row tcs-row-tight">
+        <h3>User Interviews</h3>
+        <div class="tcs-body">
+          <p>Our team wrote interview questions on one shared board and voted on the strongest, from “What drew you to the club?” to “What would you change about the Wug?” I interviewed <strong>four people: one general member and three board members</strong>. Three things stood out.</p>
+        </div>
+      </section>
+      <div class="tcs-panel tcs-pad tcs-three tcs-fixes reveal" tabindex="0" role="group" aria-label="What members told us">
+        <div class="tcs-col"><span class="tcs-pill">Community Is a Core Value</span><p class="tcs-who">All four talked about belonging: a welcoming, judgment-free place to meet people who love language.</p></div>
+        <div class="tcs-col"><span class="tcs-pill">Students Want to Find Opportunities</span><p class="tcs-who">Three of the four wanted to hear about volunteering, research and new courses.</p></div>
+        <div class="tcs-col"><span class="tcs-pill is-good">The Wug Is Loved</span><p class="tcs-who">All three board members liked it and were happy for us to change the colors. One asked us to keep its silhouette, and another suggested a UC Davis version.</p></div>
+      </div>
+
+      <!-- ═══ SYNTHESIS ═══ -->
+      <section class="tcs-row" id="synthesis" data-sec data-full>
+        <h2>Synthesis</h2>
+        <div class="tcs-body">
+          <p>We sorted every interview note into an <strong>affinity map</strong>. Three clusters shaped our visual and structural decisions: <strong>meeting times and accessibility</strong>, <strong>color palette and branding</strong>, and <strong>community</strong>.</p>
+        </div>
+      </section>
+      <figure class="tcs-panel tcs-pad lc-figure reveal" data-full>
+        <img src="../assets/img/lc-affinity.webp" alt="Final affinity map with clusters for visual hierarchy, the Wug, meeting times and accessibility, color palette and branding, community, and finding info" width="1314" height="826" loading="lazy">
+        <figcaption>Our final affinity map.</figcaption>
+      </figure>
+      <figure class="tcs-panel tcs-pad tcs-split reveal" data-full>
+        <img src="../assets/img/lc-persona.webp" alt="Persona sheet for Wuglinda Grande, a 22-year-old linguistics major and transfer student" width="801" height="688" loading="lazy">
+        <div>
+          <span class="tcs-pill">Meet Wuglinda</span>
+          <ul class="tcs-checks">
+            <li><b>A third-year transfer student</b> still finding her people in linguistics.</li>
+            <li><b>She wants</b> friends in the major, plus internships and networking.</li>
+            <li><b>Inconsistent meeting times</b> confuse her, and she sometimes misses meetings.</li>
+            <li><b>She can’t find past meeting notes</b>, and doesn’t check Discord or Instagram often.</li>
+          </ul>
+        </div>
+      </figure>
+      <section class="tcs-row tcs-row-tight">
+        <h3>From Insight to Brand</h3>
+        <div class="tcs-body">
+          <p class="tcs-callout">Members see linguistics as <strong>approachable, not intimidating</strong>, and the Wug is the club’s <strong>most recognizable asset</strong>. So the Wug became the <strong>anchor of the whole graphic system</strong>, with a cool, inviting palette built around it.</p>
+        </div>
+      </section>
+
+      <!-- ═══ VISUAL IDENTITY ═══ -->
+      <section class="tcs-row" id="brand" data-sec>
+        <h2>Visual Identity</h2>
+        <div class="tcs-body">
+          <p>With no brand to build on, I took on <strong>creative direction</strong>. I was the first to apply our design system, making the graphics that became the team’s <strong>visual reference point</strong>: soft wavy dividers, sparkles, wobbly photo frames, and the Wug banner. I kept the Wug’s <strong>pointy head and tail silhouette</strong>, as the board asked, and put it in the club’s new colors.</p>
+        </div>
+      </section>
+      <figure class="tcs-panel tcs-pad lc-figure lc-banner reveal">
+        <img src="../assets/img/lc-banner.webp" alt="A lavender banner with sparkles, a Wug outline and the word wug in puffy letters" width="1296" height="252" loading="lazy">
+        <figcaption>The Wug banner I made for the site.</figcaption>
+      </figure>
+      <figure class="tcs-panel tcs-pad tcs-split reveal" data-full>
+        <img src="../assets/img/lc-system.webp" alt="The Linguistics design system: color ramps, type sizes, a 4px soft grid and graphic shapes" width="929" height="706" loading="lazy">
+        <div>
+          <span class="tcs-pill">The Design System</span>
+          <ul class="tcs-checks">
+            <li><b>Color ramps</b> in navy, purple and lavender.</li>
+            <li><b>A type scale</b> from a 124px display to 14px captions.</li>
+            <li><b>A 4px soft grid</b> with rounded corners throughout.</li>
+            <li><b>Graphic shapes</b>: a sparkle, a soft badge and the Wug.</li>
+          </ul>
+        </div>
+      </figure>
+      <section class="tcs-row tcs-row-tight">
+        <h3>The Ripple Effect</h3>
+        <div class="tcs-body">
+          <p>My graphics set the tone for the whole site. Each page was built by a different teammate, and they all <strong>share one visual identity</strong>.</p>
+        </div>
+      </section>
+      <div class="tcs-panel tcs-pad lc-ripple reveal" role="group" aria-label="Three pages of the site that share the same graphics">
+        <figure><img src="../assets/img/lc-home.webp" alt="The home page: a speech-bubble Linguistics Club title beside a large Wug, over the wug banner" width="1600" height="911" loading="lazy"><figcaption>Home</figcaption></figure>
+        <figure><img src="../assets/img/lc-archive.webp" alt="The Archive page header with puffy outlined badges and the wug banner" width="1000" height="569" loading="lazy"><figcaption>Archive</figcaption></figure>
+        <figure><img src="../assets/img/lc-opps.webp" alt="The Opportunities page header with three outlined Wugs" width="1000" height="569" loading="lazy"><figcaption>Opportunities</figcaption></figure>
+      </div>
+
+      <!-- ═══ INFORMATION ARCHITECTURE ═══ -->
+      <section class="tcs-row" id="ia" data-sec data-full>
+        <h2>Information Architecture</h2>
+        <div class="tcs-body">
+          <p>We split the site by page, and I took <strong>About Us</strong>. It’s the most brand-expressive page, and often the first place a new member goes to see who runs the club. It had to <strong>feel welcoming to someone deciding whether they belong</strong>.</p>
+        </div>
+      </section>
+      <figure class="tcs-panel tcs-pad lc-ia reveal" data-full>
+        <img src="../assets/img/lc-ia.webp" alt="The site map: Home, About, Archive and Opportunities under the navigation bar, plus the footer" width="1318" height="458" loading="lazy">
+        <img src="../assets/img/lc-ia-mine.webp" alt="Close-up of the About branch: Club Mission, Meet the Board with profiles, and FAQ" width="747" height="595" loading="lazy">
+        <figcaption>The full site map, and my About Us branch.</figcaption>
+      </figure>
+
+      <!-- ═══ WIREFRAMES ═══ -->
+      <section class="tcs-row" id="wireframes" data-sec>
+        <h2>Wireframes</h2>
+        <div class="tcs-body">
+          <p>About Us went from a paper sketch to two rounds of mid-fi, then hi-fi. Mid-fi V2 was the first version in full color, using the graphics.</p>
+        </div>
+      </section>
+      <div class="tcs-panel tcs-pad tcs-four reveal" tabindex="0" role="group" aria-label="Four versions of the About Us page">
+        <div class="tcs-col"><span class="tcs-pill">Lo-fi</span><div class="tcs-shot is-paper"><img src="../assets/img/lc-lofi.webp" alt="Pencil sketch of the About Us page: title, mission, a grid of board profiles, collapsible FAQ and footer" width="645" height="836" loading="lazy"></div><p class="tcs-note">A paper sketch of the page.</p></div>
+        <div class="tcs-col"><span class="tcs-pill">Mid-fi V1</span><div class="tcs-shot"><img src="../assets/img/lc-mid1.webp" alt="Grayscale mid-fi About Us page with a hero image, mission, six board cards and an FAQ list" width="288" height="967" loading="lazy"></div><p class="tcs-note">Layout first, in grayscale.</p></div>
+        <div class="tcs-col"><span class="tcs-pill">Mid-fi V2</span><div class="tcs-shot"><img src="../assets/img/lc-mid2-about.webp" alt="Mid-fi V2 About Us page in purple, with the wug banner, mission, board photos on waves and a purple footer" width="576" height="830" loading="lazy"></div><p class="tcs-note">Color, graphics and an FAQ tab.</p></div>
+        <div class="tcs-col"><span class="tcs-pill is-good">Hi-fi</span><div class="tcs-shot"><img src="../assets/img/lc-about.webp" alt="Hi-fi About Us page with a sparkle header, mission, board photos on waves and a light footer" width="1400" height="2229" loading="lazy"></div><p class="tcs-note">A clear header, fewer graphics.</p></div>
+      </div>
+
+      <!-- ═══ USABILITY TESTING ═══ -->
+      <section class="tcs-row" id="testing" data-sec>
+        <h2>Usability Testing</h2>
+        <div class="tcs-body">
+          <p>We tested each round and logged feedback page by page. Here’s what testers said about About Us, and what I changed.</p>
+        </div>
+      </section>
+      <section class="tcs-row tcs-row-tight">
+        <h3>Mid-fi Round</h3>
+      </section>
+      <div class="tcs-panel tcs-pad tcs-three tcs-fixes reveal" tabindex="0" role="group" aria-label="Mid-fi feedback and changes">
+        <div class="tcs-col"><span class="tcs-pill is-bad">Images Felt Too Big</span><p class="tcs-who">Testers suggested fewer, in case the club doesn’t have many photos.</p><ul class="tcs-checks is-good"><li>Sized all images and elements down</li></ul></div>
+        <div class="tcs-col"><span class="tcs-pill is-bad">FAQ Was Hard to Find</span><p class="tcs-who">It sat at the very bottom of the page.</p><ul class="tcs-checks is-good"><li>Gave FAQ its own tab on the page</li></ul></div>
+        <div class="tcs-col"><span class="tcs-pill is-bad">The Footer Calendar Wasn’t Needed</span><p class="tcs-who">Testers said it didn’t belong there.</p><ul class="tcs-checks is-good"><li>Removed it from the footer</li></ul></div>
+      </div>
+      <section class="tcs-row tcs-row-tight" data-full>
+        <h3>I Also</h3>
+        <div class="tcs-body">
+          <ul class="tcs-list">
+            <li><strong>Removed the hero image header</strong> to prevent accessibility issues.</li>
+            <li><strong>Reused graphics as section dividers.</strong></li>
+            <li><strong>Simplified the header and footer.</strong></li>
+          </ul>
+        </div>
+      </section>
+      <section class="tcs-row tcs-row-tight">
+        <h3>Hi-fi Round</h3>
+      </section>
+      <div class="tcs-panel tcs-pad tcs-three tcs-fixes reveal" tabindex="0" role="group" aria-label="Hi-fi feedback and changes">
+        <div class="tcs-col"><span class="tcs-pill is-bad">The Page Felt Cramped</span><p class="tcs-who">The info was clear, but the graphics crowded it.</p><ul class="tcs-checks is-good"><li>Cut graphics to prevent overload</li><li>Added a header that names the page</li></ul></div>
+        <div class="tcs-col"><span class="tcs-pill is-bad">No Way Out of Pop-ups</span><p class="tcs-who">Board profile cards had no clear exit.</p><ul class="tcs-checks is-good"><li>Added an X button to each card</li></ul></div>
+        <div class="tcs-col"><span class="tcs-pill is-bad">The Footer Was Too Much</span><p class="tcs-who">Too much to take in at the end of a page.</p><ul class="tcs-checks is-good"><li>A lighter, simpler footer</li><li>Reworked the FAQ colors</li></ul></div>
+      </div>
+      <figure class="tcs-panel tcs-pad tcs-ba is-tall reveal">
+        <div class="tcs-ba-col"><span class="tcs-pill">Before: Mid-fi V2</span><img src="../assets/img/lc-mid2-about.webp" alt="Mid-fi V2 About Us page with dense graphics and a heavy purple footer" width="576" height="830" loading="lazy"></div>
+        <div class="tcs-ba-col"><span class="tcs-pill is-good">After: Hi-fi</span><img src="../assets/img/lc-about.webp" alt="Hi-fi About Us page with a named header, fewer graphics and a light footer" width="1400" height="2229" loading="lazy"></div>
+        <figcaption>Fewer graphics, a clear header, and a lighter footer.</figcaption>
+      </figure>
+      <figure class="tcs-panel tcs-pad tcs-ba lc-cards reveal" data-full>
+        <div class="tcs-ba-col"><span class="tcs-pill">Before: Mid-fi</span><img src="../assets/img/lc-card-mid.webp" alt="Mid-fi board profile card in grayscale: a photo placeholder, a Lorem Ipsum name, tags for position, pronouns, school year and major, body text, social icons, and a row of photo thumbnails with arrows. There is no close button." width="1361" height="808" loading="lazy"></div>
+        <div class="tcs-ba-col"><span class="tcs-pill is-good">After: Hi-fi</span><img src="../assets/img/lc-card-hifi.webp" alt="Hi-fi board profile card for Fiona, the club’s fundraising lead: a wavy purple frame with her photo, name, role and major tags, interests, social links, and an X in the top corner" width="1031" height="434" loading="lazy"></div>
+        <figcaption>The board profile card went from gray boxes to the club’s look, and gained an X to close it.</figcaption>
+      </figure>
+      <section class="tcs-row tcs-row-tight" data-full>
+        <h3>Mobile Round</h3>
+        <div class="tcs-body">
+          <p>We also tested the whole site on phones. Testers found the <strong>hamburger menu hard to use</strong>, <strong>buttons and other controls hard to tap</strong>, and <strong>text too small</strong>, which made pages feel less engaging.</p>
+        </div>
+      </section>
+
+      <!-- ═══ FINAL DESIGN ═══ -->
+      <section class="tcs-row" id="final" data-sec>
+        <h2>Final Design</h2>
+        <div class="tcs-body">
+          <p>About Us has two tabs. <strong>About Linguistics Club</strong> holds the mission and Meet the Board. <strong>FAQ</strong> answers when meetings are, how to join, and how to get involved. On phones, the mission becomes a card and each board member gets a collapsible profile.</p>
+          <p>The developers on our #include team built the site from our designs, and we presented it at #include’s Winter–Spring Demo Day. In the end, <strong>the site never went live</strong>, so the walkthroughs below are built from our final hi-fi screens.</p>
+        </div>
+      </section>
+      <div class="tcs-kx lc-kx" data-kx>
+        <ol class="tcs-kx-list" role="tablist" aria-label="The final About Us page">
+          <li role="presentation" class="is-on"><button type="button" role="tab" aria-selected="true"><b>About Us on Desktop</b><span>The mission, Meet the Board with its profile cards, and the FAQ tab.</span></button></li>
+          <li role="presentation"><button type="button" role="tab" aria-selected="false"><b>Built for Phones</b><span>The mission as a card, and a profile for each board member.</span></button></li>
+        </ol>
+        <div class="tcs-kx-media tcs-panel">
+          <div class="tcs-kx-item is-on"><video class="clip" muted loop playsinline preload="none" poster="../assets/img/lc-desk-poster.webp" aria-label="Walkthrough of the hi-fi About Us page on desktop: scrolling to Meet the Board, opening and closing a board member’s profile card, then switching to the FAQ tab"><source src="../assets/video/lc-about-desktop.webm" type='video/webm; codecs="av01.0.08M.08"'><source src="../assets/video/lc-about-desktop.mp4" type="video/mp4"></video></div>
+          <div class="tcs-kx-item is-phone"><div class="tcs-phone lc-iphone"><div class="lc-ip-body" aria-hidden="true"><i class="lc-ip-vol is-up"></i><i class="lc-ip-vol is-down"></i><i class="lc-ip-power"></i></div><div class="lc-ip-screen"><div class="lc-ip-status" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 68 14"><g fill="currentColor"><rect x="0" y="9" width="3.2" height="4" rx=".8"/><rect x="4.6" y="6.5" width="3.2" height="6.5" rx=".8"/><rect x="9.2" y="4" width="3.2" height="9" rx=".8"/><rect x="13.8" y="1.2" width="3.2" height="11.8" rx=".8"/><path d="M30 3.2a12 12 0 0 1 8.6 3.5l1.3-1.3A13.9 13.9 0 0 0 30 1.3a13.9 13.9 0 0 0-9.9 4.1l1.3 1.3A12 12 0 0 1 30 3.2zm0 3.9a8.1 8.1 0 0 1 5.8 2.4l1.3-1.3A10 10 0 0 0 30 5.2a10 10 0 0 0-7.1 3l1.3 1.3A8.1 8.1 0 0 1 30 7.1zm0 3.9a4.2 4.2 0 0 1 3 1.2L30 15l-3-2.8a4.2 4.2 0 0 1 3-1.2z"/><rect x="44.5" y="1.5" width="20" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1.1"/><rect x="46.3" y="3.3" width="16.4" height="7.4" rx="1.8"/><path d="M66 5.2v3.6a1.9 1.9 0 0 0 0-3.6z" fill-opacity=".45"/></g></svg></div><i class="lc-ip-island"></i><video class="clip" muted loop playsinline preload="none" poster="../assets/img/lc-mob-poster.webp" aria-label="Walkthrough of the hi-fi About Us page on a phone, scrolling from the mission card through the board profiles to the FAQ"><source src="../assets/video/lc-about-mobile.webm" type='video/webm; codecs="av01.0.08M.08"'><source src="../assets/video/lc-about-mobile.mp4" type="video/mp4"></video><i class="lc-ip-home" aria-hidden="true"></i></div></div></div>
+        </div>
+      </div>
+
+      <!-- ═══ REFLECTION ═══ -->
+      <section class="tcs-row" id="reflection" data-sec data-full>
+        <h2>Reflection</h2>
+        <div class="tcs-body">
+          <p><strong>Branding comes first.</strong> The club had a mascot but no visual system, and until it had one, every page could have gone its own way. Once I made the first graphics, all eight designers started from the same place, and pages built by different people looked like one club. I also learned that a brand is more than a logo. The Wug only became the club’s face once it showed up everywhere, from the banner to the photo frames.</p>
+          <p><strong>What I’d test next.</strong> Three of my four interviews were with board members. Next time, I’d ask students who have never been to a meeting to look at the site and decide whether the club is for them.</p>
+        </div>
+      </section>
+      <figure class="tcs-panel tcs-pad lc-figure lc-team reveal" data-full>
+        <img src="../assets/img/lc-team.webp" alt="Our eight designers standing in a row at Demo Day, each holding a certificate, in front of the projected type system" width="1200" height="802" loading="lazy">
+        <figcaption>Our design team at Demo Day. Thank you to James and Celia, the club’s presidents, and to everyone on our design and dev teams.</figcaption>
+      </figure>
+      <!-- ═══ MORE WORK ═══ -->
+      <section class="tcs-more" aria-labelledby="tcs-more-h">
+        <h2 id="tcs-more-h">More of My Work</h2>
+        <div class="tcs-more-list">
+          <a class="tcs-more-row" href="../work/triceratops.html"><span class="n">01</span><span class="lg is-round"><img src="../assets/img/logo-triceratops.webp" alt="" width="40" height="40"></span><span class="t"><b>Club Onboarding Website</b><span>Triceratops · The club’s first website, built to explain the rules and hand newcomers to Discord</span></span><span class="go"><span>View Case Study</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 16 8-8m0 6V8h-6"/></svg></span></a>
+          <a class="tcs-more-row" href="../work/threadit.html"><span class="n">02</span><span class="lg"><img src="../assets/img/logo-di.webp" alt="" width="40" height="40"></span><span class="t"><b>Wardrobe Recommender</b><span>Threadit · Discovering confidence through the clothes you already own</span></span><span class="go"><span>View Case Study</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 16 8-8m0 6V8h-6"/></svg></span></a>
+          <div class="tcs-more-row is-soon" tabindex="0"><span class="n">03</span><span class="lg is-light"><img src="../assets/img/logo-hackdavis.webp" alt="" width="40" height="40"></span><span class="t"><b>Hackathon Site Storytelling</b><span>HackDavis · Case study coming soon</span></span><span class="go"><span>Coming Soon</span></span></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ═══ AI SUMMARIZE PANEL ═══ -->
+    <div class="tcs-ask" id="tcs-ask" role="complementary" aria-labelledby="tcs-ask-id" hidden>
+      <div class="tcs-ask-top">
+        <span class="tcs-ask-id" id="tcs-ask-id"><img class="tcs-ask-av" src="../Brown-tight.png" alt="" width="24" height="24"><b>Ask <em>Jared</em></b></span>
+        <button type="button" data-ask-reset aria-label="New chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.5H6.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V13"/><path d="M17.6 3.9a1.9 1.9 0 0 1 2.7 2.7L12.5 14.4l-3.4.7.7-3.4z"/></svg></button>
+        <button type="button" data-ask-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="tcs-ask-log" aria-live="polite">
+        <div class="tcs-ask-welcome"><h2>Ask about my work on the Linguistics Club site.</h2></div>
+      </div>
+      <form class="tcs-ask-form" autocomplete="off">
+        <label class="sr" for="tcs-ask-in">Your question</label>
+        <input id="tcs-ask-in" type="text" maxlength="200" placeholder="Ask anything about this project…">
+        <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+      </form>
+      <p class="tcs-ask-note">Answers are written by Jared from this case study.</p>
+    </div>
+  </div>
+  </div>
+
+
+  <footer class="footer ft" id="footer">
+    <div class="ft-inner">
+      <div class="ft-row reveal">
+        <h2 class="ft-big"><span class="ft-sr">Let’s be curious together.</span><span class="ft-line" aria-hidden="true"><span class="ft-lead">Let’s <span class="ft-swap" data-ft-swap="be curious,ask why,sketch ideas,try things,make sense of it">be curious</span></span> together.</span></h2>
+        <div class="ft-contact">
+          <div class="ft-mailrow">
+            <a class="ft-mail" data-site="email" href="#"><span data-ft-mail>Email Me</span></a>
+            <button class="ft-copy" type="button" data-ft-copy aria-label="Copy email address"><svg class="ft-i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><svg class="ft-i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="ft-tip" role="status">Copy</span></button>
+          </div>
+          <nav class="ft-links" aria-label="Elsewhere">
+            <a data-site="resume" data-root="../" href="#" target="_blank" rel="noopener noreferrer">Résumé <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 17 10-10m0 8V7H9"/></svg></a>
+            <a data-site="linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 17 10-10m0 8V7H9"/></svg></a><a href="https://x.com/jaredmartinezux" target="_blank" rel="noopener noreferrer">X (Twitter) <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 17 10-10m0 8V7H9"/></svg></a>
+
+          </nav>
+        </div>
+      </div>
+      <div class="ft-base"><span>© <span data-ft-year>2026</span> Jared Martinez <span class="ft-sep" aria-hidden="true">·</span> <span class="ft-place">Bay Area, California</span></span><button class="ft-top" type="button" data-ft-top>Back to Top <span aria-hidden="true">↑</span></button></div>
+    </div>
+  </footer>
+
+  <dialog class="lb" aria-label="Enlarged image">
+    <div class="lb-in"><button class="lb-x" type="button">Close ✕</button><img alt=""><p></p></div>
+  </dialog>
+
+    <script src="../js/site.js"></script>
+  <script src="../js/ft.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/cursor.js"></script>
+    <script src="../js/main.js?v=13"></script>
+<script src="../js/nav-wt.js"></script>
+
+<script src="../js/theme-toggle.js?v=15"></script>
+<script src="../js/dot.js?v=36"></script>
+<script src="../js/perf.js"></script>
+<script src="../js/tcs-lc.js?v=3"></script>
+<script src="../js/tcs.js"></script>
+<script src="../js/editions.js?v=21"></script></body>
+</html>

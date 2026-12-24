@@ -134,6 +134,7 @@
         capSwap(d, true, 820, delay);
       });
       mainIn(520); anim(xBtn, [{ opacity: 0 }, { opacity: 1 }], 300, 'ease-out', 600);
+      var nr = L.querySelector('.np-rail'); if (nr) anim(nr, [{ opacity: 0 }, { opacity: 1 }], 300, 'ease-out', 600);
       return all(list).then(function () {
         settle();
         tiles.forEach(function (t, j) { t.classList.toggle('is-away', j === i); });
@@ -148,6 +149,8 @@
       tiles.forEach(function (t) { t.classList.add('is-away'); });
       anim(main, [{ opacity: 1 }, { opacity: 0, transform: 'translateY(20px)' }], 220, 'ease-in');
       anim(xBtn, [{ opacity: 1 }, { opacity: 0 }], 200);
+      // the logo and page links in the rail leave with the X, so they don't hang around while the tiles fly back
+      var nr = L.querySelector('.np-rail'); if (nr) anim(nr, [{ opacity: 1 }, { opacity: 0 }], 200);
       list.push(anim(card, [{ backgroundColor: 'rgba(' + bgc + ',1)' }, { backgroundColor: 'rgba(' + bgc + ',0)' }], 520, 'ease-in', 200));
       tiles.forEach(function (t, j) {
         var r = rect(t), from = rect(items[j]), on = j === i, delay = 120 + 60 * Math.abs(j - i);
