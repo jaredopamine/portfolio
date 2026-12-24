@@ -14,7 +14,35 @@
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
   <link rel="stylesheet" href="../css/theme-toggle.css">
 <link rel="stylesheet" href="../css/studio.css?v=17">
-<link rel="stylesheet" href="../css/editions.css"><link rel="preload" as="image" href="../assets/img/tri-hero-1280.webp" media="(max-width:700px)"><link rel="preload" as="image" href="../assets/img/tri-hero.webp" media="(min-width:701px)"><link rel="stylesheet" href="../css/details.css?v=35"><script defer src="../js/details.js?v=14"></script><link rel="stylesheet" href="../identity.css?v=16"><style>img.summary-head,img.tcs-ask-av{filter:brightness(0);background:transparent;object-fit:contain;flex:none}html.jm-dark img.summary-head,html.jm-dark img.tcs-ask-av{filter:brightness(0) invert(1)}</style><link rel="stylesheet" href="../css/portfolio-icons.css"></head>
+<link rel="stylesheet" href="../css/editions.css"><link rel="preload" as="image" href="../assets/img/tri-hero-1280.webp" media="(max-width:700px)"><link rel="preload" as="image" href="../assets/img/tri-hero.webp" media="(min-width:701px)"><link rel="stylesheet" href="../css/details.css?v=35"><script defer src="../js/details.js?v=14"></script><link rel="stylesheet" href="../identity.css?v=16"><style>img.summary-head,img.tcs-ask-av{filter:brightness(0);background:transparent;object-fit:contain;flex:none}html.jm-dark img.summary-head,html.jm-dark img.tcs-ask-av{filter:brightness(0) invert(1)}</style><style>
+
+/* Mirror just the Vector Artist, independently of the unboxing transforms. */
+img.jm-figure[src*="vector-artist.webp"]{scale:-1 1}
+
+/* Draw navigation arrows without relying on a fallback symbol font. */
+html body .jm-arrow,
+html #collection .jm-shelf button .jm-how:after,
+html body .hero-sub .role-flip a::after,
+html #mini-guide .mg-picks button::before,
+html body .tcs-ask-chips button::before{
+  display:inline-block; width:.9em; height:.9em; flex:none; vertical-align:-.09em;
+  background:currentColor;
+  clip-path:polygon(0 43%,72% 43%,43% 14%,53% 4%,100% 50%,53% 96%,43% 86%,72% 57%,0 57%);
+}
+.jm-arrow.jm-up{rotate:-90deg}
+.jm-arrow.jm-left{rotate:180deg}
+.jm-arrow.jm-out,html body .hero-sub .role-flip a::after{rotate:-45deg}
+html #collection .jm-shelf button .jm-how:after,
+html body .hero-sub .role-flip a::after,
+html #mini-guide[data-btn=bar] .mg-open::after,
+html #mini-guide .mg-picks button::before,
+html body .tcs-ask-chips button::before{content:""}
+html #mini-guide .mg-picks button::before,
+html body .tcs-ask-chips button::before{
+  align-self:center;
+  clip-path:polygon(0 0,14% 0,14% 53%,72% 53%,48% 29%,58% 19%,100% 60%,58% 100%,48% 90%,72% 67%,0 67%);
+}
+</style></head>
 <body id="top">
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0.000" stop-color="#ff6fb8"/><stop offset="0.167" stop-color="#9b7bff"/><stop offset="0.333" stop-color="#4db3ff"/><stop offset="0.500" stop-color="#46d9ae"/><stop offset="0.667" stop-color="#ffcf4d"/><stop offset="0.833" stop-color="#ff9a6b"/><stop offset="1.000" stop-color="#ff6fb8"/><animateTransform attributeName="gradientTransform" type="rotate" from="0 .5 .5" to="360 .5 .5" dur="9s" repeatCount="indefinite"/></linearGradient></defs></svg>

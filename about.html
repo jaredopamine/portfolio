@@ -12,7 +12,35 @@
   <noscript><style>.reveal{opacity:1;transform:none}.hero h1 .w>span{transform:none;animation:none}.hero-fade{animation:none}</style></noscript>
   <link rel="stylesheet" href="css/theme-toggle.css">
 <link rel="stylesheet" href="css/studio.css?v=17">
-<link rel="stylesheet" href="css/details.css?v=35"><script defer src="js/details.js?v=14"></script><link rel="stylesheet" href="css/guide.css?v=7"><script defer src="js/guide.js?v=22"></script><link rel="stylesheet" href="identity.css?v=16"><link rel="stylesheet" href="css/np.css?v=3"><link rel="stylesheet" href="css/portfolio-icons.css"></head>
+<link rel="stylesheet" href="css/details.css?v=35"><script defer src="js/details.js?v=14"></script><link rel="stylesheet" href="css/guide.css?v=7"><script defer src="js/guide.js?v=22"></script><link rel="stylesheet" href="identity.css?v=16"><link rel="stylesheet" href="css/np.css?v=3"><style>
+
+/* Mirror just the Vector Artist, independently of the unboxing transforms. */
+img.jm-figure[src*="vector-artist.webp"]{scale:-1 1}
+
+/* Draw navigation arrows without relying on a fallback symbol font. */
+html body .jm-arrow,
+html #collection .jm-shelf button .jm-how:after,
+html body .hero-sub .role-flip a::after,
+html #mini-guide .mg-picks button::before,
+html body .tcs-ask-chips button::before{
+  display:inline-block; width:.9em; height:.9em; flex:none; vertical-align:-.09em;
+  background:currentColor;
+  clip-path:polygon(0 43%,72% 43%,43% 14%,53% 4%,100% 50%,53% 96%,43% 86%,72% 57%,0 57%);
+}
+.jm-arrow.jm-up{rotate:-90deg}
+.jm-arrow.jm-left{rotate:180deg}
+.jm-arrow.jm-out,html body .hero-sub .role-flip a::after{rotate:-45deg}
+html #collection .jm-shelf button .jm-how:after,
+html body .hero-sub .role-flip a::after,
+html #mini-guide[data-btn=bar] .mg-open::after,
+html #mini-guide .mg-picks button::before,
+html body .tcs-ask-chips button::before{content:""}
+html #mini-guide .mg-picks button::before,
+html body .tcs-ask-chips button::before{
+  align-self:center;
+  clip-path:polygon(0 0,14% 0,14% 53%,72% 53%,48% 29%,58% 19%,100% 60%,58% 100%,48% 90%,72% 67%,0 67%);
+}
+</style></head>
 <body id="top">
   <nav class="navbar" aria-label="Main">
     <a class="nav-logo" href="index.html" aria-label="Jared Martinez, home"><img class="portrait" src="figure-head.webp?v=1" alt=""><span aria-label="Jared Martinez">Jared Mart<b class="dotletter"><i class="pin"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="dropcolor" cx=".53" cy=".58" r=".58" fx=".56" fy=".74"><stop stop-color="#ffbe48"/><stop offset=".28" stop-color="#ef8a1c"/><stop offset=".57" stop-color="#c25a0c"/><stop offset=".79" stop-color="#87360e"/><stop offset=".92" stop-color="#ab4c16"/><stop offset="1" stop-color="#ffb362"/></radialGradient></defs><circle cx="20" cy="20" r="18" fill="url(#dropcolor)"/><path fill="#fff5d8" opacity=".93" d="M7 14Q11 3 23 5Q26 6 21 7Q13 8 10 15Q7 17 7 14Z"/><ellipse cx="26.5" cy="7.7" rx="1.5" ry="1.1" fill="#fff8df"/><path d="M19 35 Q30 36 34 25 Q30 33 19 35" fill="#ffe49e"/><path d="M6 22 Q6 29 12 32" stroke="#ffc770" stroke-width="1.2" fill="none"/></svg></i>ı</b>nez</span></a>
