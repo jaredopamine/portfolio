@@ -754,3 +754,24 @@
 #collection .jm-shelf button:is(:hover,:focus-visible) .jm-how{background:#352b20;border-color:#352b20;color:#fff}
 #collection .jm-shelf button:is(:hover,:focus-visible) .jm-how:after{transform:translateX(2px)}
 @media(max-width:700px){#collection .jm-shelf button .jm-how{padding:6px 10px;font-size:11.5px;gap:4px}}
+
+/* On the shelves, the Wug Scholar and the Vector Artist fill less of their frame than the other figures,
+   so they're shown a little larger to match. They keep the usual centre pivot, so the hover lift and tilt move
+   them just like the others, and are nudged up by the extra half-height so their feet stay on the shelf.
+   (The Vector Artist keeps its mirror flip.) */
+#collection .jm-shelf img.jm-figure[src*="wug-scholar.webp"] { scale: 1.15; translate: 0 -7.5%; }
+#collection .jm-shelf img.jm-figure[src*="vector-artist.webp"] { scale: -1.15 1.15; translate: 0 -7.5%; }
+@media (prefers-reduced-motion: no-preference) {
+  /* same lift as the others once the 1.15 size is taken into account (9px / 1.15) */
+  #collection .jm-shelf button:is(:hover, :focus-visible) img.jm-figure[src*="wug-scholar.webp"] { transform: translateY(-7.8px) rotate(-5deg) scale(1.08); }
+  /* the mirror flips the tilt too, so it tilts the other way here to lean the same way as the others on screen */
+  #collection .jm-shelf button:is(:hover, :focus-visible) img.jm-figure[src*="vector-artist.webp"] { transform: translateY(-7.8px) rotate(5deg) scale(1.08); }
+}
+
+/* Unbox Again: the box and figure replay, the card's text stays put */
+.jm-replay .jm-insert{animation:none!important}
+/* The card at the end of a case study / Studio (not the Collection popup): View Collection is the same bubble button as the Collection popup's */
+.edition-end[data-project] .jm-insert .jm-cta{display:inline-flex;align-items:center;gap:8px;margin:18px 0 0;padding:12px 20px;border-radius:999px;background:#352b20;color:#fff;border:1px solid #352b20;font:600 15px/1 Figtree,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s}
+.edition-end[data-project] .jm-insert .jm-cta:hover{background:#4a3a2b}
+.edition-end[data-project] .jm-insert .jm-cta span{transition:transform .2s}
+.edition-end[data-project] .jm-insert .jm-cta:hover span{transform:translateX(3px)}

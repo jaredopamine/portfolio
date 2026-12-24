@@ -207,9 +207,9 @@ html:not(.vt-theme)::view-transition-old(root),html:not(.vt-theme)::view-transit
 .case-back{font-size:16.5px;gap:9px}
 .case-back > span{font-size:1.3em;line-height:1;transform:translateY(-1px)}
 .case-back:hover{gap:12px}
-/* nav is 25% taller now: the case study hero starts lower to match */
-.case-hero{margin-top:85px}
-@media(max-width:900px){.case-hero{margin-top:74px}}
+/* the case study hero starts right where the nav ends (105px, 90px on phones), so none of it hides behind the bar */
+.case-hero{margin-top:105px}
+@media(max-width:720px){.case-hero{margin-top:90px}}
 
 /* Nav (preview only): logo left, Home / About centered, "Let's work together" menu + theme toggle right */
 .wt{position:relative;z-index:2}
@@ -2008,3 +2008,18 @@ a.tcs-more-row:active .go{background:rgba(255,255,255,.08)}
    On dark pages and in dark mode, a light tan of the same brown so it still shows. */
 html ::selection,html .footer ::selection,html:not(.jm-dark) .footer ::selection{background:#693e24;color:#fff}
 html.jm-dark ::selection,html.jm-dark .footer ::selection,html .tcs ::selection{background:#e2c4a6;color:#2a170b}
+
+/* Every close (X) button across the portfolio: the same brown hover as the Off the Clock and Studio popups */
+.jm-close,.mg-x,[data-ask-close],#cm-blind .toy-dismiss,.lb-x,.x-lb-x{transition:background-color .18s,color .18s,border-color .18s}
+.dk-zbtn.dk-zx{transition:opacity .3s,background-color .18s,color .18s}
+.jm-close:hover,.mg-x:hover,[data-ask-close]:hover,#cm-blind .toy-dismiss:hover,.dk-zbtn.dk-zx:hover,.lb-x:hover,.x-lb-x:hover{background:#603b27!important;color:#fffaf1!important;border-color:#603b27!important;transform:none!important}
+.jm-close:hover svg,.mg-x:hover svg,[data-ask-close]:hover svg,.dk-zx:hover svg{stroke:currentColor;color:#fffaf1}
+
+/* role line: org logo right before HackDavis / #include, popping in and out with the typing */
+.role-flip .rt-logo{display:inline-block;width:1.05em;height:1.05em;margin:0 .28em 0 .06em;vertical-align:-.17em;border-radius:50%;object-fit:contain;animation:rtLogo .2s steps(5,end) both}
+/* typed in like a character: it fills in left to right in quick steps and the caret rides its edge
+   (the right margin starts at minus the logo's width, so whatever follows starts at the logo's left side) */
+@keyframes rtLogo{from{clip-path:inset(-4px 100% -4px -4px);margin-right:-1.05em}to{clip-path:inset(-4px -4px -4px -4px);margin-right:.28em}}
+/* the white #include badge gets a faint shadow so it doesn't fade into the cream page */
+.role-flip .rt-logo.rt-inc{box-shadow:0 1px 2.5px rgba(43,42,36,.26),0 0 0 .5px rgba(43,42,36,.07)}
+@media (prefers-reduced-motion:reduce){.role-flip .rt-logo{animation:none}}

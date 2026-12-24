@@ -1,7 +1,8 @@
 /* Doodle Board: a FigJam-style shared canvas.
    Everyone draws or leaves sticky notes on one board. Each item is signed with its maker's name and time,
    the sidebar lists everything (newest first), and picking an item flies the camera to it.
-   Storage: a shared database when the page has one (the preview), otherwise this browser only.
+   Storage: the preview's shared database when the page runs in Claude; on the live site, the site's own
+   /api/board (functions/api/board.js on Cloudflare); if neither answers, this browser only.
    Safety: word filter on names and notes, an hourly limit, a size cap, Report (hides an item after
    two reports until Jared reviews it), and Jared can remove or keep anything. */
 (function () {
@@ -18,6 +19,7 @@
   var SIZES = [[2, 'Fine'], [4, 'Medium'], [9, 'Bold']];
   var PEOPLE = ['#c2410c', '#15803d', '#1d4ed8', '#7e22ce', '#be185d', '#0f766e', '#a16207', '#4338ca'];
   var LS = 'jm-board-v1', LS_NAME = 'jm-author', LS_RATE = 'jm-board-rate';
+  var LS_UID = 'jm-board-id', LS_TOK = 'jm-board-tok', LS_MOD = 'jm-board-mod', LS_JOINED = 'jm-board-joined';
   var MAX_BYTES = 200000, MAX_ENTRIES = 200, RATE = 40, HIDE_AT = 2, NOTE_W = 200, MAX_NOTE = 140;
   var MINZ = 0.08, MAXZ = 5;
   var STARTER_AT = Date.UTC(2026, 11, 1);
@@ -194,6 +196,7 @@
     '<div class="db-world"></div><svg class="db-live-ink" aria-hidden="true"></svg>' +
     '<div class="db-sel" hidden><i></i><i></i><i></i><i></i><b></b></div><div class="db-sel hov" hidden></div><div class="db-cur" aria-hidden="true"></div>' +
     '<div class="db-pnav"><button type="button" data-n="-1" aria-label="Previous item">‹</button><span aria-live="polite"></span><button type="button" data-n="1" aria-label="Next item">›</button><button type="button" class="db-exit" hidden>Exit</button></div>' +
+    '<p class="db-hi">Leave a message or a doodle!<svg viewBox="0 0 40 44" aria-hidden="true"><path d="M8 4c10 6 16 16 15 32"/><path d="m15 30 8 8 7-10"/></svg></p>' +
     '<div class="db-sub off" role="toolbar" aria-label="Tool options"></div>' +
     '<div class="db-tools" role="toolbar" aria-label="Tools">' + TOOLS.map(function (t) { return '<button type="button" data-tool="' + t[0] + '" aria-pressed="false" aria-label="' + t[1] + ' (' + t[2] + ')" data-tip="' + t[1] + '  ' + t[2] + '">' + I[t[0]] + '</button>'; }).join('') +
     '<span class="db-sep db-hide-s"></span><button type="button" data-a="undo" aria-label="Undo" data-tip="Undo" disabled>' + I.undo + '</button><button type="button" data-a="redo" aria-label="Redo" data-tip="Redo" disabled>' + I.redo + '</button></div>' +
@@ -204,7 +207,7 @@
   var view = $('.db-view'), world = $('.db-world'), liveInk = $('.db-live-ink'), selEl = $('.db-sel:not(.hov)'), hovEl = $('.db-sel.hov'), curEl = $('.db-cur');
   var list = $('.db-list'), countEl = $('.db-lh small'), sideFoot = $('.db-side-foot'), avs = $('.db-avs'), meBtn = $('.db-me'), pop = $('.db-pop'), nameIn = $('#db-name');
   var pnavText = $('.db-pnav span'), exitBtn = $('.db-exit'), sub = $('.db-sub'), tools = $('.db-tools'), zv = $('.db-zv'), hintEl = $('.db-hint'), wheelEl = $('.db-wheel');
-  var liveBadge = $('.db-live'), listBtn = $('.db-listbtn'), tourBtn = $('.db-tour');
+  var hiNote = $('.db-hi'), liveBadge = $('.db-live'), listBtn = $('.db-listbtn'), tourBtn = $('.db-tour');
 
   // ---------- state
   var cam = { x: 0, y: 0, z: 1 }, tool = 'pen', ink = 0, size = 4, noteC = 0, filter = 'all';
@@ -241,6 +244,7 @@
         var key = id + ':' + e.id, hidden = mod.hide.indexOf(key) > -1, reps = reportCount(key), flagged = reps >= HIDE_AT && mod.keep.indexOf(key) < 0;
         if (hidden && !owner) return;
         if (!own && !owner && (flagged || myReports.indexOf(key) > -1)) return;
+        if (!own && e.k === 'n' && !clean(e.t)) return; // other people's notes go through the word filter too
         out.push({ key: key, uid: id, e: e, own: own, reps: reps, hidden: hidden, flagged: flagged && !own });
       });
     };
@@ -324,6 +328,8 @@
     renderPeople();
     overlay();
     syncNav();
+    // the welcome note shows until you've added something of your own
+    hiNote.classList.toggle('off', items.some(function (it) { return it.own; }));
     var replay = firstData || fresh.length <= 30; // a big first load appears at once instead of redrawing everything
     fresh.forEach(function (it) { if (!it.own) { if (replay && it.el && it.el.isConnected) animateIn(it); if (firstData) toast(it); } });
     return fresh;
@@ -1049,51 +1055,131 @@
     persistLocalOnly();
     return changed || me.e.some(function (e) { return !ids[e.id]; });
   }
+  // the site's own board server (live site). It looks like the preview's database to the code above:
+  // doc(path).set(), collection/doc onSnapshot(). Changes are picked up by polling a cheap revision number.
+  function siteBoard(base) {
+    var A = 'abcdefghijklmnopqrstuvwxyz0123456789';
+    var rnd = function (n) { var a = new Uint8Array(n), o = ''; crypto.getRandomValues(a); for (var i = 0; i < n; i++) o += A[a[i] % 36]; return o; };
+    var id = lsGet(LS_UID) || '', tok = lsGet(LS_TOK) || '';
+    if (!/^[a-z0-9]{12,32}$/.test(id)) { id = rnd(20); lsSet(LS_UID, id); }
+    if (!/^[a-z0-9]{24,64}$/.test(tok)) { tok = rnd(40); lsSet(LS_TOK, tok); }
+    var modKey = lsGet(LS_MOD) || '', rev = null, last = null, timer = 0, misses = 0, active = now();
+    var subs = { doodles: [], reports: [], mod: [] };
+    var meta = { fromCache: false };
+    function deliver() {
+      if (!last) return;
+      var coll = function (o) { return { docs: Object.keys(o || {}).map(function (k) { var v = o[k]; return { id: k, exists: true, data: function () { return v; } }; }), metadata: meta }; };
+      var d = coll(last.doodles), r = coll(last.reports), m = { exists: !!last.mod, data: function () { return last.mod || {}; }, metadata: meta };
+      subs.doodles.forEach(function (f) { f[0](d); });
+      subs.reports.forEach(function (f) { f[0]({ docs: r.docs.map(function (x) { var k = x.data(); return { id: x.id, exists: true, data: function () { return { k: k }; } }; }), metadata: meta }); });
+      subs.mod.forEach(function (f) { f[0](m); });
+    }
+    function get() { return fetch(base + (rev === null ? '' : '?rev=' + rev), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); }
+    function poll() {
+      clearTimeout(timer); timer = 0;
+      get().then(function (j) { misses = 0; if (!j.same) { last = j; rev = j.rev; deliver(); } })
+        .catch(function () { if (++misses === 3) subs.doodles.forEach(function (f) { if (f[1]) f[1](); }); })
+        .then(later);
+    }
+    function later() { // every 10s while someone's here, every 30s after 3 quiet minutes, paused in a hidden tab
+      clearTimeout(timer); timer = 0;
+      if (document.hidden) return;
+      timer = setTimeout(poll, now() - active > 180000 ? 30000 : 10000);
+    }
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { active = now(); poll(); } else { clearTimeout(timer); timer = 0; } });
+    ['pointerdown', 'keydown', 'wheel'].forEach(function (ev) { window.addEventListener(ev, function () { active = now(); }, { passive: true }); });
+    function post(op, data) {
+      var h = { 'content-type': 'application/json' }; if (modKey) h['x-board-admin'] = modKey;
+      return fetch(base, { method: 'POST', headers: h, body: JSON.stringify({ op: op, uid: id, tok: tok, data: data }), keepalive: JSON.stringify(data || {}).length < 60000 })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw { code: j.code || 'http_' + r.status }; setTimeout(poll, 300); return j; }); });
+    }
+    var opFor = function (path) { return path.indexOf('doodles/') === 0 ? 'doodles' : path.indexOf('reports/') === 0 ? 'reports' : path === 'boardmeta/mod' ? 'mod' : ''; };
+    var db = {
+      doc: function (path) { return {
+        set: function (body) { var op = opFor(path); return op ? post(op, body) : Promise.reject({ code: 'bad_path' }); },
+        onSnapshot: function (fn, err) { if (path === 'boardmeta/mod') { subs.mod.push([fn, err]); deliver(); } return function () {}; }
+      }; },
+      collection: function (name) { return {
+        onSnapshot: function (fn, err) { if (subs[name]) { subs[name].push([fn, err]); deliver(); } return function () {}; }
+      }; }
+    };
+    return {
+      id: id, db: db,
+      open: function () { return get().then(function (j) { if (typeof j.rev !== 'number') throw 0; last = j; rev = j.rev; }); },
+      whoami: function () { return modKey ? post('whoami').then(function (j) { return !!j.owner; }, function () { return false; }) : Promise.resolve(false); },
+      setKey: function (k) { modKey = k || ''; if (modKey) lsSet(LS_MOD, modKey); else try { localStorage.removeItem(LS_MOD); } catch (e) {} },
+      go: later
+    };
+  }
+  function start(d, id, isOwner) {
+    db = d; uid = String(id).replace(/[^\w-]/g, '').slice(0, 80) || 'me'; owner = !!isOwner; shared = true;
+    for (var k in nodes) { nodes[k].el.remove(); } nodes = {}; for (var r2 in rows) rows[r2].el.remove(); rows = {};
+    liveBadge.textContent = 'Live'; liveBadge.classList.remove('local'); liveBadge.title = 'Everyone sees the same board';
+    if (intro) intro.textContent = 'Draw something or leave a sticky note. Everyone who visits sees the same board, and each doodle is signed with its maker’s name. Click anything in the list to fly to it.';
+    if (foot) foot.innerHTML = '<span>Live board: new doodles show up for everyone within a few seconds.</span><span>Keep it kind. Anything reported twice is hidden until Jared reviews it.</span>';
+    render();
+    loadT = setTimeout(function () { if (!firstData) hint('The shared board is slow to load. Showing what’s here so far.', true); }, 10000);
+    db.collection('doodles').onSnapshot(function (snap) {
+      var fromCache = snap.metadata && snap.metadata.fromCache, mineDoc = null, next = {};
+      (snap.docs || []).forEach(function (s) {
+        if (!s.exists) return;
+        if (s.id === uid) mineDoc = s.data();
+        else next[s.id] = cleanDoc(s.data());
+      });
+      others = next;
+      var needSave = false;
+      if (!fromCache) { needSave = mergeMine(mineDoc); if (!ready) { ready = true; clearTimeout(loadT); } }
+      var wasFirst = !firstData;
+      render({ announce: true });
+      if (!fromCache && !firstData) { firstData = true; if (!touched) startView(); }
+      if (needSave || (wasFirst && dirty)) queueSave();
+    }, function () { hint('Lost the connection to the shared board. Your doodles are kept in this browser.', true); });
+    db.doc('boardmeta/mod').onSnapshot(function (s) {
+      var dd = s.exists ? s.data() : {};
+      mod = { owner: typeof dd.owner === 'string' ? dd.owner.slice(0, 80) : '', keep: keyList(dd.keep, 2000), hide: keyList(dd.hide, 2000) };
+      if (!(s.metadata && s.metadata.fromCache)) modReady = true;
+      render();
+    }, function () {});
+    db.collection('reports').onSnapshot(function (snap) {
+      var next = {};
+      (snap.docs || []).forEach(function (s) { if (s.exists) next[s.id] = keyList(s.data().k, 100); });
+      reports = next; myReports = next[uid] || myReports;
+      if (!(snap.metadata && snap.metadata.fromCache)) repReady = true;
+      render();
+    }, function () {});
+  }
   function connect() {
     var c = window.claude;
-    if (!c || typeof c.use !== 'function') return;
-    Promise.all([c.use('db'), c.use('user')]).then(function (r) {
-      var d = r[0], u = r[1];
-      if (!d || !u) return;
-      return Promise.all([u.id(), u.isOwner()]).then(function (v) {
-        if (!v[0]) return;
-        db = d; uid = String(v[0]).replace(/[^\w-]/g, '').slice(0, 80) || 'me'; owner = !!v[1]; shared = true;
-        for (var k in nodes) { nodes[k].el.remove(); } nodes = {}; for (var r2 in rows) rows[r2].el.remove(); rows = {};
-        liveBadge.textContent = 'Live'; liveBadge.classList.remove('local'); liveBadge.title = 'Everyone sees the same board';
-        if (intro) intro.textContent = 'Draw something or leave a sticky note. Everyone who visits sees the same board, and each doodle is signed with its maker’s name. Click anything in the list to fly to it.';
-        if (foot) foot.innerHTML = '<span>Live board: new doodles show up for everyone right away.</span><span>Keep it kind. Anything reported twice is hidden until Jared reviews it.</span>';
-        render();
-        loadT = setTimeout(function () { if (!firstData) hint('The shared board is slow to load. Showing what’s here so far.', true); }, 10000);
-        db.collection('doodles').onSnapshot(function (snap) {
-          var fromCache = snap.metadata && snap.metadata.fromCache, mineDoc = null, next = {};
-          (snap.docs || []).forEach(function (s) {
-            if (!s.exists) return;
-            if (s.id === uid) mineDoc = s.data();
-            else next[s.id] = cleanDoc(s.data());
-          });
-          others = next;
-          var needSave = false;
-          if (!fromCache) { needSave = mergeMine(mineDoc); if (!ready) { ready = true; clearTimeout(loadT); } }
-          var wasFirst = !firstData;
-          render({ announce: true });
-          if (!fromCache && !firstData) { firstData = true; if (!touched) startView(); }
-          if (needSave || (wasFirst && dirty)) queueSave();
-        }, function () { hint('Lost the connection to the shared board. Your doodles are kept in this browser.', true); });
-        db.doc('boardmeta/mod').onSnapshot(function (s) {
-          var dd = s.exists ? s.data() : {};
-          mod = { owner: typeof dd.owner === 'string' ? dd.owner.slice(0, 80) : '', keep: keyList(dd.keep, 2000), hide: keyList(dd.hide, 2000) };
-          if (!(s.metadata && s.metadata.fromCache)) modReady = true;
-          render();
-        }, function () {});
-        db.collection('reports').onSnapshot(function (snap) {
-          var next = {};
-          (snap.docs || []).forEach(function (s) { if (s.exists) next[s.id] = keyList(s.data().k, 100); });
-          reports = next; myReports = next[uid] || myReports;
-          if (!(snap.metadata && snap.metadata.fromCache)) repReady = true;
-          render();
-        }, function () {});
+    if (c && typeof c.use === 'function') { // the Claude preview
+      Promise.all([c.use('db'), c.use('user')]).then(function (r) {
+        var d = r[0], u = r[1];
+        if (!d || !u) return;
+        return Promise.all([u.id(), u.isOwner()]).then(function (v) { if (v[0]) start(d, v[0], v[1]); });
+      }).catch(function () {});
+      return;
+    }
+    if (!/^https?:$/.test(location.protocol) || !window.fetch || !window.crypto || !crypto.getRandomValues) return;
+    var site = siteBoard(new URL('api/board', location.origin + '/').href);
+    site.open().then(function () {
+      var asked = location.hash === '#mod';
+      if (asked) { // Jared's moderator sign-in: doodle-board#mod, then type the key once
+        history.replaceState(null, '', location.pathname + location.search);
+        var k = window.prompt('Moderator key for the Doodle Board (leave empty to sign out):', '');
+        if (k !== null) site.setKey(k.trim());
+      }
+      // doodles made back when the board said "Your doodles stay in this browser" are never uploaded:
+      // the first time this browser joins the shared board they're set aside here, privately
+      if (!lsGet(LS_JOINED)) {
+        if (me.e.length) { lsSet(LS + '-private', lsGet(LS) || ''); me.e = []; undoS = []; redoS = []; syncUndo(); persistLocalOnly(); }
+        lsSet(LS_JOINED, '1');
+      }
+      return site.whoami().then(function (isOwner) {
+        if (asked && !isOwner && lsGet(LS_MOD)) { site.setKey(''); hint('That moderator key didn’t work.', true); }
+        else if (asked && isOwner) hint('Signed in as the board’s owner. You can Remove or Keep anything.');
+        start(site.db, site.id, isOwner);
+        site.go();
       });
-    }).catch(function () {});
+    }).catch(function () {}); // no server yet: stay in this-browser mode
   }
 
   // ---------- start

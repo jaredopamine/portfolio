@@ -76,13 +76,14 @@ html [data-binder] .bnd-book .turn-back,html [data-binder] .bnd-book .turn-back 
 #collection .jm-shelf{grid-template-columns:1fr 1fr 1.45fr 1fr;container-type:inline-size}
 #collection .jm-shelf button div{display:flex;align-items:flex-end;justify-content:center}
 #collection .jm-shelf button div img{object-position:center bottom;max-width:91%}
-#collection .jm-shelf button:nth-child(3) div img{max-width:100%}
+#collection .jm-shelf button div img[src*="hack-signature"]{max-width:100%}
 
 @media(min-width:861px){
  .tcs-row > :is(h2,h3):first-child{position:sticky;align-self:start;top:145px}
 }
-@media(min-width:901px){.case-hero .pc-text .case-back{top:48px}}
-@media(max-width:900px){.case-hero .pc-text .case-back{margin-top:8px}}
+/* the nav no longer covers the top of the hero, so ← Work sits 28px into the band (where it looked before),
+   and the title block is centred in the band (equal space above and below) */
+@media(min-width:901px){.case-hero .pc-text .case-back{top:28px}.case-hero .pc-text{padding-top:80px;padding-bottom:80px}}
 .bio-flip.opened .bio-action{display:none}
 
 [data-dz] .ch-vids{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:16px;scroll-snap-type:x mandatory;scroll-padding:6px;padding:6px;margin:-6px;scrollbar-width:none}

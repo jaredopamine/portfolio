@@ -64,6 +64,8 @@
     );
   }
   function replay(el) {
+    // replays only the box and figure; the card's text stays where it is
+    el.classList.add("jm-replay");
     el.classList.remove("jm-saved", "jm-unseal");
     void el.offsetWidth;
     el.classList.add("jm-unseal");
@@ -137,12 +139,14 @@
       if(i===5)info.insertAdjacentHTML('beforeend','<a class="jm-cta" href="studio.html#studio-box">Visit Studio <span class="jm-arrow jm-right" aria-hidden="true"></span></a>')
       modal.showModal();
     }
+    const order = [0, 1, 4, 5, 3, 2]; // shelf order: Triceratops, Threadit, Wug / Studio, Jared, HackDavis
     const firstRow = shelf.querySelector(".jm-shelf");
     const secondRow = firstRow.cloneNode(false);
     firstRow.after(secondRow);
     function update() {
-      const slots = projects
-        .map((p, i) => {
+      const slots = order
+        .map((i, n) => {
+          const p = projects[i];
           const s = i !== 2 && read(i);
           return (
             '<button type="button" class="' +
@@ -150,7 +154,7 @@
             '"><div>' +
             image(i, true) +
             "</div><small>0" +
-            (i + 1) +
+            (n + 1) +
             " / " +
             p +
             "</small><strong>" +
@@ -164,7 +168,7 @@
       secondRow.innerHTML = slots.slice(3).join("");
       shelf
         .querySelectorAll(".jm-shelf button")
-        .forEach((b, i) => (b.onclick = () => inspect(i)));
+        .forEach((b, n) => (b.onclick = () => inspect(order[n])));
     }
     update();
     window.addEventListener("pageshow", update);
@@ -196,21 +200,17 @@
   const openButton = end.querySelector(".open-jm");
   function open(saved) {
     const time = saved || String(Date.now());
-    let stamp = "Collected · " + date(time);
     try {
       if (!saved) localStorage.setItem(key(i), time);
-    } catch {
-      stamp = "Preview only · Storage unavailable";
-    }
+    } catch {}
     end.querySelector(".prompt").remove();
     end.insertAdjacentHTML("beforeend", insert(i));
     const info = end.querySelector(".jm-insert");
-    info.querySelector(".stamp").textContent = stamp;
+    info.querySelector(".stamp").remove();
     info.insertAdjacentHTML(
       "beforeend",
-      '<button class="again" type="button">Replay</button><a href="' + root + 'collection.html">View Collection <span class="jm-arrow jm-out" aria-hidden="true"></span></a>',
+      '<a class="jm-cta" href="' + root + 'collection.html">View Collection <span class="jm-arrow jm-right" aria-hidden="true"></span></a>',
     );
-    info.querySelector(".again").onclick = () => replay(end);
     end.classList.remove("jm-sealed");
     end.classList.add(saved ? "jm-saved" : "jm-unseal");
     if (!saved) {
