@@ -10,7 +10,7 @@
     '" src="' +
     root +
     "assets/img/" +
-    (figure ? ["Triceratops.webp", "Threadit.webp?v=7", "hack-signature.webp","jared-hands.webp","wug-scholar.webp","vector-artist.webp"][i] : "keepsakes-new.webp") +
+    (figure ? ["Triceratops.webp", "Threadit.webp?v=7", "hack-signature.webp","jared-hands.webp","wug-scholar.webp","vector-artist.webp"][i] : "keepsakes-new.webp?v=6") +
     '" alt="' +
     (figure ? projects[i] + " collectible figure" : "Blind box") +
     '" loading="lazy" decoding="async">';

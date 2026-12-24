@@ -15,8 +15,8 @@ html svg .jmf4{stop-color:#9e3f29}
 html [data-binder] .bnd-book .turn-next,html [data-binder] .bnd-book .turn-next *{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2230%22%20height%3D%2228%22%20viewBox%3D%220%200%2030%2028%22%3E%3Cg%20transform%3D%22%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2014H25M16%205Q20%2010%2025%2014Q20%2018%2016%2023%22%20stroke%3D%22%23fff3db%22%20stroke-width%3D%226%22/%3E%3Cpath%20d%3D%22M4%2014H25M16%205Q20%2010%2025%2014Q20%2018%2016%2023%22%20stroke%3D%22%2389502e%22%20stroke-width%3D%223.7%22/%3E%3C/g%3E%3C/svg%3E") 25 14,e-resize!important}
 html [data-binder] .bnd-book .turn-back,html [data-binder] .bnd-book .turn-back *{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2230%22%20height%3D%2228%22%20viewBox%3D%220%200%2030%2028%22%3E%3Cg%20transform%3D%22translate%2830%200%29%20scale%28-1%201%29%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2014H25M16%205Q20%2010%2025%2014Q20%2018%2016%2023%22%20stroke%3D%22%23fff3db%22%20stroke-width%3D%226%22/%3E%3Cpath%20d%3D%22M4%2014H25M16%205Q20%2010%2025%2014Q20%2018%2016%2023%22%20stroke%3D%22%2389502e%22%20stroke-width%3D%223.7%22/%3E%3C/g%3E%3C/svg%3E") 5 14,w-resize!important}
 .bio-flip .carton{position:absolute;inset:0;z-index:2;pointer-events:none}
-.bio-flip .carton img:first-child{clip-path:polygon(0 9%,76% 10%,100% 1%,100% 100%,0 100%)}
-.bio-flip .carton img:last-child{clip-path:polygon(0 0,100% 0,100% 1.5%,76% 10.5%,0 9.5%)}
+.bio-flip .carton img:first-child{clip-path:polygon(0 9.6%,83.7% 11.6%,100% 3.8%,100% 100%,0 100%)}
+.bio-flip .carton img:last-child{clip-path:polygon(0 0,100% 0,100% 4.3%,83.7% 12.1%,0 10.1%)}
 .bio-flip .bio-action{z-index:3}
 .bio-flip #mini-me{transition:none}
 .paper-burst{position:absolute;left:50%;top:48%;z-index:3;pointer-events:none}
@@ -26,13 +26,13 @@ html [data-binder] .bnd-book .turn-back,html [data-binder] .bnd-book .turn-back 
 
 :is(.bio-toy,.jm-reveal) .carton{display:flex;justify-content:center;transform-origin:center bottom;pointer-events:none}
 .bio-flip .bio-toy .carton{top:12%;height:65%}
-.carton .parcel{display:block;position:relative;height:100%;aspect-ratio:689/950;max-width:100%}
+.carton .parcel{display:block;position:relative;height:100%;aspect-ratio:1067/1474;max-width:100%}
 .bio-flip .bio-toy .parcel img.portrait-box{inset:0;width:100%;height:100%}
-.carton .parcel img:first-child{clip-path:polygon(0 9%,83% 11.3%,100% 3%,100% 100%,0 100%)}
-.carton .parcel img:last-child{clip-path:polygon(0 0,100% 0,100% 3.6%,83% 11.8%,0 9.6%)}
+.carton .parcel img:first-child{clip-path:polygon(0 9.6%,83.7% 11.6%,100% 3.8%,100% 100%,0 100%)}
+.carton .parcel img:last-child{clip-path:polygon(0 0,100% 0,100% 4.3%,83.7% 12.1%,0 10.1%)}
 :is(.bio-toy,.jm-reveal) .carton.rear{z-index:0;visibility:hidden}
 .bio-flip .bio-toy #mini-me{z-index:1;inset:0;margin:auto;object-position:center}
-.rear .parcel:before{content:"";position:absolute;inset:0;background:linear-gradient(#512913,#975735 11%);clip-path:polygon(22% 0,99% 3%,83% 12%,0 9.5%)}
+.rear .parcel:before{content:"";position:absolute;inset:0;background:linear-gradient(#512913,#975735 11%);clip-path:polygon(22% 0,99% 3.8%,83.7% 11.9%,0 9.9%)}
 .fold{position:absolute;left:22%;top:0;width:77%;height:26%;transform-origin:top left;transform:skewY(3deg) scaleY(0);background:#e1b586 url(../assets/img/inside.webp) center/cover;border-radius:0 0 8% 8%;box-shadow:inset 0 8px 12px #64361055}
 @media(prefers-reduced-motion:no-preference){
  .jm-unseal .carton,.bio-flip.jm-unseal.opened .carton{animation:paperLaunch 1.65s both}
