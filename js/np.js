@@ -7,9 +7,10 @@
     .map(function (a) { return { href: a.getAttribute('href'), text: a.textContent.trim() }; });
   if (!links.length) return;
   // in the rail, Doodle Board comes before Collection
-  var di = links.findIndex(function (l) { return /passersby/.test(l.href); }), ci = links.findIndex(function (l) { return /shelf/.test(l.href); });
+  var di = links.findIndex(function (l) { return /doodle-board/.test(l.href); }), ci = links.findIndex(function (l) { return /collection\.html/.test(l.href); });
   if (di > ci && ci >= 0) links.splice(ci, 0, links.splice(di, 1)[0]);
   var here = location.pathname.split('/').pop() || 'index.html';
+  if (here.indexOf('.') < 0) here += '.html';                // the live site drops .html from addresses
   if (here === 'studio.html') here = 'index.html';   // Studio lives under Work, the way Off The Clock lives under About
   var face = document.querySelector('.navbar .portrait');
   function list(cls) {

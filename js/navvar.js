@@ -22,6 +22,7 @@
     if (IC[key]) a.insertAdjacentHTML('afterbegin', '<i class="nv-ic">' + svg(key) + '</i>');
     a.insertAdjacentHTML('afterbegin', '<b class="nv-n">' + ('0' + (++n)).slice(-2) + '</b>');
     var here = location.pathname.replace(/\/$/, '/index.html').split('/').pop() || 'index.html';
+    if (here.indexOf('.') < 0) here += '.html';
     if ((a.getAttribute('href') || '').split('/').pop() === here && !a.hasAttribute('aria-current')) a.classList.add('nv-here');
   });
   var wtb = nav.querySelector('.wt-btn'); if (wtb) wtb.insertAdjacentHTML('afterbegin', '<i class="nv-ic nv-wt">' + svg('mail') + '</i>');

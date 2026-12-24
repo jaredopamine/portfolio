@@ -107,6 +107,10 @@
       var top = isTop();
       // lying flat, the box drops its perspective so the art draws at full sharpness; it comes back once you turn it
       stage.classList.toggle('is-flat', rx === RX && ry === RY && ((rz % 180) + 180) % 180 === 0);
+      // once it has settled flat on its lid, the base underneath can't be seen, so it isn't drawn
+      // (its hidden edges would otherwise show through the lid as a faint line)
+      clearTimeout(stage._lidT); stage.classList.remove('lid-only');
+      if (top && stage.classList.contains('is-flat')) stage._lidT = setTimeout(function () { stage.classList.add('lid-only'); }, anim && !still.matches ? 820 : 0);
       btns.forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.face === 'front') === top)); });
     }
     function to(face) {

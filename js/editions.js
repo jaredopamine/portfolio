@@ -70,7 +70,7 @@
   }
   if (grid) {
     if (location.hash === "#collection") {
-      location.replace("shelf.html");
+      location.replace("collection.html");
       return;
     }
     grid.querySelectorAll(".pc").forEach((card) => {
@@ -208,7 +208,7 @@
     info.querySelector(".stamp").textContent = stamp;
     info.insertAdjacentHTML(
       "beforeend",
-      '<button class="again" type="button">Replay</button><a href="' + root + 'shelf.html">View Collection <span class="jm-arrow jm-out" aria-hidden="true"></span></a>',
+      '<button class="again" type="button">Replay</button><a href="' + root + 'collection.html">View Collection <span class="jm-arrow jm-out" aria-hidden="true"></span></a>',
     );
     info.querySelector(".again").onclick = () => replay(end);
     end.classList.remove("jm-sealed");

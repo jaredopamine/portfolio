@@ -526,3 +526,16 @@ html.zv-lock{overflow:hidden}
 
 /* the tile that flies open is on the same paper as the tiles now, not the old purple tint */
 .zv .zv-ghost,.zv[data-pl] .zv-ghost{background:var(--surface)}
+
+/* FEEL IT! box edges: the sides meet square and overlap a hair, so no gaps or light seams show at the corners.
+   Soft shading along each edge rounds them off to the eye instead of cut-out rounded corners */
+.bx-f,.bx-i{border-radius:0}
+.bx-f{box-shadow:inset 0 0 calc(var(--bw) * .016) #00000070,inset 0 0 calc(var(--bw) * .004) #00000059}
+/* the big faces stay square too: a rounded corner on them opens a hole where the two side walls meet */
+.bx-f.bx-panel{border-radius:0;box-shadow:inset 0 0 calc(var(--bw) * .02) #00000066}
+.bx-panel{inset:-.6px}
+.bx-top,.bx-bottom{left:-.6px;width:calc(100% + 1.2px)}
+.bx-left,.bx-right{top:-.6px;height:calc(100% + 1.2px)}
+/* the base's walls sit hidden inside the lid; keep them well short of the lid's top so their edges never show through it */
+.bx-base{--sd:calc(var(--sw) * .18)}
+.bx-stage.is-flat.lid-only .bx-base{visibility:hidden}

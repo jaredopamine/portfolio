@@ -78,7 +78,7 @@
         '<span class="stk-ghost" aria-hidden="true">' + art(s.id, true) + '</span>' +
         '<button class="stk-peel" type="button" aria-label="Peel off the ' + s.name + ' sticker"><span class="stk-art">' + art(s.id) + '</span></button>' +
       '</div>' +
-      '<p class="stk-line"><span class="stk-tip">Peel it off</span><a class="stk-go" href="' + root + 'passersby.html">Leave me a chalk drawing before you go <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></p>';
+      '<p class="stk-line"><span class="stk-tip">Peel it off</span><a class="stk-go" href="' + root + 'doodle-board.html">Leave me a chalk drawing before you go <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></p>';
     var tail = main.querySelector('.tail');
     if (tail) tail.parentNode.insertBefore(sec, tail); else main.appendChild(sec);
     if (s.id === 'threadit') sec.insertBefore(thPicker(), sec.firstChild);

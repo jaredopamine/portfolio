@@ -47,7 +47,7 @@ const T=[
  {id:'drink',g:'life',q:'What’s your boba order?',a:['A good ole jasmine milk tea!'],keys:['boba','milk tea','boba order','~drink','~drinks','~tea','what do you drink'],fav:true,go:['food','music','favs']},
  {id:'music',g:'life',q:'What music do you like?',a:['Dance and hip-hop, or anything that makes you feel really hype lol, the kind that makes you want to get up and move. But I also like K-pop and pop!'],keys:['~music','~song','~songs','~artist','~artists','~genre','~band','what music','kind of music','music do you like','listen to','music taste','playlist'],fav:true,go:['dance','lastfm','favs']},
  {id:'pokemon',g:'life',q:'What’s your favorite Pokémon?',a:['Elgyem! ^-^'],keys:['pokemon','pokémon','binder','pokemon cards'],fav:true,go:['shelf','game','favs']},
- {id:'shelf',g:'life',q:'Do you collect anything?',a:['I collect blind boxes! Right now I’m really into the DIMOO World x Pixar series.','There are a few hidden around my portfolio too. Finish a case study or flip my portrait on the About page to find one, and it’ll show up in your Collection!'],keys:['keepsakes','keepsake','blind box','blind boxes','blindbox','blindboxes','shelf','figures','figurine','figurines','dimoo','collect','collection','collectibles','pop mart','miniature'],fav:true,go:['pokemon','fun','game'],link:['Visit Collection','shelf.html']},
+ {id:'shelf',g:'life',q:'Do you collect anything?',a:['I collect blind boxes! Right now I’m really into the DIMOO World x Pixar series.','There are a few hidden around my portfolio too. Finish a case study or flip my portrait on the About page to find one, and it’ll show up in your Collection!'],keys:['keepsakes','keepsake','blind box','blind boxes','blindbox','blindboxes','shelf','figures','figurine','figurines','dimoo','collect','collection','collectibles','pop mart','miniature'],fav:true,go:['pokemon','fun','game'],link:['Visit Collection','collection.html']},
  {id:'game',g:'life',q:'What are you playing right now?',a:['Roblox right now lol'],keys:['~game','~games','video game','video games','roblox','gaming','what are you playing','games do you play'],fav:true,go:['pokemon','shelf','favs']},
  {id:'bot',g:'life',q:'Is this really you?',a:['Kind of! It’s a version of me built into my portfolio, and the answers come from things I’ve actually said. If I can’t answer something, feel free to email me at '+mail+' :)'],keys:['this really you','really you','are you real','are you ai','is this ai','is this real','bot','robot','chatbot','real person','who made this','how does this work','mini jared','ask jared'],go:['intro','contact','ai']}
 ]
@@ -121,7 +121,7 @@ const CARDS={
   'about.html#off-clock':['assets/img/dance-stage.webp','Off the Clock','Dance, blind boxes and Pokémon'],
   'work/triceratops.html':['assets/img/Triceratops.webp','Triceratops Case Study','Client project · 17 weeks'],
   'work/threadit.html':['assets/img/Threadit.webp','Threadit Case Study','Discovery page and Style Match'],
-  'shelf.html':['assets/img/ab-fix-blind1.webp','My Keepsakes','The figures you’ve collected']
+  'collection.html':['assets/img/ab-fix-blind1.webp','My Keepsakes','The figures you’ve collected']
 }
 function addPic([src,alt]){
   const f=document.createElement('img')
