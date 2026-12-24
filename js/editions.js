@@ -151,7 +151,7 @@
             image(i, true) +
             "</div><small>0" +
             (i + 1) +
-            "　/　" +
+            " / " +
             p +
             "</small><strong>" +
             (s ? names[i] : "Uncollected") +
