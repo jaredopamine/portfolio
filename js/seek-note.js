@@ -15,9 +15,10 @@
     return rows.sort(function (a, b) { return a.top - b.top; });
   }
   /* try the note at full size first, then smaller, so it can stay beside the headline on narrower windows */
-  var SIZES = ['', 'is-compact', 'is-mini'];
+  var SIZES = ['', 'is-compact', 'is-mini', 'is-tiny'];
+  var DROP = 10; // how far the note may settle lower onto "solutions." to clear the nav
   function place() {
-    wrap.classList.remove('is-pinned', 'is-compact', 'is-mini');
+    wrap.classList.remove('is-pinned', 'is-compact', 'is-mini', 'is-tiny');
     wrap.style.left = wrap.style.top = '';
     if (innerWidth < 900) return;
     var rows = lines();
@@ -30,9 +31,11 @@
       var left = rows[0].right + 28, top = rows[1].top - h + 8;
       /* measured as if the page were at the very top, so being scrolled down never pushes the note under the role line */
       var fixedNav = nav && getComputedStyle(nav).position === 'fixed';
-      /* leave room for the tape too: it sticks up 11px above the paper, and the nav's paper band would cover it */
-      var clear = navBottom + 11 + 12;
-      var roomTop = fixedNav ? top + scrollY >= clear : top >= clear;
+      /* leave room for the tape too: it sticks up 11px above the paper, and the nav's paper band would cover it.
+         If it's only a little short, the note settles a few pixels lower onto "solutions." instead of leaving its spot */
+      var clear = navBottom + 11 + 5, atTop = fixedNav ? top + scrollY : top;
+      if (atTop < clear && atTop + DROP >= clear) { top += clear - atTop; atTop = clear; }
+      var roomTop = atTop >= clear;
       if (left + w <= innerWidth - 24 && roomTop) {
         wrap.style.left = (left - box.left) + 'px';
         wrap.style.top = (top - box.top) + 'px';

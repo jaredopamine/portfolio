@@ -141,6 +141,7 @@
 /* smaller notes, used when the window is too narrow for the full one beside the headline */
 .seek-wrap.is-compact .seek-note{max-width:196px}.seek-wrap.is-compact .seek-paper{padding:13px 15px 16px;font-size:18px}.seek-wrap.is-compact .seek-paper small{font-size:14px;margin-top:5px}
 .seek-wrap.is-mini .seek-note{max-width:168px}.seek-wrap.is-mini .seek-paper{padding:11px 13px 14px;font-size:16px}.seek-wrap.is-mini .seek-paper small{font-size:13px;margin-top:4px}
+.seek-wrap.is-tiny .seek-note{max-width:146px}.seek-wrap.is-tiny .seek-paper{padding:10px 11px 12px;font-size:14px}.seek-wrap.is-tiny .seek-paper small{font-size:11.5px;margin-top:3px}
 /* the paper: slightly uneven yellow, a curl at the bottom right, shade where it lifts off the wall */
 .seek-paper{position:relative;display:block;padding:16px 18px 19px;border-radius:2px 2px 16px 5px/2px 2px 6px 3px;background:linear-gradient(174deg,#fff3ab 0%,#ffea8c 42%,#fde27c 86%,#f5d66a 100%);box-shadow:0 1px 1px #3a2a1a1c,inset 0 -12px 16px -14px #9a741c55,inset -10px 0 14px -14px #9a741c40;font:700 21px/1.05 Gaegu,"Comic Sans MS",cursive;color:#4a3a12;transform-origin:50% 0}
 .seek-paper small{display:block;margin-top:7px;font:400 16px/1.1 Gaegu,"Comic Sans MS",cursive}
