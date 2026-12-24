@@ -18,7 +18,7 @@ html.theme-anim .navbar *,html.theme-anim .navbar *::before,html.theme-anim .nav
 html.jm-dark .navbar::before{background:rgba(14,14,16,.72);box-shadow:0 1px 0 var(--rule)}
 @supports (backdrop-filter:blur(1px)){html.jm-dark .navbar::before{background:rgba(14,14,16,.6);box-shadow:inset 0 -1px 0 rgba(255,255,255,.04),0 1px 0 var(--rule)}}
 @media (max-width:720px){html.jm-dark .navbar .nav-links{background:rgba(14,14,16,.92)}}
-html.jm-dark .nav-logo,html.jm-dark .nav-link:hover,html.jm-dark .nav-link[aria-current="page"]{color:var(--ink)}
+html.jm-dark .nav-logo,html.jm-dark .nav-link:hover,html.jm-dark .nav-link[aria-current]{color:var(--ink)}
 html.jm-dark .nav-toggle{color:var(--ink)}
 html.jm-dark ::selection{background:#f3f3f1;color:#141414}
 html.jm-dark .custom-cursor__pill{background:#f3f3f1;color:#141414}

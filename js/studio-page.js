@@ -275,8 +275,9 @@
     function wave() {        // the bar holding the card in front stands tallest; its neighbors rise with it
       var cb = barOf[cur];
       bars.forEach(function (b, i) {
-        var d = i - cb;
-        b.style.setProperty('--h', (28 + 34 * Math.exp(-d * d / 4)).toFixed(1));
+        var d = i - cb, h = (28 + 34 * Math.exp(-d * d / 4)).toFixed(1);
+        if (b._h === h) return;   // unchanged: leave it alone
+        b._h = h; b.style.setProperty('--h', h);
         b.classList.toggle('is-cur', d === 0);
         b.tabIndex = d === 0 ? 0 : -1;
       });
@@ -322,23 +323,38 @@
       (big.decode ? big.decode() : Promise.resolve()).then(function () { img.src = big.src; return img.decode ? img.decode() : null; })
         .then(function () { img.removeAttribute('style'); }, function () { img.removeAttribute('style'); });
     }
-    function layout() {
-      var s = shown(), n = s.length;
-      dk.dataset.view = view; press(vBtns, 'view', view);
-      if (typeof checkDock === 'function') checkDock();
-      cards.forEach(function (c) {
-        var li = c.parentNode;
+    /* Each card's place is written only when it changes. Cards more than 8 from the front are hidden and parked at 8,
+       so stepping through the deck restyles the ~16 cards in view instead of all 104 (scrubbing the bars stays smooth) */
+    var laidView = null;
+    function put(c, o) {
+      var li = c.parentNode, k = o === null ? '' : o;
+      if (li._k === k) return;
+      li._k = k;
+      if (o === null) {
         ['--o', '--ao', '--sg'].forEach(function (v) { li.style.removeProperty(v); });
         li.style.visibility = ''; li.classList.remove('is-cur'); c.tabIndex = 0;
-      });
-      if (view !== 'spot') return;
+        return;
+      }
+      var ao = Math.abs(o);
+      li.style.setProperty('--o', o); li.style.setProperty('--ao', ao); li.style.setProperty('--sg', o === 0 ? 0 : o < 0 ? -1 : 1);
+      li.style.visibility = ao > 7 ? 'hidden' : '';   // cards past the faded edges aren't drawn at all
+      li.classList.toggle('is-cur', o === 0);
+      c.tabIndex = o === 0 ? 0 : -1;
+    }
+    function layout() {
+      var s = shown(), n = s.length;
+      if (laidView !== view) {
+        laidView = view;
+        dk.dataset.view = view; press(vBtns, 'view', view);
+        if (typeof checkDock === 'function') checkDock();
+      }
+      if (view !== 'spot') { cards.forEach(function (c) { put(c, null); }); return; }
+      var on = new Set(s);
+      cards.forEach(function (c) { if (!on.has(c)) put(c, null); });   // filtered out: back to plain
       s.forEach(function (c, i) {
-        var o = i - cur, li = c.parentNode, ao = Math.abs(o);
-        li.style.setProperty('--o', o); li.style.setProperty('--ao', ao); li.style.setProperty('--sg', o === 0 ? 0 : o < 0 ? -1 : 1);
-        li.style.visibility = ao > 7 ? 'hidden' : '';   // cards past the faded edges aren't drawn at all
-        li.classList.toggle('is-cur', o === 0);
-        if (ao <= 3) sharpen(c);          // a couple ahead, so a card is already sharp by the time it reaches the front
-        c.tabIndex = o === 0 ? 0 : -1;
+        var o = Math.max(-8, Math.min(8, i - cur));
+        put(c, o);
+        if (Math.abs(o) <= 3) sharpen(c);          // a couple ahead, so a card is already sharp by the time it reaches the front
       });
       prev.disabled = cur <= 0; next.disabled = cur >= n - 1;
       wave(); caption();
@@ -466,7 +482,7 @@
   Z.innerHTML = '<div class="dk-zb"></div><figure class="dk-zf"><img class="dk-zi" alt=""><figcaption class="dk-zc"><b></b><span></span></figcaption></figure>'
     + '<button type="button" class="dk-zbtn dk-zp" aria-label="Previous card"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
     + '<button type="button" class="dk-zbtn dk-zn" aria-label="Next card"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
-    + '<button type="button" class="dk-zbtn dk-zx" aria-label="Close the close-up">✕</button>';
+    + '<button type="button" class="dk-zbtn dk-zx" aria-label="Close the close-up"><svg class="x-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
   dlg.appendChild(Z);
   var zf = Z.querySelector('.dk-zf'), zi = Z.querySelector('.dk-zi'), zc = Z.querySelector('.dk-zc');
   var zSet = [], zI = 0, zBusy = false;

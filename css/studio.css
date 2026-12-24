@@ -236,7 +236,7 @@ html[data-style="paper"] .wt-menu {
 html[data-style="paper"] .wt-btn {
   border-color: #968b7a;
 }
-html[data-style="paper"] .nav-link[aria-current="page"] {
+html[data-style="paper"] .nav-link[aria-current] {
   color: var(--accent);
   font-weight: 600;
 }
@@ -511,14 +511,21 @@ html[data-style="paper"] .tcs-ask {
 }
 /* the hover texture: square pixels on an even grid */
 #projects .pc .cfx-grid {
-  background:
-    conic-gradient(at 3px 3px, transparent 75%, rgba(var(--pc-dot), 0.6) 0) 0 0/12px 12px;
-  mask-image: radial-gradient(
-    circle 210px at var(--mx) var(--my),
-    black,
-    transparent
-  );
+  background: none;
   opacity: 0;
+}
+/* a 420px window of pixels that slides under the pointer; its pattern is shifted back by the same amount, so the pixels stay put on the card */
+#projects .pc .cfx-grid i {
+  position: absolute;
+  left: -210px;
+  top: -210px;
+  width: 420px;
+  height: 420px;
+  translate: var(--mx, 0px) var(--my, 0px);
+  background:
+    conic-gradient(at 3px 3px, transparent 75%, rgba(var(--pc-dot), 0.6) 0) calc(210px - var(--mx, 0px)) calc(210px - var(--my, 0px))/12px 12px;
+  mask-image: radial-gradient(circle 210px at 50% 50%, black, transparent);
+  will-change: translate;
 }
 #projects .pc.cfx-hover .cfx-grid {
   opacity: 1;
@@ -705,15 +712,12 @@ html[data-style="paper"] :is(#sketch, #collection) {
 }
 #projects .pc .cfx-grid {
   mask-image:
-    radial-gradient(circle 210px at var(--mx) var(--my), #000, transparent),
     linear-gradient(90deg, #0002 0%, #0002 36%, black 47%);
-  mask-composite: intersect;
 }
 @media (max-width: 900px) {
   #projects .pc .cfx-grid {
     mask-image:
-      radial-gradient(circle 210px at var(--mx) var(--my), #000, transparent),
-      linear-gradient(
+        linear-gradient(
         180deg,
         #0002 0%,
         #0002 var(--copy-end, 50%),
@@ -1023,8 +1027,7 @@ main.about:has(.bio-wrap) {
 @media (min-width: 901px) {
   #projects .pc.pc-half .cfx-grid {
     mask-image:
-      radial-gradient(circle 210px at var(--mx) var(--my), #000, transparent),
-      linear-gradient(
+        linear-gradient(
         180deg,
         #0002 0%,
         #0002 var(--copy-end, 50%),

@@ -65,7 +65,7 @@ button{font:inherit;color:inherit}
 .nav-right{display:flex;align-items:center;flex-shrink:0;white-space:nowrap}
 .nav-links{display:flex;align-items:center;gap:36px}
 .nav-link{font-size:14px;color:var(--ink-soft);text-decoration:none;transition:color .15s ease;display:inline-flex;align-items:center;gap:4px;padding:12px 6px;margin:-12px -6px}
-.nav-link:hover,.nav-link[aria-current="page"]{color:var(--ink)}
+.nav-link:hover,.nav-link[aria-current]{color:var(--ink)}
 .nav-link-arrow{display:inline-flex;align-items:center;justify-content:center;width:0;opacity:0;overflow:hidden;transform:translate(-2px,2px);transition:opacity .2s ease,transform .2s var(--ease),width .2s ease}
 .nav-link-arrow svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .nav-link:hover .nav-link-arrow{opacity:1;width:11px;transform:none}

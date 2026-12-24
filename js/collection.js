@@ -23,7 +23,7 @@
  function moving(wood){
    const reduce=matchMedia('(prefers-reduced-motion: reduce)')
    const total=figures.length
-   view.innerHTML='<div class="toy-window"><div class="toy-belt"></div></div><div class="toy-tools"><small>20 figures</small><button aria-label="Previous figure">←</button><button class="toy-play"></button><button aria-label="Next figure">→</button></div><dialog class="toy-detail" aria-label="Figure preview"><button class="toy-dismiss" aria-label="Close preview">×</button><div class="toy-stage"><button aria-label="Previous figure">←</button><div aria-live="polite"></div><button aria-label="Next figure">→</button></div></dialog>'
+   view.innerHTML='<div class="toy-window"><div class="toy-belt"></div></div><div class="toy-tools"><small>20 figures</small><button aria-label="Previous figure">←</button><button class="toy-play"></button><button aria-label="Next figure">→</button></div><dialog class="toy-detail" aria-label="Figure preview"><button class="toy-dismiss" aria-label="Close preview"><svg class="x-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="toy-stage"><button aria-label="Previous figure">←</button><div aria-live="polite"></div><button aria-label="Next figure">→</button></div></dialog>'
    const frame=view.firstChild,belt=frame.firstChild,dialog=view.lastChild,stage=dialog.lastChild
    const [prev,play,next]=view.querySelectorAll('.toy-tools button')
    let running=!reduce.matches,hover=false,focus=false,active=false,raf=0,last=0,offset=0,drag=null,shift=0,swiped=false

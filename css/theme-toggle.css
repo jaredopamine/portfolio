@@ -91,14 +91,25 @@ html.jd-out .navbar .nav-logo .jm-sk{opacity:0}
 /* Spotlight (also used by Lift) */
 .cfx-spot{background:radial-gradient(circle 300px at var(--mx,50%) var(--my,50%),rgba(var(--pc-glow),.2),rgba(var(--pc-glow),.07) 45%,transparent 72%)}
 .pc-th .cfx-spot{background:radial-gradient(circle 300px at var(--mx,50%) var(--my,50%),rgba(214,170,255,.2),rgba(214,170,255,.06) 45%,transparent 72%)}
+/* the glow is a 600px disc that slides under the pointer, rather than a gradient over the whole card redrawn at every move */
+.pcs[data-cfx=lift] .cfx-spot{inset:auto;left:-300px;top:-300px;width:600px;height:600px;translate:var(--mx,0px) var(--my,0px);background:radial-gradient(circle 300px at 50% 50%,rgba(var(--pc-glow),.2),rgba(var(--pc-glow),.07) 45%,transparent 72%);will-change:translate,opacity}
+.pcs[data-cfx=lift] .pc-th .cfx-spot{background:radial-gradient(circle 300px at 50% 50%,rgba(214,170,255,.2),rgba(214,170,255,.06) 45%,transparent 72%)}
 .pcs[data-cfx=spot] .pc.cfx-hover .cfx-spot,.pcs[data-cfx=lift] .pc.cfx-hover .cfx-spot{opacity:1}
 /* Tilt & Shine, and Lift */
 .cfx-shine{background:linear-gradient(105deg,transparent calc(var(--sx,50%) - 22%),rgba(255,255,255,.16) var(--sx,50%),transparent calc(var(--sx,50%) + 22%));mix-blend-mode:soft-light}
 .pc-th .cfx-shine{mix-blend-mode:screen;background:linear-gradient(105deg,transparent calc(var(--sx,50%) - 22%),rgba(255,255,255,.07) var(--sx,50%),transparent calc(var(--sx,50%) + 22%))}
-.pcs[data-cfx=tilt] .pc,.pcs[data-cfx=lift] .pc{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;transform:perspective(1400px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+@property --crx{syntax:"<angle>";inherits:false;initial-value:0deg}
+@property --cry{syntax:"<angle>";inherits:false;initial-value:0deg}
+.pcs[data-cfx=tilt] .pc,.pcs[data-cfx=lift] .pc{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;transform:perspective(1400px) rotateX(var(--crx)) rotateY(var(--cry))}
+/* each card is its own layer, so the tilt and lift are moved by the graphics card instead of redrawing the card (and its big shadow) every frame */
+.pcs[data-cfx=lift] .pc{will-change:transform}
 .pcs[data-cfx=tilt] .pc.cfx-hover,.pcs[data-cfx=lift] .pc.cfx-hover{transition-duration:.12s,.4s}
 .pcs[data-cfx=tilt] .pc.cfx-hover .cfx-shine{opacity:1}
-.pcs[data-cfx=lift] .pc.cfx-hover{transform:perspective(1400px) translateY(-6px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:inset 0 0 0 1px var(--pc-line),0 30px 60px -28px rgba(0,0,0,.7)}
+.pcs[data-cfx=lift] .pc.cfx-hover{transform:perspective(1400px) translateY(-6px) rotateX(var(--crx)) rotateY(var(--cry))}
+.pcs[data-cfx=lift] .pc{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.pcs[data-cfx=lift] .pc.cfx-hover{transition-duration:.12s}
+.work-grid.pcs{position:relative}
+.pc-sh{position:absolute;pointer-events:none;box-shadow:0 30px 60px -16px rgba(0,0,0,.7);opacity:0;transition:opacity .5s,translate .5s cubic-bezier(.2,.7,.2,1);will-change:opacity,translate}
+.pc-sh.on{opacity:1;translate:0 -6px;transition-duration:.4s,.12s}
 /* Holo Card */
 .cfx-holo{background:linear-gradient(115deg,transparent 34%,rgba(255,143,207,.75) 41%,rgba(183,155,255,.75) 45%,rgba(110,198,255,.75) 49%,rgba(123,232,200,.75) 53%,rgba(255,226,122,.75) 57%,rgba(255,171,133,.75) 61%,transparent 68%),repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 6px,rgba(255,255,255,.18) 6px 7px);background-size:300% 300%,auto;background-position:var(--hx,50%) var(--hy,50%);mix-blend-mode:soft-light}
 .pc-th .cfx-holo{mix-blend-mode:screen}
@@ -2023,3 +2034,15 @@ html.jm-dark ::selection,html.jm-dark .footer ::selection,html .tcs ::selection{
 /* the white #include badge gets a faint shadow so it doesn't fade into the cream page */
 .role-flip .rt-logo.rt-inc{box-shadow:0 1px 2.5px rgba(43,42,36,.26),0 0 0 .5px rgba(43,42,36,.07)}
 @media (prefers-reduced-motion:reduce){.role-flip .rt-logo{animation:none}}
+
+/* close buttons: a drawn X (not a typed ×, whose glyph sits off-centre) dead-centre in the button */
+.jm-close,.cmo-x,.toy-dismiss,.dk-zx{display:grid;place-items:center;padding:0;line-height:0}
+svg.x-ic{display:block;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.dk-zbtn svg.x-ic{width:17px;height:17px}
+
+/* page changes: the nav is its own layer on top (js/vt.js names it), and simply stays put */
+::view-transition-group(site-nav){z-index:100;animation:none}
+::view-transition-old(site-nav){animation:none;opacity:0}
+::view-transition-new(site-nav){animation:none}
+/* a solid bar (it was 92%): the 8% of page showing through changed as pages crossfaded, which read as the bar fading */
+html:root:not(.jm-dark) body .navbar::before{background:var(--bg)!important}

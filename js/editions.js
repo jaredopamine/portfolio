@@ -29,8 +29,8 @@
     });
   const names = ["The Pathfinder", "The Tailor", "The Night Shift","The Designer","The Wug Scholar","The Vector Artist"];
   const notes = [
-    "The map shows what to look for and leaves out who hid it. When the club told us hunters had followed volunteers, we removed the volunteer descriptions.",
-    "The red thread connects a saved look to clothes you own. Four of five testers missed Style Match, so we moved that connection into the main navigation.",
+    "The map shows what to look for and leaves out who hid it. Somewhere on campus, a tiny crochet dino is waiting, and this is the field guide that gets newcomers into the hunt.",
+    "The red thread connects a saved look to clothes you own. The look you saved was never out of reach, because part of it is already hanging in your closet.",
   ];
   notes[3]="The laptop and headphones are two clues about me. I design interfaces and dance off the clock.";
   const summary = [
@@ -105,7 +105,7 @@
     function inspect(i) {
       const unlocked = i !== 2 && read(i);
       modal.innerHTML =
-        '<div class="edition-end jm-saved"><button class="jm-close" aria-label="Close collector card">×</button>' +
+        '<div class="edition-end jm-saved"><button class="jm-close" aria-label="Close collector card"><svg class="x-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
         (unlocked
           ? reveal(i) + insert(i)
           : image(i) +

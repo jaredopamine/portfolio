@@ -71,8 +71,7 @@ html.jm-dark .db{--db-panel:#2a2927;--db-canvas:#1f1e1c;--db-dot:#3b3935;--db-li
 .db-th{flex:none;width:40px;height:34px;border-radius:6px;background:var(--db-canvas);box-shadow:inset 0 0 0 1px var(--db-line);display:grid;place-items:center;overflow:hidden}
 .db-th svg{width:32px;height:26px}
 .db-th path{fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.db-th.n{background:var(--nc);box-shadow:none}
-.db-th.n i{display:block;width:24px;height:2px;border-radius:2px;background:rgba(43,42,36,.35);box-shadow:0 5px 0 rgba(43,42,36,.35),0 10px 0 rgba(43,42,36,.22)}
+.db-th.n{font:700 17px/1 Gaegu,cursive;letter-spacing:-.02em}
 .db-rt{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
 .db-rt b{display:flex;align-items:center;gap:6px;font-weight:600;min-width:0}
 .db-rt b span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -104,13 +103,13 @@ html.jm-dark .db{--db-panel:#2a2927;--db-canvas:#1f1e1c;--db-dot:#3b3935;--db-li
 .db-e.dim{opacity:.38}
 .db-e.fresh path{animation:db-draw var(--dur,.9s) cubic-bezier(.45,.05,.3,1) var(--dl,0s) backwards}
 @keyframes db-draw{from{stroke-dashoffset:var(--len)}}
-.db-note{width:200px;min-height:200px;padding:18px 18px 34px;background:var(--nc,#ffe28a);color:#2b2a24;border-radius:3px;box-shadow:0 1px 1.5px rgba(40,30,10,.12),0 6px 16px rgba(40,30,10,.1);font:500 17px/1.38 var(--sans);white-space:pre-wrap;overflow-wrap:anywhere}
-.db-note .db-by{position:absolute;left:18px;bottom:12px;right:14px;font-size:11.5px;font-weight:600;color:rgba(43,42,36,.58);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.db-note.fresh{animation:db-drop .55s cubic-bezier(.2,1.25,.4,1) backwards}
-@keyframes db-drop{from{opacity:0;transform:translateY(-14px) scale(.82) rotate(-3deg)}}
-.db-note textarea{display:block;width:100%;min-height:148px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;resize:none;outline:0;pointer-events:auto;overflow:hidden}
-.db-note textarea::placeholder{color:rgba(43,42,36,.45)}
-.db-note.editing{box-shadow:0 0 0 2px var(--db-blue),0 10px 24px rgba(40,30,10,.14)}
+/* Text: written straight on the board, one size (a little smaller than a typical doodle), in a pen ink */
+.db-text{box-sizing:border-box;width:max-content;max-width:300px;padding:0 2px;font:700 26px/1.15 Gaegu,cursive;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:4px}
+.db-text.fresh{animation:db-drop .45s cubic-bezier(.2,1.25,.4,1) backwards}
+@keyframes db-drop{from{opacity:0;transform:translateY(-8px) scale(.9)}}
+.db-text textarea{display:block;min-width:40px;max-width:300px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;resize:none;outline:0;pointer-events:auto;overflow:hidden}
+.db-text textarea::placeholder{color:currentColor;opacity:.4}
+.db-text.editing,.db .db-text textarea:focus,.db .db-text textarea:focus-visible{outline:0!important;box-shadow:none!important} /* the selection frame already marks it */
 
 /* Screen-space overlays */
 .db-sel{position:absolute;left:0;top:0;z-index:4;pointer-events:none;border:1.5px solid var(--db-blue);border-radius:2px}
@@ -146,7 +145,6 @@ html.jm-dark .db{--db-panel:#2a2927;--db-canvas:#1f1e1c;--db-dot:#3b3935;--db-li
 .db-sep{width:1px;height:22px;margin:0 4px;background:var(--db-line)}
 .db-sub button.sw{min-width:30px}
 .db-sub button.sw::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
-.db-sub button.sw.n::before{border-radius:4px}
 .db-sub button.sw[aria-pressed="true"]::before{box-shadow:0 0 0 2px var(--db-panel),0 0 0 4px var(--db-blue)}
 .db-sub button.sz::before{content:"";width:var(--s);height:var(--s);border-radius:50%;background:var(--db-ink)}
 .db-sub button.sz[aria-pressed="true"]{background:var(--db-hl)}
@@ -207,3 +205,20 @@ body:has(#sketch) #footer{display:none}
 .db-hi svg{width:30px;height:34px;margin-bottom:-24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .db-hi.off{opacity:0}
 @media (max-width:720px){.db-hi{font-size:22px;bottom:118px}.db-hi svg{width:24px;height:28px;margin-bottom:-20px}}
+
+/* hearts and Jared's picks */
+.db-flag.p{background:#fff0b8;color:#7a5300}
+.db-sel b .db-pk{padding:1px 7px;border-radius:99px;background:#fff0b8;color:#7a5300;font-size:10.5px;font-weight:700}
+.db-sel b .db-heart{pointer-events:auto;display:inline-flex;align-items:center;gap:4px;height:20px;margin:0 -4px 0 2px;padding:0 7px;border:0;border-radius:99px;background:rgba(255,255,255,.2);color:#fff;font:700 11.5px var(--sans);cursor:pointer;transition:background .15s}
+.db-sel b .db-heart:hover{background:rgba(255,255,255,.34)}
+.db-sel b .db-heart[disabled]{cursor:default;background:rgba(255,255,255,.14)}
+.db-sel b .db-heart svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.db-sel b .db-heart[aria-pressed="true"] svg,.db-sel b .db-heart[disabled] svg{fill:currentColor}
+.db-sel b .db-heart.pop svg{animation:dbHeart .42s cubic-bezier(.3,1.7,.5,1)}
+@keyframes dbHeart{0%{transform:scale(.6)}55%{transform:scale(1.35)}100%{transform:scale(1)}}
+
+/* your own selected text: side handles change the box's width (the text keeps its size and re-wraps) */
+.db-sel.rs i{display:none}
+.db-sel.rs::before,.db-sel.rs::after{content:"";position:absolute;top:50%;width:7px;height:18px;margin-top:-9px;background:#fff;border:1.5px solid var(--db-blue);border-radius:3px}
+.db-sel.rs::before{left:-5px}.db-sel.rs::after{right:-5px}
+.db-view.ew,.db.resizing .db-view{cursor:ew-resize!important}

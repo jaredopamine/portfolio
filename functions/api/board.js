@@ -3,7 +3,7 @@
    Optional secret BOARD_ADMIN_KEY: Jared's moderator key (opened with doodle-board#mod).
    Until DB is bound, GET answers 503 and the board keeps working in this-browser-only mode.
 
-   GET  /api/board[?rev=N]  -> { rev, doodles: {uid: doc}, reports: {uid: [keys]}, mod } or { rev, same: true }
+   GET  /api/board[?rev=N]  -> { rev, doodles: {uid: doc}, reports: {uid: {k: reported, l: liked}}, mod } or { rev, same: true }
    POST /api/board          <- { op: 'doodles' | 'reports' | 'mod' | 'whoami', uid, tok, data }
    Every visitor gets a random id and a private token kept in their browser; only that token can
    change that visitor's doodles. Writes are rate-limited per network, sizes are capped, and notes
@@ -39,7 +39,9 @@ function cleanEntry(o) {
   if (o.k === 'n') {
     const t = typeof o.t === 'string' ? o.t.replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, '').slice(0, MAX_NOTE) : '';
     if (!t.trim() || !clean(t)) return null;
-    return { id: o.id, k: 'n', at, u, x: Math.round(num(o.x, -1e5, 1e5)), y: Math.round(num(o.y, -1e5, 1e5)), t, c: num(o.c, 0, 4) | 0 };
+    const e = { id: o.id, k: 'n', at, u, x: Math.round(num(o.x, -1e5, 1e5)), y: Math.round(num(o.y, -1e5, 1e5)), t, c: num(o.c, 0, 4) | 0 };
+    if (+o.w) e.w = Math.round(num(o.w, 48, 640)); // text box width, set by resizing on the board
+    return e;
   }
   if (o.k === 'd' && Array.isArray(o.s)) {
     const s = [];
@@ -160,7 +162,7 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: true });
   }
   if (op === 'reports') {
-    const body = JSON.stringify(keyList(data && data.k, 100));
+    const body = JSON.stringify({ k: keyList(data && data.k, 100), l: keyList(data && data.l, 500) }); // reported, liked
     await db.batch(chores.concat(
       db.prepare('INSERT INTO reports (uid, body, at) VALUES (?, ?, ?) ON CONFLICT(uid) DO UPDATE SET body = excluded.body, at = excluded.at').bind(uid, body, t),
       bump(db)));
@@ -168,7 +170,7 @@ export async function onRequestPost({ request, env }) {
   }
   if (op === 'mod') {
     if (!admin) return fail('not_owner', 403);
-    const v = JSON.stringify({ owner: uid, keep: keyList(data && data.keep, 2000), hide: keyList(data && data.hide, 2000) });
+    const v = JSON.stringify({ owner: uid, keep: keyList(data && data.keep, 2000), hide: keyList(data && data.hide, 2000), pick: keyList(data && data.pick, 500) });
     await db.batch(chores.concat(
       db.prepare("INSERT INTO meta (k, v) VALUES ('mod', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v").bind(v),
       bump(db)));

@@ -28,7 +28,7 @@
         '<h2 id="cmo-t" class="cmo-t"></h2>' +
         '<div class="cmo-body"></div>' +
       '</div>' +
-      '<button class="cmo-x" type="button" aria-label="Close">✕</button>' +
+      '<button class="cmo-x" type="button" aria-label="Close"><svg class="x-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
     '</div>';
   document.body.appendChild(L);
   var card = L.querySelector('.cmo-card'), main = L.querySelector('.cmo-main'), body = L.querySelector('.cmo-body'),
