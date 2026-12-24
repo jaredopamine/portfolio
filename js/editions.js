@@ -1,7 +1,8 @@
 (() => {
-  const projects = ["Triceratops", "Threadit", "HackDavis","Jared"];
+  const projects = ["Triceratops", "Threadit", "HackDavis","Jared","Linguistics Club","Studio"];
   const grid = document.querySelector(".work-grid.pcs");
-  const root = grid || document.querySelector("#collection") ? "" : "../";
+  const studio = document.querySelector("main#studio");
+  const root = studio || grid || document.querySelector("#collection") ? "" : "../";
   const key = (i) => "jm-edition-" + projects[i];
   const image = (i, figure = false) =>
     '<img class="' +
@@ -9,7 +10,7 @@
     '" src="' +
     root +
     "assets/img/" +
-    (figure ? ["Triceratops.webp", "Threadit.webp?v=7", "hack-signature.webp","jared-hands.webp"][i] : "keepsakes-new.webp") +
+    (figure ? ["Triceratops.webp", "Threadit.webp?v=7", "hack-signature.webp","jared-hands.webp","wug-scholar.webp","vector-artist.webp"][i] : "keepsakes-new.webp") +
     '" alt="' +
     (figure ? projects[i] + " collectible figure" : "Blind box") +
     '" loading="lazy" decoding="async">';
@@ -26,7 +27,7 @@
       day: "numeric",
       year: "numeric",
     });
-  const names = ["The Pathfinder", "The Tailor", "The Night Shift","The Designer"];
+  const names = ["The Pathfinder", "The Tailor", "The Night Shift","The Designer","The Wug Scholar","The Vector Artist"];
   const notes = [
     "The map shows what to look for and leaves out who hid it. When the club told us hunters had followed volunteers, we removed the volunteer descriptions.",
     "The red thread connects a saved look to clothes you own. Four of five testers missed Style Match, so we moved that connection into the main navigation.",
@@ -38,7 +39,11 @@
     "The Night Shift is a tribute to the HackDavis mascots. The 2027 case study is still under wraps.",
   ];
   summary[3]="Flip my portrait on About and open the box behind it.";
-  const links = ["triceratops", "threadit", "hackdavis"];
+  notes[4] = "See the little point on the hat? I kept the Wug’s silhouette when I drew the club’s graphics. This little reader wears it while perched on a speech bubble.";
+  notes[5] = "The blue loop is a Bézier curve. I use its handles to shape letters and illustrations. Here, it doubles as a tightrope.";
+  summary[4] = "Look for the Wug after the reflection in the Linguistics Club case study.";
+  summary[5] = "Follow the curve to the bottom of my Studio gallery.";
+  const links = ["triceratops", "threadit", "hackdavis", "about", "linguistics", "studio"];
   function reveal(i) {
     return (
       '<div class="jm-reveal">' +
@@ -109,7 +114,7 @@
             '</p><div class="stamp">' +
             (i === 2
               ? "Case study coming soon"
-              : i===3 ? "Look behind the photo" : "Open the box at the end of the case study") +
+              : i===3 ? "Look behind the photo" : i===5 ? "Open the box in Studio" : "Open the box at the end of the case study") +
             "</div></div>") +
         "</div>";
       const panel = modal.firstChild,
@@ -123,16 +128,20 @@
         );
         info.querySelector("button").onclick = () => replay(panel);
       }
-      if (i < 2)
+      if (i < 2 || i === 4)
         info.insertAdjacentHTML(
           "beforeend",
           '<a class="jm-cta" href="work/' + links[i] + '.html">Read Case Study <span aria-hidden="true">→</span></a>',
         );
       if(i===3)info.insertAdjacentHTML('beforeend','<a class="jm-cta" href="about.html">Visit About <span aria-hidden="true">→</span></a>')
+      if(i===5)info.insertAdjacentHTML('beforeend','<a class="jm-cta" href="studio.html#studio-box">Visit Studio <span aria-hidden="true">→</span></a>')
       modal.showModal();
     }
+    const firstRow = shelf.querySelector(".jm-shelf");
+    const secondRow = firstRow.cloneNode(false);
+    firstRow.after(secondRow);
     function update() {
-      shelf.querySelector(".jm-shelf").innerHTML = projects
+      const slots = projects
         .map((p, i) => {
           const s = i !== 2 && read(i);
           return (
@@ -150,8 +159,9 @@
             (s ? date(s) : i === 2 ? "In progress" : "How to Collect") +
             "</span></button>"
           );
-        })
-        .join("");
+        });
+      firstRow.innerHTML = slots.slice(0,3).join("");
+      secondRow.innerHTML = slots.slice(3).join("");
       shelf
         .querySelectorAll(".jm-shelf button")
         .forEach((b, i) => (b.onclick = () => inspect(i)));
@@ -160,19 +170,26 @@
     window.addEventListener("pageshow", update);
     return;
   }
-  const target = document.querySelector(".tcs-more");
+  const target = studio || document.querySelector(".tcs-more");
   const path = location.pathname;
-  if (!target || !/triceratops|threadit/.test(path)) return;
-  const i = path.includes("threadit") ? 1 : 0;
+  const i = studio ? 5 : links.findIndex((slug, n) => [0,1,4].includes(n) && path.includes(slug));
+  if (!target || i < 0) return;
+  const question = {
+    0: "Why a folded map?", 1: "Why a red thread?",
+    4: "Why a Wug hat?", 5: "Who’s balancing on a Bézier curve?"
+  };
   const end = document.createElement("section");
   end.className = "edition-end jm-sealed";
   end.dataset.project = links[i];
   end.innerHTML =
     reveal(i) +
     '<div class="jm-insert prompt"><h2>' +
-    (i ? "Why a red thread?" : "Why a folded map?") +
+    question[i] +
     '</h2><button class="open-jm" type="button">Open blind box</button></div>';
-  target.before(end);
+  if (studio) {
+    end.id = "studio-box";
+    studio.append(end);
+  } else target.before(end);
   const spot = end.querySelector(".jm-reveal");
 
   spot.setAttribute("aria-hidden", "true");
@@ -191,7 +208,7 @@
     info.querySelector(".stamp").textContent = stamp;
     info.insertAdjacentHTML(
       "beforeend",
-      '<button class="again" type="button">Replay</button><a href="../shelf.html">View Collection ↗</a>',
+      '<button class="again" type="button">Replay</button><a href="' + root + 'shelf.html">View Collection ↗</a>',
     );
     info.querySelector(".again").onclick = () => replay(end);
     end.classList.remove("jm-sealed");
