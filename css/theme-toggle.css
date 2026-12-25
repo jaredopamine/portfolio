@@ -20,6 +20,8 @@ html.jm-dark .jmf1{stop-color:#ff8fcf}html.jm-dark .jmf2{stop-color:#b79bff}html
 html.gate-on{overflow:hidden}
 .gate-skip #jm-gate{display:none}
 .gate-on .hero h1 .w>span,.gate-on .hero-fade{animation-play-state:paused}
+/* the logo intro (js/gate.js): the headline, role line and sticky note wait under it, then play in as it hands off to the nav */
+.landing .hero h1 .w>span,.landing .hero-fade{animation-play-state:paused}
 #jm-gate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#fff;color:var(--ink);transition:opacity .55s ease,visibility .55s}
 html.jm-dark #jm-gate{background:var(--bg)}
 #jm-gate .gin{display:flex;flex-direction:column;align-items:center;gap:20px;transition:transform .55s cubic-bezier(.65,0,.35,1),filter .55s,opacity .55s}

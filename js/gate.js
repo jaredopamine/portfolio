@@ -146,6 +146,8 @@ async function play(){
  if(id!==run)return
  const [tx,ty]=center(nav.querySelector('img')),actual=center(head)
  const end='translate('+(tx-innerWidth/2-(actual[0]-innerWidth/2)/size)+'px,'+(ty-innerHeight/2)+'px) scale(1)'
+ // the page's own appear animations start now, as the backdrop fades and the logo flies to the nav
+ root.classList.remove('landing')
  anim(panel,[{backgroundColor:'#fcf8ed'},{backgroundColor:'rgba(252,248,237,0)'}],680,170)
  await anim(group,[{transform:'scale('+size+')'},{transform:end}],880,0,"cubic-bezier(.42,0,.38,1)").finished
  if(id===run)stop()
