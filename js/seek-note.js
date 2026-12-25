@@ -46,12 +46,13 @@
     }
   }
   place();
-  /* once the note has faded in (after the intro, if it plays), it flaps once, like it just got stuck to the wall */
+  /* as soon as the note starts to appear (after the intro, if it plays), it flaps once, like it just got stuck to the wall.
+     It starts a moment into the fade so the lift is visible, rather than waiting for the fade to finish */
   var note0 = wrap.firstElementChild;
-  wrap.addEventListener('animationend', function land(e) {
+  wrap.addEventListener('animationstart', function land(e) {
     if (e.target !== wrap) return;
-    wrap.removeEventListener('animationend', land);
-    note0.classList.add('is-flap');
+    wrap.removeEventListener('animationstart', land);
+    setTimeout(function () { note0.classList.add('is-flap'); }, 120);
     note0.querySelector('.seek-paper').addEventListener('animationend', function (ev) { if (ev.animationName === 'noteLift') note0.classList.remove('is-flap'); });
   });
   addEventListener('resize', place);
