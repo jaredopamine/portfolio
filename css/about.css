@@ -323,3 +323,55 @@ a.x-row:hover .x-go{opacity:1;transform:none}
 @media (hover:none){.x-vol-range{display:none}}
 /* a few words in the intro, set in the accent */
 .x-copy .x-em{font-weight:700;font-size:1.1em;color:#9c3f23}   /* a few phrases in bold brown, so a skim still catches them */
+/* the Design file's frame labels: the name itself trims with "…" when the frame is narrow (a flex row can't, so it was cut mid-letter) */
+.fc-label>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+/* phones: the portrait sits on top, so the warm glow sits behind it (as on desktop) rather than off to the right behind the text */
+@media (max-width:900px){html .about .x-hero:has(.bio-wrap):before{background:radial-gradient(ellipse 62% 24% at 50% 35%,#bf845240,transparent)}}
+/* presenting in the Design file: the site nav pill steps aside so it doesn't sit on the slide arrows */
+html:has(.fc.is-present) .np-dock{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility 0s .2s}
+/* phones: the Dance playlists run to the screen's edges, a little tighter, so the last one peeks in under a fade
+   instead of sitting fully hidden past the edge (KCON LA was invisible until you happened to swipe) */
+@media (max-width:760px){
+  .cmo .ch-tabs{gap:0;margin-inline:-18px;padding-inline:12px;scroll-padding-inline:18px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+  .cmo .ch-tabs.is-end{-webkit-mask-image:none;mask-image:none}
+  .cmo .ch-tab{padding:0 9px}
+}
+/* Dance: tap a photo to see it large */
+.ch .jt[data-pi]{cursor:zoom-in}
+.ch .jt[data-pi]:focus-visible{outline:2px solid var(--ch-link);outline-offset:2px}
+.dz-lb{position:fixed;inset:0;z-index:420;display:grid;place-items:center;padding:64px 72px 40px;background:rgba(10,10,12,.9);opacity:0;transition:opacity .22s ease;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.dz-lb[hidden]{display:none}
+.dz-lb.is-on{opacity:1}
+.dz-lbf{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:100%;max-height:100%;transform:scale(.97);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.dz-lb.is-on .dz-lbf{transform:none}
+.dz-lbf img{display:block;max-width:min(1100px,100%);max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);width:auto;height:auto;border-radius:10px;object-fit:contain;background:#222;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.dz-lbf figcaption{display:flex;gap:12px;align-items:baseline;justify-content:center;flex-wrap:wrap;color:#f2f2f2;font:500 14px/1.35 var(--sans,inherit);text-align:center}
+.dz-lbf figcaption span{color:#a9a9ae;font-weight:400;font-variant-numeric:tabular-nums}
+.dz-lbx,.dz-lbn{position:absolute;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.94);color:#111;cursor:pointer;transition:transform .2s,background .2s}
+.dz-lbx svg,.dz-lbn svg{width:18px;height:18px}
+.dz-lbx{top:14px;right:14px}
+.dz-lbn{top:50%;margin-top:-22px}
+.dz-lbn.prev{left:14px}.dz-lbn.next{right:14px}
+.dz-lb.one .dz-lbn{display:none}
+.dz-lbx:focus-visible,.dz-lbn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (hover:hover){.dz-lbx:hover,.dz-lbn:hover{background:#fff;transform:scale(1.06)}}
+@media (max-width:700px){
+  .dz-lb{padding:62px 10px 84px}
+  .dz-lbf img{max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);border-radius:8px}
+  .dz-lbn{top:auto;bottom:18px;margin-top:0}
+  .dz-lbn.prev{left:calc(50% - 56px)}.dz-lbn.next{right:calc(50% - 56px)}
+  .dz-lbx{top:10px;right:10px}
+}
+@media (prefers-reduced-motion:reduce){.dz-lb,.dz-lbf{transition:none}}
+/* Dance: a note in the player where YouTube can't be loaded */
+.ch-blk{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(12,12,14,.72);color:#fff;text-decoration:none;text-align:center}
+.ch-blk b{font-size:15px;font-weight:600}
+.ch-blk span{font-size:13px;color:#cfd6ff}
+.ch-player.is-blocked .ch-play,.ch-player.is-blocked .ch-unmute{display:none}
+/* portrait card: Safari ignores backface-visibility while the hero fades in, so the blind box side showed through on load.
+   Keep the side facing away truly hidden, and swap at the halfway point of the flip, when the card is edge-on. */
+.bio-flip .bio-toy{visibility:hidden;transition:visibility 0s .32s}
+.bio-flip[aria-pressed="true"] .bio-toy{visibility:visible}
+.bio-flip .bio-photo{background:#e9dccb;transition:visibility 0s .32s}
+.bio-flip[aria-pressed="true"] .bio-photo{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.bio-flip .bio-toy,.bio-flip .bio-photo{transition:none}}

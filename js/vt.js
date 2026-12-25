@@ -19,10 +19,18 @@
     n.style.viewTransitionName = 'site-nav';
     var off = function () { n.style.viewTransitionName = ''; };
     vt.finished.then(off, off);
+    if (vt.ready) vt.ready.catch(off);   // a phone's toolbar sliding away mid-change cancels it: the page just appears, no console error
   }
   addEventListener('pageswap', function (e) { if (e.viewTransition) { prune(0); navLayer(e.viewTransition); } });
   addEventListener('pagereveal', function (e) {
     navLayer(e.viewTransition);
+    // scrolling while the new page is still morphing in fights the frozen snapshot (on iPhones the page can snap back
+    // to the top): the first touch, wheel or key ends the morph, so the page you scroll is the live one
+    if (e.viewTransition) {
+      var vt = e.viewTransition, skip = function () { try { vt.skipTransition(); } catch (x) {} };
+      ['touchstart', 'wheel', 'keydown'].forEach(function (t) { addEventListener(t, skip, { once: true, passive: true }); });
+      vt.finished.then(function () { ['touchstart', 'wheel', 'keydown'].forEach(function (t) { removeEventListener(t, skip, { passive: true }); }); }, function () {});
+    }
     if (!e.viewTransition || backY != null) return;
     // a link to a section (← Work goes to #projects) will land there, so measure from that section's top
     // going back/forward, the browser puts the page where the reader left it, so measure from there

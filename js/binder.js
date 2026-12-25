@@ -16,16 +16,34 @@
     for (var k = 0; k < PER; k++) {
       var c = cards[i * PER + k];
       if (c) {
-        var im = document.createElement('img'); im.src = c.src; im.alt = c.alt || ''; im.loading = 'lazy'; im.draggable = false;
+        var im = document.createElement('img'); im.src = c.src; im.alt = c.alt || ''; im.decoding = 'sync'; im.draggable = false;
         h += '<div class="bnd-sl card">' + im.outerHTML + '</div>';
       } else h += '<div class="bnd-sl empty" data-slot="' + String(i * PER + k + 1).padStart(2,'0') + '" aria-label="Empty sleeve"></div>';
     }
     return h + '<span class="bnd-num">' + (i + 1) + '</span>';
   }
+  /* load and decode every card once the binder is in view, so a turned page never shows empty sleeves or blinks while its cards draw */
+  var warm = false;
+  function warmUp() {
+    if (warm) return; warm = true;
+    cards.forEach(function (c) { var im = new Image(); im.src = c.src; if (im.decode) im.decode().catch(function () {}); });
+  }
+  if ('IntersectionObserver' in window) {
+    var wio = new IntersectionObserver(function (en) { if (en.some(function (e) { return e.isIntersecting; })) { warmUp(); wio.disconnect(); } }, { rootMargin: '300px' });
+    wio.observe(book);
+  } else warmUp();
+  /* fill a side with page i; a side that already shows that page is left alone, and a page that was just on the turning leaf is moved over as it is */
+  function setSide(el, i, from) {
+    var key = String(i);
+    if (el.dataset.pg === key) return;
+    if (from) { el.textContent = ''; while (from.firstChild) el.appendChild(from.firstChild); }
+    else el.innerHTML = pageHTML(i);
+    el.dataset.pg = key;
+  }
   function step() { return single.matches ? 1 : 2; }
-  function paint() {
-    if (single.matches) { R.innerHTML = pageHTML(at); L.innerHTML = ''; }
-    else { if (at % 2) at -= 1; L.innerHTML = pageHTML(at); R.innerHTML = pageHTML(at + 1); }
+  function paint(fromL, fromR) {
+    if (single.matches) { setSide(R, at, fromR); setSide(L, -1); }
+    else { if (at % 2) at -= 1; setSide(L, at, fromL); setSide(R, at + 1, fromR); }
     prev.disabled = at <= 0; next.disabled = at + step() >= PAGES;
     L.classList.toggle('turn-back',!prev.disabled)
     R.classList.toggle('turn-next',!next.disabled)
@@ -51,24 +69,27 @@
     if (single.matches) {
       // one page: the shown page lifts off to the left (forward) or the previous page swings back in
       lf = leafAt('right'); lf.style.transformOrigin = '0 50%';
-      if (dir > 0) { lf.innerHTML = face(pageHTML(at), 'front', 'bnd-right'); R.innerHTML = pageHTML(to); }
+      lf.style.zIndex = 2;   // the rings stay on top of a turning page, as they do over a page lying flat
+      if (dir > 0) { lf.innerHTML = face(pageHTML(at), 'front', 'bnd-right'); setSide(R, to); }
       else { lf.innerHTML = face(pageHTML(to), 'front', 'bnd-right'); }
       book.appendChild(lf);
       var kf = dir > 0 ? [{ transform: 'rotateY(0deg)', opacity: 1 }, { transform: 'rotateY(-160deg)', opacity: 0 }]
                        : [{ transform: 'rotateY(-160deg)', opacity: 0 }, { transform: 'rotateY(0deg)', opacity: 1 }];
-      lf.animate(kf, { duration: 700, fill:'forwards',easing:'cubic-bezier(.45,.05,.25,1)' }).onfinish = function () { lf.remove(); at = to; paint(); busy = false; };
+      lf.animate(kf, { duration: 700, fill:'forwards',easing:'cubic-bezier(.45,.05,.25,1)' }).onfinish = function () {
+        at = to; paint(null, dir < 0 ? lf.querySelector('.bnd-page') : null); lf.remove(); busy = false;   // going back: the page that swung in stays put
+      };
       return;
     }
     if (dir > 0) {
       // forward: the right page turns over to the left; its back is the next spread's left page
       lf = leafAt('right');
       lf.innerHTML = face(pageHTML(at + 1), 'front', 'bnd-right') + face(pageHTML(at + 2), 'back', 'bnd-left');
-      R.innerHTML = pageHTML(at + 3);
+      setSide(R, at + 3);
     } else {
       // back: the left page turns over to the right; its back is the previous spread's right page
       lf = leafAt('left');
       lf.innerHTML = face(pageHTML(at), 'front', 'bnd-left') + face(pageHTML(at - 1), 'back', 'bnd-right');
-      L.innerHTML = pageHTML(at - 2);
+      setSide(L, at - 2);
     }
     book.appendChild(lf);
     var deg = dir > 0 ? -180 : 180;
@@ -80,7 +101,11 @@
     lf.animate([{transform:'rotateY(0deg)',zIndex:4},
       {offset:.4999,zIndex:4},{offset:.5,zIndex:2},
       {transform:'rotateY('+deg+'deg)',zIndex:2}], { duration: 900, fill:'forwards',easing:'cubic-bezier(.45,.05,.25,1)' })
-      .onfinish = function () { lf.remove(); at = to; paint(); busy = false; };
+      .onfinish = function () {
+        // the leaf's back face is the page that now lies on the other side: move it there as it is, then drop the leaf
+        var back = lf.querySelector('.bnd-face.back .bnd-page');
+        at = to; paint(dir > 0 ? back : null, dir < 0 ? back : null); lf.remove(); busy = false;
+      };
   }
   prev.addEventListener('click', function () { turn(-1); });
   next.addEventListener('click', function () { turn(1); });
@@ -95,6 +120,9 @@
   }};
   book.addEventListener('pointerdown', function (e) { swiped=false; sx = e.clientX; });
   book.addEventListener('pointerup', function (e) { if (sx === null) return; var dx = e.clientX - sx; sx = null; swiped=Math.abs(dx)>40;if (swiped) turn(dx < 0 ? 1 : -1); });
-  (single.addEventListener ? single.addEventListener('change', paint) : single.addListener(paint));
+  book.addEventListener('pointercancel', function () { sx = null; });   // the page scrolled instead
+  book.style.touchAction = 'pan-y';   // phones: a sideways swipe stays with the binder (it turns the page); up and down still scroll
+  function relayout() { L.dataset.pg = R.dataset.pg = ''; paint(); }   // one page ↔ two pages: lay both sides out afresh
+  (single.addEventListener ? single.addEventListener('change', relayout) : single.addListener(relayout));
   paint();
 })();

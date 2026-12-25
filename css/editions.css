@@ -753,7 +753,9 @@
 #collection .jm-shelf button .jm-how:after{content:"\2192";transition:transform .2s}
 #collection .jm-shelf button:is(:hover,:focus-visible) .jm-how{background:#352b20;border-color:#352b20;color:#fff}
 #collection .jm-shelf button:is(:hover,:focus-visible) .jm-how:after{transform:translateX(2px)}
-@media(max-width:700px){#collection .jm-shelf button .jm-how{padding:6px 10px;font-size:11.5px;gap:4px}}
+@media(max-width:700px){#collection .jm-shelf button .jm-how{padding:6px 10px;font-size:11.5px;gap:4px}
+  /* the How to Collect pill (and In Progress) sat at the left of each column while the name above it was centered */
+  #collection .jm-shelf button>span{justify-self:center}}
 
 /* On the shelves, the Wug Scholar and the Vector Artist fill less of their frame than the other figures,
    so they're shown a little larger to match. They keep the usual centre pivot, so the hover lift and tilt move
@@ -775,3 +777,44 @@
 .edition-end[data-project] .jm-insert .jm-cta:hover{background:#4a3a2b}
 .edition-end[data-project] .jm-insert .jm-cta span{transition:transform .2s}
 .edition-end[data-project] .jm-insert .jm-cta:hover span{transform:translateX(3px)}
+
+/* Collection, phone pass */
+/* the planks are decoration: a tap on one reaches the figure behind it */
+#collection .jm-shelf:before,#collection .jm-shelf:after{pointer-events:none}
+/* every figure's label, name and date sit on shared rows, so a name that wraps doesn't push one date below the others */
+#collection .jm-shelf{grid-template-rows:repeat(4,auto)}
+main#collection .jm-shelf button{display:grid;grid-row:span 4;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start}
+main#collection .jm-shelf button>div{grid-row:auto}
+#collection .jm-shelf button>:not(div){align-self:start}
+#collection .jm-shelf small{text-wrap:balance}
+@media(max-width:700px){
+  #collection .jm-shelf button small{font-size:clamp(10px,2.75vw,13px)}
+  /* the card: text lines up on the left as it does on desktop, the figure stays centred */
+  .jm-dialog .edition-end{text-align:left}
+}
+@media(max-width:359px){
+  /* the smallest phones: the pill keeps a readable size and drops its arrow to fit */
+  main#collection .jm-shelf button .jm-how{padding:6px 7px}
+  html main#collection .jm-shelf button .jm-how:after{display:none}
+}
+/* the card scrolls inside itself; the close button sits on the popup above it, on a backing so text never shows through */
+.jm-dialog{overflow:visible;max-height:none}
+.jm-dialog .edition-end{max-height:90dvh;overflow-y:auto;overscroll-behavior:contain}
+/* the side-by-side card always fits: it keeps clipping, so the unboxing confetti never flashes a scrollbar */
+@media (min-width:651px) and (min-height:440px){.jm-dialog .edition-end{overflow:hidden}}
+.jm-dialog>.jm-close{display:grid;place-items:center;top:12px;right:15px;background:#fff9ec}
+.jm-dialog>.jm-close:after{content:"";position:absolute;inset:-6px;border-radius:50%}
+/* the (i) next to "blind boxes" keeps its size but takes a fingertip-sized tap */
+#what{position:relative}
+#what:after{content:"";position:absolute;inset:-10px;border-radius:50%}
+/* phones and tablets turn a tap into a hover that sticks after the card closes: there, nothing lifts or darkens on hover alone */
+@media (hover:none){
+  #collection .jm-shelf button:hover:not(:focus-visible) img.jm-figure,
+  #collection .jm-shelf button:hover:not(:focus-visible) img{transform:none}
+  #collection .jm-shelf button:hover:not(:focus-visible) .jm-how{background:#fffaf0;border-color:#352b2038;color:#4a3a2b}
+  #collection .jm-shelf button:hover:not(:focus-visible) .jm-how:after{transform:none}
+  .jm-dialog .again:hover{border-color:#352b2045}
+  .jm-dialog .jm-cta:hover{background:#352b20}
+  .jm-dialog .jm-cta:hover span{transform:none}
+}
+.jm-dialog .edition-end:focus{outline:none}

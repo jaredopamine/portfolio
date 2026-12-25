@@ -27,7 +27,7 @@
 
   const mediaObserver = new IntersectionObserver(entries => {
     for (const {target, isIntersecting} of entries) {
-      if (isIntersecting && target.isConnected && !reduce) target.play().catch(() => {});
+      if (isIntersecting && target.isConnected && !reduce) target.play().catch(err => { if (err && err.name === 'NotAllowedError' && target.isConnected) target.controls = true; });   // a phone that won't autoplay (Low Power Mode): let it be started by hand
       else target.pause();
     }
   });
@@ -145,13 +145,13 @@
     Array.prototype.forEach.call(root.querySelectorAll('[data-p]'), function (b) { if (b.closest('.fc-pages, .fc-menu')) b.classList.toggle('on', +b.dataset.p === ti); });
     items = layout(t);
     var handles = '<i class="fc-h tl"></i><i class="fc-h tr"></i><i class="fc-h bl"></i><i class="fc-h br"></i><span class="fc-dims"></span>';
-    var html = '<div class="fc-sec" data-i="sec"><span class="fc-label">' + I.frame + esc(t.name) + '</span>' + handles + '</div>';
+    var html = '<div class="fc-sec" data-i="sec"><span class="fc-label">' + I.frame + '<span>' + esc(t.name) + '</span></span>' + handles + '</div>';
     items.forEach(function (it, i) {
       var st = 'left:' + it.x + 'px;top:' + it.y + 'px;width:' + it.w + 'px;' + (it.kind === 'frame' ? 'height:' + it.h + 'px;' : '') + '--d:' + (i * 70) + 'ms';
       if (it.kind === 'text') html += '<div class="fc-item fc-text" data-i="' + i + '" style="' + st + '"><span class="fc-label">' + I.text + 'Title</span><div class="fc-tt"><img src="' + esc(t.logo) + '" alt=""><h4>' + esc(t.name) + '</h4>' +
         (t.ig ? '<a class="fc-ig" href="' + esc(t.ig) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(t.name) + ' on Instagram">' + I.ig + '</a>' : '') + '</div><p>' + esc(t.role) + '</p>' + handles + '</div>';
       else if (it.kind === 'note') html += '<div class="fc-item fc-note" data-i="' + i + '" style="' + st + '"><span class="fc-label">' + I.note + 'Sticky note</span><div class="fc-nb"><p>' + t.desc + '</p><span class="fc-by">Jared</span></div>' + handles + '</div>';
-      else html += '<figure class="fc-item fc-frame' + (it.m.k !== 'img' ? ' is-vid' : '') + '" data-i="' + i + '" style="' + st + '"><figcaption class="fc-label">' + iconFor(it) + esc(it.name) + '</figcaption><div class="fc-fill">' + mediaHTML(it.m) + '</div>' + handles + '</figure>';
+      else html += '<figure class="fc-item fc-frame' + (it.m.k !== 'img' ? ' is-vid' : '') + '" data-i="' + i + '" style="' + st + '"><figcaption class="fc-label">' + iconFor(it) + '<span>' + esc(it.name) + '</span></figcaption><div class="fc-fill">' + mediaHTML(it.m) + '</div>' + handles + '</figure>';
     });
     html += '<div class="fc-cur" aria-hidden="true"><div class="fc-ci">' + I.cursor + '<span class="fc-tag"><b>Jared</b><span class="fc-chat"></span></span></div></div>';
     mediaObserver.disconnect();
@@ -307,7 +307,17 @@
   function exitPresent() { present = -1; root.classList.remove('is-present'); pnav.hidden = true; select(null); fit(true); }
   root.querySelector('.fc-present').addEventListener('click', function () {
     if (present >= 0) { exitPresent(); return; }
-    root.classList.add('is-present'); pnav.hidden = false; view.classList.add('native'); you.classList.remove('on'); show(0); view.focus({ preventScroll: true });
+    root.classList.add('is-present'); pnav.hidden = false; view.classList.add('native'); you.classList.remove('on');
+    // phones: the canvas is made tall enough to show the whole file, which would leave the slide and its arrows below
+    // the screen; presenting, it fits the screen instead and scrolls up into view (Exit puts the tall canvas back)
+    if (narrow()) {
+      var sc = root.closest('.cmo-main') || document.scrollingElement, top = root.querySelector('.fc-top').offsetHeight;
+      var room = (sc === document.scrollingElement ? innerHeight : sc.clientHeight) - top - 24;
+      body.style.height = Math.max(320, Math.min(640, room)) + 'px';
+      var dy = root.getBoundingClientRect().top - (sc === document.scrollingElement ? 0 : sc.getBoundingClientRect().top) - 12;
+      sc.scrollTo({ top: sc.scrollTop + dy, behavior: reduce ? 'auto' : 'smooth' });
+    }
+    show(0); view.focus({ preventScroll: true });
   });
   pnav.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;

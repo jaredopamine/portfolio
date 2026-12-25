@@ -60,7 +60,11 @@
   var SPARK = ['#b75a31','#edae4a','#6d4029','#fa9c90','#ffda8f'];
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function vw() { return R.clientWidth || window.innerWidth; }
-  function floorY() { return (window.visualViewport ? visualViewport.height : innerHeight) - S - EDGE; }
+  /* touch screens: the very bottom edge belongs to the phone's own swipe-up gestures (home bar, browser toolbar), so a ball resting there
+     was hard to pick up. It rests a little higher, clear of that strip. */
+  var coarse = matchMedia('(pointer: coarse)').matches, LIFT = 0;
+  if (coarse) { var pr = document.createElement('div'); pr.style.cssText = 'position:fixed;left:0;bottom:0;width:0;height:0;padding-bottom:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none'; document.documentElement.appendChild(pr); LIFT = Math.max(26, pr.offsetHeight + 14); pr.remove(); }
+  function floorY() { return (window.visualViewport ? visualViewport.height : innerHeight) - S - EDGE - LIFT; }
   function place() {
     el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
     flip.style.setProperty('--k', scale.toFixed(3)); roll.style.transform = 'rotate(' + ang.toFixed(1) + 'deg)';
@@ -234,7 +238,7 @@
         const star=document.createElement('span'),a=start+j*.48,len=rnd(32,59)*k
         star.textContent='✦'
         star.setAttribute('aria-hidden','true')
-        star.style.cssText='pointer-events:none;position:fixed;z-index:89;left:'+cx+'px;top:'+cy+'px;color:'+pick(SPARK)+';font-size:'+rnd(12,20)+'px'
+        star.style.cssText='pointer-events:none;position:fixed;z-index:101;left:'+cx+'px;top:'+cy+'px;color:'+pick(SPARK)+';font-size:'+rnd(12,20)+'px'
         document.body.append(star)
         star.animate([{transform:'translate(-50%,-50%) scale(.5)'},{opacity:1,offset:.32},{transform:'translate('+Math.cos(a)*len+'px,'+Math.sin(a)*len+'px) rotate(140deg) scale(.2)',opacity:0}],{duration:420+j*25,easing:'ease-out'}).onfinish=()=>star.remove()
       }
@@ -352,9 +356,15 @@
     if (!logoDot) return;
     if (!EVERY_LOAD) { if (ss.get('jm-dot-home')) return; ss.set('jm-dot-seen', '1'); }
     lastAct = Date.now(); document.body.appendChild(el);
+    /* phones: the Ask Jared button fills the middle of the bottom edge, so the ball rolls along just above it instead of over its label */
+    var aj = small && document.querySelector('#mini-guide .mg-open');
+    if (aj) LIFT = Math.max(LIFT, (parseFloat(getComputedStyle(aj).bottom) || 18) + aj.offsetHeight + 8);
     flip = el.querySelector('.jd-flip'); say = el.querySelector('.jd-say'); face = el.querySelector('.jd-face'); roll = el.querySelector('.jd-roll');
     el.addEventListener('pointerdown', down); el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
     el.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    /* phones: a touch on the ball is the ball's, never a page scroll, pull-to-refresh or toolbar swipe */
+    el.addEventListener('touchstart', function (e) { if (!BUSY[st]) e.preventDefault(); }, { passive: false });
+    document.addEventListener('touchmove', function (e) { if (drag) e.preventDefault(); }, { passive: false });
     var p = logoPoint(); x = p.x; y = p.y; s0 = Math.max(0.05, p.d / S); scale = s0; vx = small ? 70 : 110; vy = -240;
     R.classList.add('jd-out'); cls('is-top', 1); st = 'drop'; born = performance.now(); setMood('idle');
     place(); last = performance.now(); raf = requestAnimationFrame(tick);

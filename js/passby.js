@@ -12,6 +12,7 @@
   var intro = document.getElementById('db-intro'), foot = document.getElementById('db-foot');
   var mm = function (q) { return window.matchMedia ? matchMedia(q).matches : false; };
   var reduce = mm('(prefers-reduced-motion: reduce)'), fine = mm('(hover: hover) and (pointer: fine)');
+  var SHEET = '(max-width: 860px), (max-height: 500px) and (orientation: landscape) and (pointer: coarse)';   // where the list is a slide-up sheet
 
   // ---------- constants
   var INKS = [['Graphite', '#34312c'], ['Clay', '#953d22'], ['Pine', '#42665a'], ['Denim', '#405990'], ['Marigold', '#c98a1b']];
@@ -206,6 +207,7 @@
     '<output class="db-hint" role="status"></output><div class="db-wheel" aria-hidden="true"><span>Click the board first, or use ⌘/Ctrl + scroll to zoom</span></div></div></div>';
 
   var $ = function (s) { return root.querySelector(s); };
+  root.querySelector('.db-view').addEventListener('scroll', function () { if (this.scrollLeft || this.scrollTop) { this.scrollLeft = 0; this.scrollTop = 0; } });
   var view = $('.db-view'), world = $('.db-world'), liveInk = $('.db-live-ink'), selEl = $('.db-sel:not(.hov)'), hovEl = $('.db-sel.hov'), curEl = $('.db-cur');
   var list = $('.db-list'), countEl = $('.db-lh small'), sideFoot = $('.db-side-foot'), avs = $('.db-avs'), meBtn = $('.db-me'), pop = $('.db-pop'), nameIn = $('#db-name');
   var pnavText = $('.db-pnav span'), exitBtn = $('.db-exit'), sub = $('.db-sub'), tools = $('.db-tools'), zv = $('.db-zv'), hintEl = $('.db-hint'), wheelEl = $('.db-wheel');
@@ -422,7 +424,7 @@
     countEl.textContent = items.length + (items.length === 1 ? ' item' : ' items');
     var empty = list.querySelector('.db-empty');
     if (!arr.length && !empty) { empty = document.createElement('li'); empty.className = 'db-empty'; list.appendChild(empty); }
-    if (empty) { if (arr.length) empty.remove(); else empty.textContent = 'Nothing of yours yet. Pick the pen (P) or text (T) and add something.'; }
+    if (empty) { if (arr.length) empty.remove(); else empty.textContent = fine ? 'Nothing of yours yet. Pick the pen (P) or text (T) and add something.' : 'Nothing of yours yet. Pick the pen or text tool and add something.'; }
     sideFoot.textContent = shared
       ? (owner ? 'You’re the owner: Remove hides an item for everyone. Items with ' + HIDE_AT + '+ reports hide until you Keep or Remove them.' : 'Everyone sees this board. Spot something that shouldn’t be here? Hover it and press Report.')
       : 'Your doodles stay in this browser for now.';
@@ -457,6 +459,15 @@
     cam.x = px - (px - cam.x) * f; cam.y = py - (py - cam.y) * f; cam.z = z; apply();
   }
   function stopFly() { if (flyRaf) cancelAnimationFrame(flyRaf); flyRaf = 0; }
+  function zoomAround(px, py, z1, room) { // zoom to z1 with the point under the finger staying put (moved left only if `room` world px wouldn't fit to its right)
+    stopFly();
+    var z0 = cam.z, wx = (px - cam.x) / z0, wy = (py - cam.y) / z0, t0 = 0;
+    var qx = room ? Math.max(12, Math.min(px, vw() - 12 - room * z1)) : px;
+    var set = function (z) { var k = (z - z0) / ((z1 - z0) || 1); cam.z = z; cam.x = (px + (qx - px) * k) - wx * z; cam.y = py - wy * z; apply(); };
+    if (reduce || !window.requestAnimationFrame) return set(z1);
+    var stepZ = function (ts) { if (!t0) t0 = ts; var t = Math.min(1, (ts - t0) / 260); set(z0 + (z1 - z0) * ease(t)); if (t < 1) flyRaf = requestAnimationFrame(stepZ); else flyRaf = 0; };
+    flyRaf = requestAnimationFrame(stepZ);
+  }
   var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
   function camTo(cx, cy, z1, done, slow) {
     stopFly();
@@ -476,9 +487,10 @@
   }
   function frame(b, opts) {
     opts = opts || {};
-    var pad = opts.pad != null ? opts.pad : Math.min(110, vw() * 0.14), W = vw(), H = vh() - (opts.chrome === false ? 0 : 120);
+    var small = vw() < 520, short = vh() < 300;   // short: a phone held sideways, with the tools on one row at the bottom
+    var pad = opts.pad != null ? opts.pad : short ? 16 : Math.min(110, vw() * 0.14), W = vw(), H = vh() - (opts.chrome === false ? 0 : short ? 96 : small ? 170 : 120);
     var z = clamp(Math.min((W - pad * 2) / b.w, (H - pad * 2) / b.h), MINZ, opts.maxZ || 1.4);
-    var cy = b.y + b.h / 2 + (opts.chrome === false ? 0 : 24 / z);
+    var cy = b.y + b.h / 2 + (opts.chrome === false ? 0 : (short ? 4 : small ? 36 : 24) / z);
     if (opts.instant) { cam.z = z; cam.x = W / 2 - (b.x + b.w / 2) * z; cam.y = vh() / 2 - cy * z; apply(); if (opts.done) opts.done(); return; }
     camTo(b.x + b.w / 2, cy, z, opts.done, opts.slow);
   }
@@ -567,7 +579,7 @@
   function syncNav() {
     var arr = listItems(), i = sel ? arr.findIndex(function (it) { return it.key === sel; }) : -1;
     if (i < 0) pnavText.innerHTML = arr.length ? '<b>Browse ' + arr.length + (arr.length === 1 ? ' item' : ' items') + '</b> <small class="db-nf">· newest first</small>' : '<small>Nothing here yet</small>';
-    else { var it = arr[i]; pnavText.innerHTML = '<b>' + esc(it.name) + '</b> <small>· ' + (it.e.k === 'n' ? 'Note' : 'Drawing') + (it.starter ? '' : ' · ' + esc(ago(it.e.at))) + ' · ' + (i + 1) + '/' + arr.length + '</small>'; }
+    else { var it = arr[i]; pnavText.innerHTML = '<b>' + esc(it.name) + '</b> <small><em class="db-nk">· ' + (it.e.k === 'n' ? 'Note' : 'Drawing') + ' </em>' + (it.starter ? '' : '· ' + esc(ago(it.e.at)) + ' ') + '· ' + (i + 1) + '/' + arr.length + '</small>'; }
   }
   function step(d) {
     var arr = listItems();
@@ -597,7 +609,8 @@
   }
 
   // ---------- hints and toasts
-  var HINTS = { pick: 'Select · Click anything to see who made it · Drag your own things to move them', hand: 'Hand · Drag to look around', pen: 'Pen · Draw anywhere · Strokes close together become one drawing', note: 'Text · Click where it should go, then type · Drag its side handles to change the width', erase: 'Eraser · Drag over your own strokes to erase them' };
+  var TAP = fine ? 'Click' : 'Tap';   // phones and tablets get "Tap"
+  var HINTS = { pick: 'Select · ' + TAP + ' anything to see who made it · Drag your own things to move them', hand: 'Hand · Drag to look around', pen: 'Pen · Draw anywhere · Strokes close together become one drawing', note: 'Text · ' + TAP + ' where it should go, then type · Drag its side handles to change the width', erase: 'Eraser · Drag over your own strokes to erase them' };
   function hint(msg, warn) { // a short-lived pill above the toolbar
     clearTimeout(hintT);
     hintEl.textContent = msg; hintEl.classList.toggle('warn', !!warn); hintEl.classList.add('on');
@@ -626,13 +639,13 @@
     sub.innerHTML = h; sub.classList.toggle('off', !h); root.classList.toggle('no-sub', !h);
   }
   var toolSet = false;
-  function setTool(t) {
+  function setTool(t, quiet) {
     if (touring) tour(false);
     tool = t;
     root.className = root.className.replace(/\bt-\w+/g, '').trim() + ' t-' + t;
     tools.querySelectorAll('[data-tool]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.tool === t)); });
     buildSub();
-    if (toolSet) hint(HINTS[t]);
+    if (toolSet && !quiet) hint(HINTS[t]);
     toolSet = true;
     if (t !== 'pick') { hov = null; overlay(); }
   }
@@ -764,13 +777,14 @@
     if (!reduce) { it.el.classList.add('fresh'); setTimeout(function () { it.el.classList.remove('fresh'); }, 600); }
     curEl.classList.remove('on'); // the cursor label would sit on the words being typed
     editNote(it, true);
-    setTool('pick');
+    setTool('pick', true);
   }
 
   // ---------- pointer input
   var ptrs = {}, gesture = null, drag = null, space = false;
   function onDown(e) {
     if (e.target.closest('.db-tools,.db-sub,.db-zoom,.db-pnav,.db-toast,textarea')) return;
+    if (root.classList.contains('list-open') && mm(SHEET)) { setList(false); return; }
     touched = true; engaged = true; stopFly();
     if (touring) tour(false);
     if (editing) finishEdit();
@@ -816,7 +830,7 @@
       liveInk.appendChild(drag.path);
       return;
     }
-    if (t === 'note') { var h2 = hitTest(w.x, w.y); if (h2 && h2.own && h2.e.k === 'n') { select(h2.key); editNote(h2, false); setTool('pick'); return; } newNote(w.x, w.y); return; }
+    if (t === 'note') { var h2 = hitTest(w.x, w.y); if (h2 && h2.own && h2.e.k === 'n') { select(h2.key); editNote(h2, false); setTool('pick', true); return; } if (cam.z < 0.9) zoomAround(p.x, p.y, Math.min(1, (vw() - 24) / TEXT_W), TEXT_W); newNote(w.x, w.y); return; }
     if (t === 'erase') { drag = { kind: 'erase', before: snapshot(), hit: false, warned: false }; eraseAt(w); }
   }
   function eraseAt(w) {
@@ -989,7 +1003,8 @@
     step(+b.dataset.n);
   });
   tourBtn.addEventListener('click', function () { tour(!touring); });
-  listBtn.addEventListener('click', function () { var o = !root.classList.contains('list-open'); root.classList.toggle('list-open', o); listBtn.setAttribute('aria-expanded', String(o)); });
+  function setList(o) { root.classList.toggle('list-open', o); listBtn.setAttribute('aria-expanded', String(o)); }
+  listBtn.addEventListener('click', function () { var o = !root.classList.contains('list-open'); if (o) openPop(false); setList(o); });
   $('.db-seg').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     filter = b.dataset.f;
@@ -1000,7 +1015,7 @@
     var li = e.target.closest('li[data-k]'); if (!li) return;
     var key = li.dataset.k, it = byKey[key], act = e.target.closest('[data-act]');
     if (touring) tour(false);
-    if (!act) { select(key, 'replay'); if (mm('(max-width: 860px)')) { root.classList.remove('list-open'); listBtn.setAttribute('aria-expanded', 'false'); } return; }
+    if (!act) { select(key, 'replay'); if (mm(SHEET)) { root.classList.remove('list-open'); listBtn.setAttribute('aria-expanded', 'false'); } return; }
     var a = act.dataset.act;
     if (a === 'del' && it && it.own) deleteMine(it.e.id);
     else if (a === 'report') report(key);
@@ -1027,7 +1042,7 @@
     if (owner) return;
     pop.hidden = !o; meBtn.setAttribute('aria-expanded', String(o));
     pop.querySelector('.db-err').hidden = true;
-    if (o) { nameIn.value = me.name; setTimeout(function () { nameIn.focus(); nameIn.select(); }, 0); }
+    if (o) { setList(false); nameIn.value = me.name; setTimeout(function () { nameIn.focus(); nameIn.select(); }, 0); }   // the list sheet sat over the popover on small phones
   }
   meBtn.addEventListener('click', function () { openPop(pop.hidden); });
   function saveName() {

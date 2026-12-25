@@ -879,7 +879,7 @@ html.jd-exit-l::view-transition-old(jd-say){animation-name:jdVtSayL}
 .jd.is-top{z-index:101}
 
 /* ripples where the ball hits a surface: flat ellipses along the floor/ceiling, tall ones along a wall */
-.jd-rip{position:fixed;z-index:89;pointer-events:none;mix-blend-mode:multiply;--c1:194,51,138;--c2:107,63,208;--c3:31,127,196}
+.jd-rip{position:fixed;z-index:101;pointer-events:none;mix-blend-mode:multiply;--c1:194,51,138;--c2:107,63,208;--c3:31,127,196}
 html.jm-dark .jd-rip{mix-blend-mode:screen;--c1:255,143,207;--c2:183,155,255;--c3:110,198,255}
 /* soft watercolor rings: blurred gradient bands with a wobbly outline instead of crisp circles */
 .jd-rip i,.jd-rip b{position:absolute;inset:0;opacity:0;will-change:transform,opacity}
@@ -1405,7 +1405,7 @@ html.jm-dark .navbar::before{background:rgba(14,14,16,.84)!important}
   .tcs-kx-media{margin:0 -12px}
 }
 @media (max-width:560px){
-  .tcs-four{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;border-radius:0;padding:18px 16px;box-shadow:none;background:none;gap:12px;scrollbar-width:none}
+  .tcs-four{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin:0 -16px;border-radius:0;padding:18px 16px;box-shadow:none;background:none;gap:12px;scrollbar-width:none}
   .tcs-four::-webkit-scrollbar{display:none}
   .tcs-four .tcs-col{flex:0 0 74%;scroll-snap-align:start;padding:16px;border-radius:18px;background:var(--t-panel);box-shadow:inset 0 0 0 1px var(--t-rule)}
   .tcs-ba{grid-template-columns:1fr 1fr;gap:10px;padding:14px}
@@ -1600,7 +1600,7 @@ a.tcs-more-row:active .go{background:rgba(255,255,255,.08)}
   .tcs-ba.is-tall .tcs-ba-col img{max-height:none;width:100%}
 }
 @media (max-width:560px){
-  .tcs-screens,.tcs-sketches,.tcs-fixes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;border-radius:0;padding:18px 16px;box-shadow:none;background:none;gap:12px;scrollbar-width:none}
+  .tcs-screens,.tcs-sketches,.tcs-fixes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin:0 -16px;border-radius:0;padding:18px 16px;box-shadow:none;background:none;gap:12px;scrollbar-width:none}
   .tcs-screens::-webkit-scrollbar,.tcs-sketches::-webkit-scrollbar,.tcs-fixes::-webkit-scrollbar{display:none}
   .tcs-screens figure{flex:0 0 62%;scroll-snap-align:start}
   .tcs-sketches .tcs-col,.tcs-fixes .tcs-col{flex:0 0 74%;scroll-snap-align:start;box-shadow:inset 0 0 0 1px var(--t-rule)}
@@ -2050,3 +2050,69 @@ svg.x-ic{display:block;width:15px;height:15px;fill:none;stroke:currentColor;stro
 ::view-transition-new(site-nav){animation:none}
 /* a solid bar (it was 92%): the 8% of page showing through changed as pages crossfaded, which read as the bar fading */
 html:root:not(.jm-dark) body .navbar::before{background:var(--bg)!important}
+/* phones: the desktop spacing at the end of a page left 150-200px of blank paper three times over (after the thanks, before
+   More of My Work, and above the footer), so it's tightened here. The Work page's band still runs straight into its footer */
+@media (max-width:700px){
+  .tail{height:28px}
+  .tcs-more{padding-top:52px}
+  .footer.ft{margin-top:40px}
+}
+/* small phones: the place drops to its own line without the dot, instead of the dot dangling at the end of the first */
+@media (max-width:374px){.ft-base .ft-sep{display:none}.ft-base .ft-place{display:block}}
+
+/* the dot on touch screens: a finger-sized grab area around the small ball */
+@media (pointer:coarse){.jd::before{content:"";position:absolute;inset:-14px;border-radius:50%}}
+/* phone menu: the page under the open menu dims, so it reads as a layer on top
+   (before, the page just carried on below the panel, with the sticky note's edge poking out under it) */
+@media (max-width:720px){
+  .navbar::after{content:"";position:fixed;left:0;right:0;top:72px;bottom:-100px;z-index:-1;background:rgba(43,42,36,.2);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s linear .2s}
+  .navbar.is-open::after{opacity:1;visibility:visible;transition:opacity .35s ease,visibility 0s}
+  html.jm-dark .navbar::after{background:rgba(0,0,0,.45)}
+}
+/* phones and tablets: the Role / Team row sits under the sticky bar's divider; an older #overview rule had taken its space away */
+@media (max-width:1099px){.tcs-hero#overview{padding-top:clamp(24px,6vw,32px)}}
+
+/* iPhone frame (Linguistics and Triceratops): titanium rim, black bezel, side buttons, Dynamic Island, status bar, home bar */
+.tcs .tcs-phone.lc-iphone{position:relative;aspect-ratio:71.6/147.6;padding:0;background:none;border-radius:0;box-shadow:none;container-type:size;filter:drop-shadow(0 22px 26px rgba(38,33,94,.28)) drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+.lc-ip-body{position:absolute;inset:0;border-radius:16.5cqw;background:linear-gradient(135deg,#c9c5bf 0%,#77736d 12%,#46443f 34%,#2f2e2b 52%,#55524d 74%,#a9a49d 92%,#d6d2cc 100%);box-shadow:inset 0 0 0 .35cqw rgba(255,255,255,.22),inset 0 0 0 .9cqw rgba(0,0,0,.35)}
+.lc-ip-body::after{content:"";position:absolute;inset:1.15cqw;border-radius:15.4cqw;background:#050506;box-shadow:inset 0 0 0 .3cqw #1b1b1d}
+/* action button, then volume up and down on the left; power on the right */
+.lc-ip-body::before{content:"";position:absolute;left:-.95cqw;top:18%;width:1.15cqw;height:4.4%;border-radius:.6cqw 0 0 .6cqw;background:linear-gradient(90deg,#8a867f,#4d4a45)}
+.lc-ip-vol{position:absolute;left:-.95cqw;width:1.15cqw;height:7.4%;border-radius:.6cqw 0 0 .6cqw;background:linear-gradient(90deg,#8a867f,#4d4a45)}
+.lc-ip-power{position:absolute;right:-.95cqw;top:27%;width:1.15cqw;height:10.5%;border-radius:0 .6cqw .6cqw 0;background:linear-gradient(270deg,#8a867f,#4d4a45)}
+.lc-ip-screen{position:absolute;inset:4.3cqw;border-radius:12.6cqw;overflow:hidden;background:#fffcf9;display:flex;flex-direction:column;z-index:1}
+.lc-ip-status{flex:none;height:13.4cqw;display:flex;align-items:center;justify-content:space-between;padding:1.2cqw 7.2cqw 0 10.4cqw;color:#0a0a0a;font:600 4.5cqw/1 -apple-system,"SF Pro Text",var(--sans);letter-spacing:-.01em}
+.lc-ip-status svg{width:19.5cqw;height:auto}
+.lc-ip-island{position:absolute;top:3.2cqw;left:50%;width:29cqw;height:8.6cqw;margin-left:-14.5cqw;border-radius:5cqw;background:#000;z-index:2}
+.lc-ip-island::after{content:"";position:absolute;right:3.2cqw;top:50%;width:2.8cqw;height:2.8cqw;margin-top:-1.4cqw;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2b3a5c,#0a0d16 60%)}
+.tcs .tcs-phone.lc-iphone video{flex:1 1 0;min-height:0;width:100%;height:auto;object-fit:cover;object-position:top;border-radius:0;box-shadow:none}
+.lc-ip-home{position:absolute;left:50%;bottom:2.2cqw;width:36cqw;height:1.45cqw;margin-left:-18cqw;border-radius:1cqw;background:#111;z-index:2}
+.lc-ip-vol.is-up{top:26.5%}.lc-ip-vol.is-down{top:35.5%}
+/* a recording that already shows its own status bar fills the whole screen */
+.tcs .tcs-phone.lc-iphone.is-own-status .lc-ip-screen{background:#fff}
+/* More of My Work on phones: the logo and title share the top line, the description runs the full width under them,
+   and the button sits below with its label showing, so the text isn't squeezed between the number and the button */
+@media (max-width:600px){
+  .tcs-more-row{display:grid;grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"n lg b" "d d d" "go go go";align-items:center;padding:22px 0}
+  .tcs-more-row .n{grid-area:n;width:32px}
+  .tcs-more-row .lg{grid-area:lg}
+  .tcs-more-row .t{display:contents}
+  .tcs-more-row .t b{grid-area:b;line-height:1.25}
+  .tcs-more-row .t > span{grid-area:d;margin-top:12px;line-height:1.5}
+  .tcs-more-row .go,a.tcs-more-row:hover .go{grid-area:go;justify-self:start;margin:14px 0 0;padding:0 8px 0 14px}
+  .tcs-more-row .go > span,a.tcs-more-row:hover .go > span{max-width:none;opacity:1;margin-right:4px}
+  .tcs-more-row.is-soon .go{padding:0 12px}
+}
+/* small phones (360 and under): the sticky bar's three controls stay on one line instead of Back and AI Summarize wrapping */
+@media (max-width:380px){
+  .tcs-side-in{gap:8px}
+  .tcs-back,.tcs-ask-m{white-space:nowrap}
+  .tcs-ask-m{padding:0 11px;gap:5px}
+  .tcs-ask-m img{width:18px;height:18px}
+}
+/* Threadit case study banner: three phones, centred. The row is centred on the banner and shrinks on narrower
+   banners so all three always fit with even margins (it used to hang off the right edge) */
+.case-hero .pv-stage.pv-th{left:50%;top:50%;translate:-50% -50%;height:auto;width:max(100%,min(100cqh * 1960 / 1220,100cqw * 1.48))}
+.case-hero .pv-th .pv{--n:3}
+/* when the row shrinks, its glow backdrop still fills the banner top to bottom */
+.case-hero .pv-th .pv-bg{top:min(0px,calc((100% - 100cqh) / 2));bottom:min(0px,calc((100% - 100cqh) / 2));background-size:cover}

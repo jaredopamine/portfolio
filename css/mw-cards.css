@@ -22,6 +22,9 @@
 .mw[href]{border-radius:0;margin-top:72px;box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);background:var(--band);overflow:visible}
 /* the whole band, margins included, is the link: hovering anywhere lights it up and clicking anywhere opens Studio */
 .mw[href]::after{content:"";position:absolute;inset:0 -100vmax;z-index:-1}
+/* ...but that wide hit area must not widen the page: on phones it made Work about 3x wider than the screen, so it could be dragged sideways
+   into empty space. The Work section spans the full width, so clipping it sideways keeps the band edge to edge */
+section.work{overflow-x:clip}
 html:has(.mw) .footer.ft{margin-top:0;border-top:0}
 .mw[href]{--band:#2f2438;color:#f4eef8}
 .mw[href] .mw-eye{color:#e5c8ff}

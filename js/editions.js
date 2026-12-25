@@ -66,6 +66,8 @@
   function replay(el) {
     // replays only the box and figure; the card's text stays where it is
     el.classList.add("jm-replay");
+    // on a short phone the button sits below the figure: bring the figure back into view to watch it unbox
+    if (el.scrollTop > 0) el.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     el.classList.remove("jm-saved", "jm-unseal");
     void el.offsetWidth;
     el.classList.add("jm-unseal");
@@ -102,6 +104,8 @@
     modal.onclick = (e) => {
       if (e.target === modal || e.target.closest(".jm-close")) modal.close();
     };
+    // the page behind stays still while the card is open (and Ask Jared steps aside), as in the other popups
+    modal.addEventListener("close", () => document.documentElement.classList.remove("cmo-lock"));
     function inspect(i) {
       const unlocked = i !== 2 && read(i);
       modal.innerHTML =
@@ -137,7 +141,13 @@
         );
       if(i===3)info.insertAdjacentHTML('beforeend','<a class="jm-cta" href="about.html">Visit About <span class="jm-arrow jm-right" aria-hidden="true"></span></a>')
       if(i===5)info.insertAdjacentHTML('beforeend','<a class="jm-cta" href="studio.html#studio-box">Visit Studio <span class="jm-arrow jm-right" aria-hidden="true"></span></a>')
+      // the close button sits on the popup itself, so it stays in reach when a tall card scrolls on a short phone
+      modal.prepend(panel.querySelector(".jm-close"));
+      document.documentElement.classList.add("cmo-lock");
       modal.showModal();
+      // opening hands focus to the card itself, not the X: phones draw a focus ring on the X otherwise
+      panel.tabIndex = -1;
+      panel.focus({ preventScroll: true });
     }
     const order = [0, 1, 4, 5, 3, 2]; // shelf order: Triceratops, Threadit, Wug / Studio, Jared, HackDavis
     const firstRow = shelf.querySelector(".jm-shelf");

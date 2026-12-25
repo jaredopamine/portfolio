@@ -103,6 +103,18 @@ shell.dataset.btn='bar'
 shell.dataset.win='side'
 shell.innerHTML='<button class="mg-open" aria-haspopup="dialog"><img src="Brown-tight.png" alt=""><span class="mg-open-t">Ask Jared</span><span class="mg-open-h" aria-hidden="true">Ask Jared anything…</span></button><dialog aria-label="Ask Jared"><header><img src="Brown-tight.png" alt=""><div class="mg-title"><b>Ask <em>Jared</em></b></div><button type="button" class="mg-new" aria-label="New chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.5H6.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V13"/><path d="M17.6 3.9a1.9 1.9 0 0 1 2.7 2.7L12.5 14.4l-3.4.7.7-3.4z"/></svg></button><button type="button" class="mg-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div class="mg-body"><div class="mg-tabs" role="tablist" aria-label="Question topics"><button type="button" role="tab" data-g="work">Career &amp; Design</button><button type="button" role="tab" data-g="life">About Jared</button></div><div class="mg-log" role="log" aria-live="polite"></div><div class="mg-picks"></div><form><input maxlength="220" aria-label="Ask me something" placeholder="Ask me something…" required><button aria-label="Send question"><span class="jm-arrow jm-up" aria-hidden="true"></span></button></form></div></dialog>'
 document.body.append(shell)
+// phones: tuck the button away while scrolling down, bring it back on scroll up, a pause, or near the top or bottom
+{
+  const small=matchMedia('(max-width: 700px)');let lastY=scrollY,idle
+  addEventListener('scroll',()=>{
+    const y=scrollY,end=document.documentElement.scrollHeight-innerHeight-80
+    clearTimeout(idle)
+    if(!small.matches||y<120||y>end||y<lastY-6)shell.classList.remove('mg-tuck')
+    else if(y>lastY+6)shell.classList.add('mg-tuck')
+    if(Math.abs(y-lastY)>6)lastY=y
+    idle=setTimeout(()=>shell.classList.remove('mg-tuck'),1200)
+  },{passive:true})
+}
 const get=s=>shell.querySelector(s), dialog=get('dialog'),log=get('.mg-log'),input=get('input'),picks=get('.mg-picks')
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches
 const asked=new Set()

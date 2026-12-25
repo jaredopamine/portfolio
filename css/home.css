@@ -190,6 +190,8 @@
 .mw-logo{width:min(76cqw,120cqh);height:auto;border-radius:3px;box-shadow:0 10px 20px -10px #1b142466}
 .mw-poster{width:auto;height:auto;max-height:80cqh;max-width:84cqw;border-radius:2px;box-shadow:0 1px 2px #1b14241f,0 12px 22px -10px #1b142466}
 .mw:hover .mw-go span{transform:translateX(5px)}
+/* the arrow sits in a span inside that span: only the outer one moves, so the press nudges it 5px, not 10px into the button's edge */
+.mw-go span span{transition:none}.mw:hover .mw-go span span{transform:none}
 .mw:hover .mw-tile{transform:rotate(0) translateY(-6px)}
 .mw:hover .mw-tile:nth-child(2){transition-delay:.04s}
 .mw:hover .mw-tile:nth-child(3){transition-delay:.08s}

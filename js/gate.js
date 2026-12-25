@@ -3,7 +3,7 @@ const panel=document.getElementById('arrival'),nav=document.querySelector('.nav-
 const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)')
 let run=0,timer
 function stop(){
- run++;clearTimeout(timer);panel.hidden=true;panel.replaceChildren();root.classList.remove('landing')
+ run++;clearTimeout(timer);panel.hidden=true;panel.replaceChildren();root.classList.remove('landing');nav.style.visibility=''
 }
 function launch(){play().catch(stop)}
 
@@ -148,6 +148,8 @@ async function play(){
  const end='translate('+(tx-innerWidth/2-(actual[0]-innerWidth/2)/size)+'px,'+(ty-innerHeight/2)+'px) scale(1)'
  // the page's own appear animations start now, as the backdrop fades and the logo flies to the nav
  root.classList.remove('landing')
+ // the nav's own logo waits until the flying one lands on it, so there are never two logos on screen
+ nav.style.visibility='hidden'
  anim(panel,[{backgroundColor:'#fcf8ed'},{backgroundColor:'rgba(252,248,237,0)'}],680,170)
  await anim(group,[{transform:'scale('+size+')'},{transform:end}],880,0,"cubic-bezier(.42,0,.38,1)").finished
  if(id===run)stop()

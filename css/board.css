@@ -222,3 +222,48 @@ body:has(#sketch) #footer{display:none}
 .db-sel.rs::before,.db-sel.rs::after{content:"";position:absolute;top:50%;width:7px;height:18px;margin-top:-9px;background:#fff;border:1.5px solid var(--db-blue);border-radius:3px}
 .db-sel.rs::before{left:-5px}.db-sel.rs::after{right:-5px}
 .db-view.ew,.db.resizing .db-view{cursor:ew-resize!important}
+
+/* phone fixes */
+/* the tip pill was centered with left:50%, which left it only half the board to wrap in (four or five lines on a phone) */
+.db-hint{width:max-content}
+@media(max-width:860px){
+  /* list rows: the Delete / Report buttons are always showing here, so the text stops before them */
+  .db-list li:has(.db-ra button) .db-row{padding-right:74px}
+  .db-list li:has(.db-ra button+button) .db-row{padding-right:138px}
+  .db-list li:has(.db-ra button+button+button) .db-row{padding-right:196px}
+}
+@media(max-width:420px){.db-pnav span{width:min(232px,calc(100vw - 168px))}}
+@media(max-width:360px){
+  .db-file>svg{display:none}                         /* room for the whole "Doodle Board" title */
+  .db-tour{padding:0 9px}
+  .db-sub button.sw{min-width:26px}.db-sub button.sz{min-width:28px;padding:0 4px}   /* the colors and sizes fit inside the board */
+  .db-sub button.sw::before{width:17px;height:17px}
+  .db-hi{font-size:19px}                             /* the welcome note fits between the board's edges */
+  .db-pnav .db-nk{display:none}                      /* keep the name and count; drop "Drawing" / "Note" */
+}
+.db-pnav .db-nk{font-style:normal}
+/* a phone held sideways: the board is only ~170px tall, so the tools and the colors share one row at the bottom
+   (tools left, colors right), the arrows sit at the top, and the welcome note and zoom box step aside */
+@media (max-height:500px) and (orientation:landscape) and (pointer:coarse){
+  .db-hi,.db-zoom{display:none}
+  .db-pnav{top:6px}
+  .db-tools{left:6px;bottom:6px;transform:none;max-width:none}
+  .db-tools button{min-width:28px;height:32px;padding:0 2px}
+  .db-sub{left:auto;right:6px;bottom:6px;transform:none}
+  .db-sub.off{transform:translateY(8px)}
+  .db-sub button{height:32px}.db-sub button.sw{min-width:24px}.db-sub button.sz{min-width:26px;padding:0 3px}
+  .db-sub button.sw::before{width:16px;height:16px}
+  .db.touring .db-tools,.db.touring .db-sub{transform:translateY(16px)}
+  .db-hint,.db.no-sub .db-hint{bottom:52px}
+  .db-tools .db-hide-s{display:none}
+  /* the side list only had room for one row: use the phone's slide-up sheet behind List instead */
+  .db-body{grid-template-columns:minmax(0,1fr)}
+  .db-side{position:absolute;left:0;right:0;bottom:0;z-index:20;height:88%;border-right:0;border-top:1px solid var(--db-line);border-radius:14px 14px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.14);transform:translateY(105%);transition:transform .35s var(--ease);visibility:hidden}
+  .db.list-open .db-side{transform:none;visibility:visible}
+  .db-listbtn{display:inline-flex;align-items:center}
+  .db-ra{opacity:1}
+  .db-list li:has(.db-ra button) .db-row{padding-right:74px}
+  .db-list li:has(.db-ra button+button) .db-row{padding-right:138px}
+  .db-list li:has(.db-ra button+button+button) .db-row{padding-right:196px}
+}
+html.jm-dark .db-hi{color:#e3906c}   /* the welcome note was dark red on the dark board */

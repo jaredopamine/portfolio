@@ -181,7 +181,7 @@
       stage.classList.toggle('is-flat', rx === 0 && ((ry % 180) + 180) % 180 === 0);
       var f = showsFront();
       sides.forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.side === 'front') === f)); });
-      stage.setAttribute('aria-label', 'The ' + sets[at].name + ' business card for Out the Dough, showing its ' + (f ? 'front' : 'back') + '. Drag to flip it over.');
+      stage.setAttribute('aria-label', 'The ' + sets[at].name + ' business card for Out the Dough, showing its ' + (f ? 'front' : 'back') + '. Tap or drag to flip it over.');
     }
     function to(side) { var base = side === 'front' ? 0 : 180; ry = base + 360 * Math.round((ry - base) / 360); rx = 0; draw(true); }
     sides.forEach(function (b) { b.addEventListener('click', function () { to(b.dataset.side); }); });
@@ -213,14 +213,16 @@
       rx = Math.max(-35, Math.min(35, drag.rx - dy * 0.3));
       draw(false);
     });
-    function end() {
+    function flip() { ry = Math.round(ry / 180) * 180 + 180; rx = 0; draw(true); }   // a half turn on, the same way every time
+    function end(e) {
       if (drag && drag.moved) to(showsFront() ? 'front' : 'back');   // let go and it lands on whichever side faces you
+      else if (drag && e.type === 'pointerup' && e.button === 0) flip();   // a tap or click turns it over
       drag = null;
     }
     stage.addEventListener('pointerup', end);
-    stage.addEventListener('pointercancel', end);
+    stage.addEventListener('pointercancel', function () { drag = null; });   // the page scrolled instead: leave the card be
     stage.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') { to(showsFront() ? 'back' : 'front'); e.preventDefault(); e.stopPropagation(); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') { flip(); e.preventDefault(); e.stopPropagation(); }
     });
     draw(false);
     function settle() { if (!drag && ry === -32) to('front'); }
@@ -242,6 +244,8 @@
     var tl = dk.querySelector('.dk-tl'), barsEl = dk.querySelector('.dk-bars'), tip = dk.querySelector('.dk-tipname');
     var nowN = dk.querySelector('.dk-now-n'), nowT = dk.querySelector('.dk-now-t'), shuffle = dk.querySelector('.dk-shuffle');
     var NAME = {}; heads.forEach(function (h) { NAME[h.dataset.kind] = h.querySelector('b').textContent; });
+    var kRow = dk.querySelector('.dk-filters');   // phones: the kinds scroll sideways, faded at the edge until you reach the end
+    if (kRow) kRow.addEventListener('scroll', function () { kRow.classList.toggle('is-end', kRow.scrollLeft + kRow.clientWidth >= kRow.scrollWidth - 4); }, { passive: true });
     var kind = 'all', color = 'all', cur = 0, view = 'spot', bars = [], runs = [], barOf = [];
     try { view = localStorage.getItem(DKV) === 'grid' ? 'grid' : 'spot'; } catch (e) {}
     function shown() { return cards.filter(function (c) { return !c.parentNode.hidden; }); }
@@ -314,7 +318,7 @@
       });
       heads.forEach(function (h) { h.hidden = !cards.some(function (c) { return c.dataset.kind === h.dataset.kind && !c.parentNode.hidden; }); });
       num.textContent = shown().length;
-      cur = 0; buildBars(); layout();
+      cur = 0; snapNext = true; buildBars(); layout();
     }
     /* the grid uses small, light images; the card in front of the spotlight (and its neighbors) swap to the full-size one */
     function sharpen(c) {
@@ -329,7 +333,7 @@
     }
     /* Each card's place is written only when it changes. Cards more than 8 from the front are hidden and parked at 8,
        so stepping through the deck restyles the ~16 cards in view instead of all 104 (scrubbing the bars stays smooth) */
-    var laidView = null;
+    var laidView = null, laidCur = null, snapNext = false;
     function put(c, o) {
       var li = c.parentNode, k = o === null ? '' : o;
       if (li._k === k) return;
@@ -349,10 +353,15 @@
       var s = shown(), n = s.length;
       if (laidView !== view) {
         laidView = view;
-        dk.dataset.view = view; press(vBtns, 'view', view);
+        dk.dataset.view = view; press(vBtns, 'view', view); snapNext = true;
         if (typeof checkDock === 'function') checkDock();
       }
       if (view !== 'spot') { cards.forEach(function (c) { put(c, null); }); return; }
+      // a long jump (a far bar, Shuffle, a new filter) would slide the whole fan across, and for a moment two cards
+      // stand in front side by side: there the cards take their places at once and the fan fades in instead
+      var far = snapNext || laidCur === null || Math.abs(cur - laidCur) > 3;
+      snapNext = false; laidCur = cur;
+      if (far) dk.classList.add('dk-snap');
       var on = new Set(s);
       cards.forEach(function (c) { if (!on.has(c)) put(c, null); });   // filtered out: back to plain
       s.forEach(function (c, i) {
@@ -360,6 +369,11 @@
         put(c, o);
         if (Math.abs(o) <= 3) sharpen(c);          // a couple ahead, so a card is already sharp by the time it reaches the front
       });
+      if (far) {
+        void list.offsetWidth;            // the new places land with no slide
+        dk.classList.remove('dk-snap');
+        if (!still.matches && !tl.classList.contains('is-scrub') && list.animate) list.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
+      }
       prev.disabled = cur <= 0; next.disabled = cur >= n - 1;
       wave(); caption();
     }
@@ -417,7 +431,18 @@
       var n = shown().length; if (n < 2) return;
       var r = Math.floor(Math.random() * (n - 1)); goTo(r >= cur ? r + 1 : r);
     });
+    // phones: a finger swipe across the Spotlight flips one card, like the trackpad swipe below, and doesn't count as a tap
+    var tS = null, tSwiped = 0;
+    list.addEventListener('touchstart', function (e) {
+      tS = view === 'spot' && e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+    }, { passive: true });
+    list.addEventListener('touchend', function (e) {
+      if (!tS) return;
+      var t = e.changedTouches[0], dx = t.clientX - tS.x, dy = t.clientY - tS.y; tS = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) { tSwiped = e.timeStamp; goTo(cur + (dx < 0 ? 1 : -1)); }
+    }, { passive: true });
     list.addEventListener('click', function (e) {
+      if (e.timeStamp - tSwiped < 450) return;
       var c = e.target.closest('.dk-card'); if (!c) return;
       var s = shown(), i = s.indexOf(c);
       if (view === 'spot' && i !== cur) { goTo(i); return; }
@@ -516,11 +541,17 @@
   function zShow(i) {
     zI = i; var c = zSet[i], img = c.querySelector('img');
     var now = img.currentSrc || img.src;
-    zi.src = /^data:/.test(now) ? c.dataset.lg : now;       // the small one is already loaded; swap in the big one when it arrives
-    var big = new Image(); big.onload = function () { if (zSet[zI] === c) zi.src = big.src; }; big.src = c.dataset.lg;
+    // start from this card's own small picture, which is already on screen, so the close-up never keeps showing the
+    // card you looked at last while the big one loads. (Where the small card is a placeholder drawn over a background,
+    // as in the preview, that background comes along.) The big one swaps in when it arrives.
+    zi.style.background = /^data:/.test(now) ? img.style.background : '';
+    zi.src = now;
+    var big = new Image(); big.onload = function () { if (zSet[zI] === c) { zi.src = big.src; zi.style.background = ''; } }; big.src = c.dataset.lg;
     zi.alt = c.dataset.name;
     zc.querySelector('b').textContent = c.dataset.name;
-    zc.querySelector('span').textContent = c.dataset.type + ' · ' + (i + 1) + ' of ' + zSet.length;
+    // counted within its own kind, as the Spotlight counts it ("Numbered · 26 of 40", "Business Card · 1 of 4")
+    var same = zSet.filter(function (x) { return x.dataset.type === c.dataset.type; });
+    zc.querySelector('span').textContent = c.dataset.type + ' · ' + (same.indexOf(c) + 1) + ' of ' + same.length;
     var t = zTarget();
     zf.style.left = t.x + 'px'; zf.style.top = t.y + 'px'; zf.style.width = t.w + 'px';
   }
@@ -572,7 +603,7 @@
     else if (e.key === 'ArrowRight') { zGo(1); e.preventDefault(); }
     else if (e.key === 'Tab') {     // keep focus on the close-up's buttons
       var b = [].slice.call(Z.querySelectorAll('button')), k = b.indexOf(document.activeElement);
-      b[(k + (e.shiftKey ? -1 : 1) + b.length) % b.length].focus(); e.preventDefault();
+      b[(k + (e.shiftKey ? -1 : 1) + b.length) % b.length].focus({ preventScroll: true }); e.preventDefault();
     }
   });
   addEventListener('resize', function () { if (!Z.hidden) zShow(zI); });
@@ -726,6 +757,8 @@
     t.addEventListener('click', function () { open(i); });
   });
   dlg.querySelector('.zv-x').addEventListener('click', close);
+  // browsers without overflow:clip: snap the popup back if anything scrolls it
+  dlg.addEventListener('scroll', function () { if (dlg.scrollTop || dlg.scrollLeft) { dlg.scrollTop = 0; dlg.scrollLeft = 0; } });
   railBtns.forEach(function (b, k) { b.addEventListener('click', function () { go(0, k); }); });
 
   /* ---------- the filters inside an open piece: the page's chips again, across the top ----------
@@ -733,6 +766,7 @@
   var catOf = lis.map(function (li) { return li.dataset.cats.split(' '); });
   var zfTop = document.createElement('div');
   zfTop.className = 'sv-filters zf-top'; zfTop.setAttribute('role', 'group'); zfTop.setAttribute('aria-label', 'Filter the work');
+  zfTop.addEventListener('scroll', function () { zfTop.classList.toggle('is-end', zfTop.scrollLeft + zfTop.clientWidth >= zfTop.scrollWidth - 4); }, { passive: true });
   fBtns.forEach(function (b) { zfTop.appendChild(b.cloneNode(true)); });
   var mainEl = dlg.querySelector('.zv-main');
   mainEl.insertBefore(zfTop, mainEl.firstChild);
@@ -752,7 +786,7 @@
     if (e.key === 'ArrowLeft' || (inRail && e.key === 'ArrowUp')) d = -1;
     if (!d) return;
     go(d); e.preventDefault();
-    if (inRail) railBtns[cur].focus();
+    if (inRail) railBtns[cur].focus({ preventScroll: true });
   });
 
   /* Out the Dough cards that flip */

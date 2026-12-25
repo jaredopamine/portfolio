@@ -27,6 +27,8 @@ html.jm-dark .np-dock{background:rgba(28,28,31,.92);box-shadow:0 0 0 1px #333,0 
 @media (max-width:760px){
   .np-rail{display:none}
   .np-dock{display:flex}
+  /* room under the last thing in the layer, so it can always scroll up clear of the dock (the binder's arrows sat under it) */
+  .cmo-main:has(.np-dock),.cmo-card:has(.np-dock) .cmo-main,.zv-main:has(.np-dock) .zv-body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }
 @media (max-width:400px){.np-dock a{padding:9px 10px;font-size:12.5px}}
 @media (prefers-reduced-motion:reduce){.np-dock{transition:none}}

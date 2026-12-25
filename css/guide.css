@@ -180,3 +180,15 @@
 @media(max-width:560px){#mini-guide[data-btn=bar] .mg-open{width:auto}}
 /* the tab you're not on stays readable on the beige track */
 #mini-guide .mg-tabs button:not([aria-selected=true]){color:#6b4e39}
+/* phones: the button sits over the middle of the text, so it slides away while you scroll down to read and comes back when
+   you scroll up, pause, or reach the top or bottom of the page (js/guide.js sets mg-tuck) */
+@media(max-width:700px){
+  #mini-guide.mg-tuck .mg-open{opacity:0;translate:0 calc(100% + 30px + env(safe-area-inset-bottom));pointer-events:none}
+}
+/* [data-win] matches the side-panel rule above, which otherwise drops the slide and leaves only the fade; it now glides
+   fully off the bottom edge (past the home bar) and fades with it */
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){
+  #mini-guide[data-win] .mg-open{transition:opacity .4s ease,transform .35s cubic-bezier(.2,.8,.2,1),translate .45s cubic-bezier(.22,.9,.3,1);will-change:translate}
+}
+/* and it steps aside while the phone menu is open */
+html:has(.navbar.is-open) #mini-guide .mg-open{opacity:0;pointer-events:none}

@@ -82,19 +82,4 @@ html.jm-dark .lc-card{background:linear-gradient(180deg,#2a2748,#211e3a)}
 /* mid-fi vs hi-fi board card */
 .lc-cards .tcs-ba-col img{margin:auto 0;border-radius:0;box-shadow:none}
 @media (max-width:700px){.tcs .tcs-ba.lc-cards{grid-template-columns:1fr}.lc-cards .tcs-ba-col+.tcs-ba-col{margin-top:8px}}
-/* iPhone frame: titanium rim, black bezel, side buttons, Dynamic Island, status bar, home bar */
-.tcs .tcs-phone.lc-iphone{position:relative;aspect-ratio:71.6/147.6;padding:0;background:none;border-radius:0;box-shadow:none;container-type:size;filter:drop-shadow(0 22px 26px rgba(38,33,94,.28)) drop-shadow(0 4px 6px rgba(0,0,0,.18))}
-.lc-ip-body{position:absolute;inset:0;border-radius:16.5cqw;background:linear-gradient(135deg,#c9c5bf 0%,#77736d 12%,#46443f 34%,#2f2e2b 52%,#55524d 74%,#a9a49d 92%,#d6d2cc 100%);box-shadow:inset 0 0 0 .35cqw rgba(255,255,255,.22),inset 0 0 0 .9cqw rgba(0,0,0,.35)}
-.lc-ip-body::after{content:"";position:absolute;inset:1.15cqw;border-radius:15.4cqw;background:#050506;box-shadow:inset 0 0 0 .3cqw #1b1b1d}
-/* action button, then volume up and down on the left; power on the right */
-.lc-ip-body::before{content:"";position:absolute;left:-.95cqw;top:18%;width:1.15cqw;height:4.4%;border-radius:.6cqw 0 0 .6cqw;background:linear-gradient(90deg,#8a867f,#4d4a45)}
-.lc-ip-vol{position:absolute;left:-.95cqw;width:1.15cqw;height:7.4%;border-radius:.6cqw 0 0 .6cqw;background:linear-gradient(90deg,#8a867f,#4d4a45)}
-.lc-ip-power{position:absolute;right:-.95cqw;top:27%;width:1.15cqw;height:10.5%;border-radius:0 .6cqw .6cqw 0;background:linear-gradient(270deg,#8a867f,#4d4a45)}
-.lc-ip-screen{position:absolute;inset:4.3cqw;border-radius:12.6cqw;overflow:hidden;background:#fffcf9;display:flex;flex-direction:column;z-index:1}
-.lc-ip-status{flex:none;height:13.4cqw;display:flex;align-items:center;justify-content:space-between;padding:1.2cqw 7.2cqw 0 10.4cqw;color:#0a0a0a;font:600 4.5cqw/1 -apple-system,"SF Pro Text",var(--sans);letter-spacing:-.01em}
-.lc-ip-status svg{width:19.5cqw;height:auto}
-.lc-ip-island{position:absolute;top:3.2cqw;left:50%;width:29cqw;height:8.6cqw;margin-left:-14.5cqw;border-radius:5cqw;background:#000;z-index:2}
-.lc-ip-island::after{content:"";position:absolute;right:3.2cqw;top:50%;width:2.8cqw;height:2.8cqw;margin-top:-1.4cqw;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2b3a5c,#0a0d16 60%)}
-.tcs .tcs-phone.lc-iphone video{flex:1 1 0;min-height:0;width:100%;height:auto;object-fit:cover;object-position:top;border-radius:0;box-shadow:none}
-.lc-ip-home{position:absolute;left:50%;bottom:2.2cqw;width:36cqw;height:1.45cqw;margin-left:-18cqw;border-radius:1cqw;background:#111;z-index:2}
-.lc-ip-vol.is-up{top:26.5%}.lc-ip-vol.is-down{top:35.5%}
+/* the iPhone frame lives in theme-toggle.css now, shared with the Triceratops case study */
