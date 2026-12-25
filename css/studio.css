@@ -265,6 +265,16 @@ html[data-style="paper"] .tcs-mode button {
   box-shadow: 0 0 0 1px #a19682;
   color: #504538;
 }
+/* hovered or held (phones count a press-and-hold as hover): a darker outline, not the dark theme's white ring,
+   which vanished on the paper background */
+.tcs a.tcs-more-row:hover .go,
+.tcs a.tcs-more-row:focus-visible .go {
+  box-shadow: 0 0 0 1.5px #504538;
+  color: #2b2a24;
+}
+.tcs a.tcs-more-row:active .go {
+  background: rgba(80, 69, 56, .1);
+}
 .tcs .tcs-ask {
   --t-faint: #cbc8d2;
 }

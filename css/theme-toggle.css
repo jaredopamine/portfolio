@@ -2116,3 +2116,5 @@ html:root:not(.jm-dark) body .navbar::before{background:var(--bg)!important}
 .case-hero .pv-th .pv{--n:3}
 /* when the row shrinks, its glow backdrop still fills the banner top to bottom */
 .case-hero .pv-th .pv-bg{top:min(0px,calc((100% - 100cqh) / 2));bottom:min(0px,calc((100% - 100cqh) / 2));background-size:cover}
+/* Triceratops case study banner: the Work card's three desktop windows, centred in the banner */
+.case-hero .pv-stage.pv-tri{left:50%;translate:-50% -50%}
