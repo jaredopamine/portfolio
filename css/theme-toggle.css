@@ -105,7 +105,9 @@ html.jd-out .navbar .nav-logo .jm-sk{opacity:0}
 .pcs[data-cfx=lift] .pc{will-change:transform}
 .pcs[data-cfx=tilt] .pc.cfx-hover,.pcs[data-cfx=lift] .pc.cfx-hover{transition-duration:.12s,.4s}
 .pcs[data-cfx=tilt] .pc.cfx-hover .cfx-shine{opacity:1}
-.pcs[data-cfx=lift] .pc.cfx-hover{transform:perspective(1400px) translateY(-6px) rotateX(var(--crx)) rotateY(var(--cry))}
+/* the case study cards only lift, they don't tilt: a tilt re-draws the dot pixels off the screen grid and tints one edge of each */
+.pcs[data-cfx=lift] .pc{transform:translateY(0)}
+.pcs[data-cfx=lift] .pc.cfx-hover{transform:translateY(-6px)}
 .pcs[data-cfx=lift] .pc{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.pcs[data-cfx=lift] .pc.cfx-hover{transition-duration:.12s}
 .work-grid.pcs{position:relative}
 .pc-sh{position:absolute;pointer-events:none;box-shadow:0 30px 60px -16px rgba(0,0,0,.7);opacity:0;transition:opacity .5s,translate .5s cubic-bezier(.2,.7,.2,1);will-change:opacity,translate}
@@ -1658,7 +1660,7 @@ a.tcs-more-row:active .go{background:rgba(255,255,255,.08)}
 @media (max-width:860px){.ft-row{grid-template-columns:1fr}.ft-contact{padding-top:0}}
 @media (max-width:560px){.ft-inner{padding:56px 20px 24px}.ft-br-m{display:inline}.ft-br-d{display:none}.ft-big{font-size:30px}.ft-mid{display:none}}
 .ft-sep{margin:0 .35em;color:var(--ft-soft)}
-.ft-top{white-space:nowrap}
+.ft-top{white-space:nowrap}.ft-upd{white-space:nowrap;color:var(--ft-soft)}
 @media (max-width:560px){.ft-base{flex-direction:column;align-items:flex-start;gap:14px}}
 .ft-place{white-space:nowrap}
 

@@ -321,3 +321,5 @@ a.x-row:hover .x-go{opacity:1;transform:none}
 .x-vol-range::-moz-range-track{height:3px;border-radius:2px;background:rgba(255,255,255,.35)}
 .x-vol-range::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:0}
 @media (hover:none){.x-vol-range{display:none}}
+/* a few words in the intro, set in the accent */
+.x-copy .x-em{font-weight:700;font-size:1.1em;color:#9c3f23}   /* a few phrases in bold brown, so a skim still catches them */

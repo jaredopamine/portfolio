@@ -31,6 +31,10 @@ html:has(.mw) .footer.ft{margin-top:0;border-top:0}
 .mw[href]:hover .mw-go{background:#fff;border-color:#fff;color:#2f2438}
 .mw[href] .mw-a{box-shadow:0 2px 3px rgba(0,0,0,.3),0 26px 44px -16px rgba(0,0,0,.75)}
 .mw[href]:focus-visible{outline-color:#fff;outline-offset:-6px}
+/* the band's dot field (drawn by js/cardfx.js), in lavender, soft lilac and pink; it sits on the plum, under the text and the work */
+.mw[href]{--pc-dot:229,200,255;--pc-glow:205,191,216;--aur2:255,143,207}
+.mw-dots{position:absolute;top:0;bottom:0;z-index:0;pointer-events:none;overflow:hidden}
+.mw-dots canvas{position:absolute;left:0;top:0;display:block}
 
 @media (max-width:980px){
   .mw{grid-template-columns:minmax(0,1fr);padding:40px 34px 0;gap:30px}

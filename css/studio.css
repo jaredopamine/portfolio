@@ -509,26 +509,23 @@ html[data-style="paper"] .tcs-ask {
   color: #5b5145;
   letter-spacing: normal;
 }
-/* the hover texture: square pixels on an even grid */
+/* the hover texture: a field of square pixels in each card's colours (see js/cardfx.js) */
 #projects .pc .cfx-grid {
   background: none;
-  opacity: 0;
-}
-/* a 420px window of pixels that slides under the pointer; its pattern is shifted back by the same amount, so the pixels stay put on the card */
-#projects .pc .cfx-grid i {
-  position: absolute;
-  left: -210px;
-  top: -210px;
-  width: 420px;
-  height: 420px;
-  translate: var(--mx, 0px) var(--my, 0px);
-  background:
-    conic-gradient(at 3px 3px, transparent 75%, rgba(var(--pc-dot), 0.6) 0) calc(210px - var(--mx, 0px)) calc(210px - var(--my, 0px))/12px 12px;
-  mask-image: radial-gradient(circle 210px at 50% 50%, black, transparent);
-  will-change: translate;
-}
-#projects .pc.cfx-hover .cfx-grid {
   opacity: 1;
+  /* the old grid effect's 230px circle mask (theme-toggle.css) is off: js/cardfx.js does the fading per dot */
+  -webkit-mask: none;
+  mask: none;
+}
+#projects .pc .cfx-grid i {
+  display: none;
+}
+/* the dots themselves are drawn by js/cardfx.js on this canvas */
+#projects .pc .cfx-dots {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 #collection .missing div img {
   filter: brightness(0) opacity(0.27) sepia(0.65);
@@ -708,21 +705,6 @@ html[data-style="paper"] :is(#sketch, #collection) {
 @media (max-width: 1000px) {
   .ft-row {
     grid-template-columns: 1fr;
-  }
-}
-#projects .pc .cfx-grid {
-  mask-image:
-    linear-gradient(90deg, #0002 0%, #0002 36%, black 47%);
-}
-@media (max-width: 900px) {
-  #projects .pc .cfx-grid {
-    mask-image:
-        linear-gradient(
-        180deg,
-        #0002 0%,
-        #0002 var(--copy-end, 50%),
-        black calc(var(--copy-end, 50%) + 48px)
-      );
   }
 }
 .bio-flip {
@@ -1023,36 +1005,6 @@ main.about:has(.bio-wrap) {
   }
 }
 
-/* the side-by-side cards that stack their text on top (Threadit, Linguistics): the dots fade out over the text from the top, not the left */
-@media (min-width: 901px) {
-  #projects .pc.pc-half .cfx-grid {
-    mask-image:
-        linear-gradient(
-        180deg,
-        #0002 0%,
-        #0002 var(--copy-end, 50%),
-        black calc(var(--copy-end, 50%) + 48px)
-      );
-  }
-}
 
-/* The Studio band: the same pixels follow the pointer across the whole width of the band, edge to edge,
-   thinning out only behind the words. The band's ::after (in mw-cards.css) makes all of it part of the link. */
-.mw[href]::before {
-  content: "";
-  position: absolute;
-  inset: 0 -100vmax;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    conic-gradient(at 3px 3px, transparent 75%, rgba(229, 200, 255, 0.5) 0) 0 0/12px 12px;
-  -webkit-mask-image: radial-gradient(circle 230px at calc(var(--tx, -999px) + 100vmax) var(--ty, -999px), #000, transparent), linear-gradient(90deg, #000 calc(100vmax + 24px), #0002 calc(100vmax + 70px) calc(100vmax + 400px), #000 calc(100vmax + 470px));
-  -webkit-mask-composite: source-in;
-  mask-image: radial-gradient(circle 230px at calc(var(--tx, -999px) + 100vmax) var(--ty, -999px), #000, transparent), linear-gradient(90deg, #000 calc(100vmax + 24px), #0002 calc(100vmax + 70px) calc(100vmax + 400px), #000 calc(100vmax + 470px));
-  mask-composite: intersect;
-  opacity: 0;
-  transition: opacity 0.35s;
-}
-.mw[href]:hover::before { opacity: 1; }
+/* The Studio band's dots are drawn by js/cardfx.js; its work sits above them */
 .mw[href] .mw-art { z-index: 1; }
-@media (hover: none) { .mw[href]::before { display: none; } }

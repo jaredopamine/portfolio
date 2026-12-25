@@ -142,6 +142,7 @@ html.zv-lock{overflow:hidden}
 .zv .cmo-ri{background:var(--tint,#e9e5dc)}
 .zv .cmo-ri::after{background:linear-gradient(transparent 5%,#0c0908b8)}
 .zv .cmo-ri img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 40%}
+.zv .cmo-ri img.ri-otd{object-position:47.5% 40%}   /* the dough sits a little left of centre in its art */
 .zv-main{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0}
 .zv-x{right:28px;top:18px}
 .zv-body{flex:1;overflow:auto;overscroll-behavior:contain;outline:none}
@@ -326,7 +327,7 @@ html.zv-lock{overflow:hidden}
 .dk-bar[data-k="event"]{--bc:#25b8ad}
 .dk-bar[data-k="back"]{--bc:#1f1c24}
 .dk-tipname{position:absolute;bottom:6px;left:0;transform:translateX(-50%) translateY(-4px);padding:6px 10px;border-radius:8px;background:var(--ink);color:var(--bg);font:600 12.5px/1 Figtree,sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
-.dk-tipname::before{content:"";position:absolute;left:50%;top:-4px;width:8px;height:8px;margin-left:-4px;border-radius:1.5px;background:inherit;transform:rotate(45deg)}
+.dk-tipname::before{content:"";position:absolute;left:calc(50% + var(--ax,0px));top:-4px;width:8px;height:8px;margin-left:-4px;border-radius:1.5px;background:inherit;transform:rotate(45deg)}
 .dk-tipname.is-on{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* the close-up */
@@ -541,3 +542,5 @@ html.zv-lock{overflow:hidden}
 /* the base's walls sit hidden inside the lid; keep them well short of the lid's top so their edges never show through it */
 .bx-base{--sd:calc(var(--sw) * .18)}
 .bx-stage.is-flat.lid-only .bx-base{visibility:hidden}
+/* while a piece is open, a sideways swipe never turns into the browser's Back */
+html:has(.zv[open]){overscroll-behavior-x:none}

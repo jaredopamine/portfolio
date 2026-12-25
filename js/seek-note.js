@@ -46,6 +46,14 @@
     }
   }
   place();
+  /* once the note has faded in (after the intro, if it plays), it flaps once, like it just got stuck to the wall */
+  var note0 = wrap.firstElementChild;
+  wrap.addEventListener('animationend', function land(e) {
+    if (e.target !== wrap) return;
+    wrap.removeEventListener('animationend', land);
+    note0.classList.add('is-flap');
+    note0.querySelector('.seek-paper').addEventListener('animationend', function (ev) { if (ev.animationName === 'noteLift') note0.classList.remove('is-flap'); });
+  });
   addEventListener('resize', place);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
   setTimeout(place, 1500);

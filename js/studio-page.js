@@ -290,7 +290,11 @@
       var r = runs[+b.dataset.i];
       tip.textContent = kindLabel(r);
       tip.dataset.k = r.k;
-      tip.style.left = (b.offsetLeft + b.offsetWidth / 2) + 'px';
+      // centered under the bar, but kept inside the timeline: the pointer moves instead, so it still points at the bar
+      var mid = b.offsetLeft + b.offsetWidth / 2, half = tip.offsetWidth / 2, box = tip.offsetParent ? tip.offsetParent.clientWidth : 0;
+      var x = box ? Math.max(half, Math.min(box - half, mid)) : mid;
+      tip.style.left = x + 'px';
+      tip.style.setProperty('--ax', (mid - x) + 'px');
       tip.classList.add('is-on');
     }
     function caption() {
@@ -426,6 +430,19 @@
       e.preventDefault();
     });
 
+    // a sideways two-finger swipe flips through the Spotlight, a card per stroke, and never reaches the browser,
+    // which reads a sideways swipe that scrolls nothing as Back (it was sending you to Work)
+    var swX = 0, swT = 0;
+    dk.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      if (view !== 'spot') return;
+      if (e.timeStamp - swT > 220) swX = 0;   // a new swipe starts fresh
+      swT = e.timeStamp;
+      swX += e.deltaX * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1);
+      while (Math.abs(swX) >= 110) { var d = swX > 0 ? 1 : -1; swX -= d * 110; goTo(cur + d); }
+    }, { passive: false });
+
     // the bars: click one, or press and drag across them to flip through the deck
     var scrub = null;
     function barAt(x) {      // which card: the bar under the pointer, then how far across it you are
@@ -473,6 +490,9 @@
       if (top < off) sc.scrollTo({ top: sc.scrollTop + top - off, behavior: still.matches ? 'auto' : 'smooth' });
     });
     apply();
+    // the Spotlight opens on Yellow 5 (a filter picked later starts from its own first card)
+    var start = shown().indexOf(list.querySelector('.dk-card[data-name="Yellow 5"]'));
+    if (start > 0) { cur = start; layout(); }
   }
 
   /* the close-up: the card grows out of its spot to the middle of the screen, and the page behind dims */
