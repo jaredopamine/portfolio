@@ -84,6 +84,34 @@
     }
     if ((a.classList.contains('case-back') || a.classList.contains('cs-x') || a.classList.contains('st-back')) && ss(KY) != null) { ss(KB, '1'); a.href = a.href.split('#')[0]; }
   }, true);
+  /* Work fetches the case studies and Studio, with their styles and scripts, once it has loaded and gone quiet. The first
+     time one opened, its own styles weren't downloaded yet, and the page change sat on an empty frame while they came
+     in: a dark blink in the Claude app (later case studies share those files and didn't blink). Only the files are
+     fetched, into the browser's cache; nothing runs. */
+  function warm() {
+    var seen = {}, get = function (u) { if (seen[u]) return null; seen[u] = 1; return fetch(u, { credentials: 'same-origin' }).catch(function () {}); };
+    var pages = document.querySelectorAll('#projects a[href]');
+    for (var i = 0; i < pages.length; i++) {
+      var h = pages[i].getAttribute('href');
+      if (!/^(work\/[\w-]+|studio)\.html$/.test(h)) continue;
+      (function (url) {
+        var p = get(url); if (!p) return;
+        p.then(function (r) { return r && r.ok ? r.text() : ''; }).then(function (t) {
+          if (!t) return;
+          var d = new DOMParser().parseFromString(t, 'text/html'), els = d.querySelectorAll('link[rel="stylesheet"][href], script[src]');
+          for (var j = 0; j < els.length; j++) {
+            var u = new URL(els[j].getAttribute('href') || els[j].getAttribute('src'), url);
+            if (u.origin === location.origin) get(u.href);
+          }
+        }).catch(function () {});
+      })(new URL(h, location.href).href);
+    }
+  }
+  // (this script runs in the head, before Work's cards exist: look for them once the page has loaded)
+  if (window.fetch && window.DOMParser) addEventListener('load', function () {
+    if (document.getElementById('projects')) setTimeout(function () { (window.requestIdleCallback || function (f) { f(); })(warm, { timeout: 3000 }); }, 1200);
+  });
+
   var backY = null;
   if (ss(KB)) { ss(KB, null); backY = +ss(KY) || 0; try { history.scrollRestoration = 'manual'; } catch (x) {} }
   if (backY != null) {
