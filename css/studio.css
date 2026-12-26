@@ -1026,6 +1026,8 @@ main.about:has(.bio-wrap) {
 .case-hero .cfx-grid { background: none; opacity: 0; -webkit-mask: none; mask: none; transition: opacity .45s ease; }
 .case-hero.cfx-on .cfx-grid { opacity: 1; }
 .case-hero .cfx-dots { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* on 3x screens the dots are drawn at 2x (js/cardfx.js) and scaled up without smoothing, so the squares stay sharp */
+canvas.cfx-dots { image-rendering: pixelated; }
 
 /* going into a case study the nav eases out as the case study's pill bar eases in, and the reverse coming back
    (js/vt.js names both; ":only-child" is the case where the other page doesn't have that bar) */

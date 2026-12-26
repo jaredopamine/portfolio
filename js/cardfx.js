@@ -59,6 +59,12 @@
   const H2 = (el) => el.clientHeight / 2;
   // card: where the colours come from; host: the element the canvas fills; dim(x, y): optional 0–1 strength per spot (to keep text readable);
   // cut: how much of the field shows at rest (higher means fewer dots)
+  /* A page kept in the browser's Back cache keeps its canvases' memory, and Safari can't free it the way it frees pictures:
+     open a case study and close it a few times on an iPhone and those kept pages add up until Safari runs out of memory
+     and reloads or gives up on the page. So a page that is left empties its dot fields, and draws them again if it comes back. */
+  const fields = [];
+  addEventListener("pagehide", (e) => { if (e.persisted) for (const f of fields) f.free(); });
+  addEventListener("pageshow", (e) => { if (e.persisted) for (const f of fields) f.build(); });
   function dots(card, host, dim, cut = 0.4) {
     const cs = getComputedStyle(card);
     const cols = ["--pc-dot", "--pc-glow", "--aur2"].map((v) => cs.getPropertyValue(v).trim()).filter(Boolean);
@@ -78,7 +84,9 @@
     const g = cv.getContext("2d");
     let W = 0, H = 0, nx = 0, ny = 0, base, peak, col, heat, tgt, stamp, act, fade, dpr = 1;
     function build() {
-      dpr = devicePixelRatio || 1;
+      // at most 2 canvas pixels per CSS pixel: a 3x phone screen would need 2.25x the memory for squares that look the same
+      // (the canvas is scaled up without smoothing, css/studio.css), and phones are short of memory (js/cardfx.js, pagehide)
+      dpr = Math.min(devicePixelRatio || 1, 2);
       // one canvas pixel per screen pixel: the card can be a fraction of a pixel taller or wider than offsetWidth/Height
       // says, and a stretched canvas blurs one side of every square, so size it up to whole pixels and let the card clip it
       const cs = getComputedStyle(host);
@@ -164,6 +172,7 @@
       if (busy) raf = requestAnimationFrame(tick); else last = 0;
     }
     build();
+    fields.push({ free() { cv.width = cv.height = 0; W = H = 0; }, build });
     if (window.ResizeObserver) new ResizeObserver(() => { const c = getComputedStyle(host); if (Math.ceil(parseFloat(c.width)) !== W || Math.ceil(parseFloat(c.height)) !== H) build(); }).observe(host);
     return {
       at(x, y) { px = x; py = y; on = true; moved = true; if (!raf) raf = requestAnimationFrame(tick); },

@@ -55,6 +55,10 @@ body:has(.cs-bar) .case-hero .case-back{display:none}   /* the bar's Work does t
   .cs-x{width:41px;height:41px}
   body:has(.cs-bar) .tcs .tcs-side{top:62px}
 }
+/* phones: the bar and X are nearly solid already, so they skip the frosted blur, which phones keep a full copy of
+   the page behind for (memory an iPhone is short of) */
+@media (max-width:760px){.cs-bar,.cs-x{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(252,248,237,.98)}
+  html.jm-dark .cs-bar,html.jm-dark .cs-x{background:rgba(28,28,31,.98)}}
 @media (max-width:400px){.cs-bar a{padding:10px 8px;font-size:12.5px}}
 @media (max-width:380px){.cs-bar a{padding:10px 6px}}
 @media (max-width:370px){.cs-bar a{padding:10px 5px;font-size:12px}}
@@ -63,8 +67,9 @@ body:has(.cs-bar) .case-hero .case-back{display:none}   /* the bar's Work does t
 
 /* once the strip is stuck under the bar, its glass reaches up behind the bar, so the page doesn't show through around the pill */
 @media (max-width:1099px){
-  body:has(.cs-bar) .tcs-side::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:72px;background:inherit;-webkit-backdrop-filter:inherit;backdrop-filter:inherit;opacity:0;pointer-events:none}
-  body:has(.cs-bar) .tcs-side.is-stuck::before{opacity:1}
+  /* the strip's own blur only while it shows: a blur layer costs memory even while it's invisible */
+  body:has(.cs-bar) .tcs-side::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:72px;background:inherit;opacity:0;pointer-events:none}
+  body:has(.cs-bar) .tcs-side.is-stuck::before{opacity:1;-webkit-backdrop-filter:inherit;backdrop-filter:inherit}
 }
 
 /* the glow behind the Threadit phones: the phones' frame is drawn on its own layer, so the glow's "screen" blending

@@ -67,6 +67,11 @@ html.jm-dark .st .zv .zv-rail .zf-top.sv-filters button[aria-pressed="true"] .f-
   .st .zv .zv-rail .zf-top.sv-filters button{width:auto;flex:none}
   .st .zv .zv-rail .zf-top.sv-filters .f-c{margin-left:0}
 }
+/* phones: no frosted blur on the bar, X and filters (they're nearly solid); phones keep a copy of the page behind every
+   blur, memory an iPhone is short of */
+@media (max-width:760px){
+  .np-bar,.cmo .cmo-x,.zv .cmo-x,.st .zv .zv-rail .zf-top.sv-filters{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(252,248,237,.98)}
+  html.jm-dark .np-bar,html.jm-dark .cmo .cmo-x,html.jm-dark .zv .cmo-x,html.jm-dark .st .zv .zv-rail .zf-top.sv-filters{background:rgba(28,28,31,.98)}}
 @media (max-width:400px){.np-bar a{padding:10px 8px;font-size:12.5px}}
 @media (max-width:380px){.np-bar a{padding:10px 6px}}
 @media (max-width:370px){.np-bar a{padding:10px 5px;font-size:12px}}
