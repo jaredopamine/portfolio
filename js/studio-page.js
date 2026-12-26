@@ -670,6 +670,7 @@
     html.classList.add('zv-lock');
     var cover = tiles[i].querySelector('.sw-cover');
     if (still.matches) { dlg.classList.add('is-in', 'is-landed'); return; }
+    if (window.jmNavSwap) jmNavSwap(true);   // the page's nav eases out as the piece's pill bar eases in (js/np.js)
     busy = true;
     var hero = body.querySelector('.zv-hero');
     var from = rectOf(cover), toR = rectOf(hero);
@@ -710,6 +711,7 @@
     var hr = rectOf(hero);
     var heroOn = hr.top + hr.height > 0 && hr.top < innerHeight;
     var after = function () { finish(); if (visible) tile.focus({ preventScroll: true }); };
+    if (!still.matches && window.jmNavSwap) jmNavSwap(false);   // and back
     if (still.matches || !visible || !heroOn) {
       dlg.classList.remove('is-in');
       if (still.matches) return after();
@@ -768,8 +770,9 @@
   zfTop.className = 'sv-filters zf-top'; zfTop.setAttribute('role', 'group'); zfTop.setAttribute('aria-label', 'Filter the work');
   zfTop.addEventListener('scroll', function () { zfTop.classList.toggle('is-end', zfTop.scrollLeft + zfTop.clientWidth >= zfTop.scrollWidth - 4); }, { passive: true });
   fBtns.forEach(function (b) { zfTop.appendChild(b.cloneNode(true)); });
-  var mainEl = dlg.querySelector('.zv-main');
-  mainEl.insertBefore(zfTop, mainEl.firstChild);
+  // they sit at the top of the rail, above the pieces (the site links are in the pill bar at the top, js/np.js)
+  var railEl = dlg.querySelector('.zv-rail');
+  railEl.insertBefore(zfTop, railEl.firstChild);
   zfSync = function (c) {
     [].forEach.call(zfTop.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.cat === c)); });
     railBtns.forEach(function (b, k) { b.hidden = c !== 'all' && catOf[k].indexOf(c) < 0; });

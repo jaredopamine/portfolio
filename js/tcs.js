@@ -19,6 +19,14 @@
     links.forEach(function (l) { l.classList.toggle('is-on', l.getAttribute('href') === '#' + secs[a].id); });
   }
 
+  /* tablets and phones (css/cs-bar.css): mark the Full / TL;DR strip once it's stuck under the top bar */
+  var side = root.querySelector('.tcs-side');
+  if (side && root.querySelector('.cs-bar')) {
+    var stuckRaf = 0, stuck = function () { stuckRaf = 0; side.classList.toggle('is-stuck', side.getBoundingClientRect().top <= (parseFloat(getComputedStyle(side).top) || 0) + 1); };
+    addEventListener('scroll', function () { if (!stuckRaf) stuckRaf = requestAnimationFrame(stuck); }, { passive: true });
+    addEventListener('resize', stuck); stuck();
+  }
+
   /* Full / TL;DR */
   var btns = $$('.tcs-mode button', root);
   function setMode(m, keep) {
@@ -120,7 +128,7 @@
     var r = node.querySelector('[data-ask-resume]'), src = document.querySelector('.wt-item[data-site="resume"]');
     if (r && src) r.href = src.href;
     var wt = node.querySelector('[data-ask-wt]');
-    if (wt) wt.addEventListener('click', function () { close(); var b = document.querySelector('.wt-btn'); if (b) setTimeout(function () { scrollTo({ top: 0, behavior: 'smooth' }); b.click(); }, 300); });
+    if (wt) wt.addEventListener('click', function () { close(); var b = document.querySelector('.wt-btn'); if (b && b.offsetParent) setTimeout(function () { scrollTo({ top: 0, behavior: 'smooth' }); b.click(); }, 300); else { var f = document.getElementById('footer'); if (f) setTimeout(function () { f.scrollIntoView({ behavior: 'smooth' }); }, 300); } });  // no nav on case studies: go to the footer's contact links
   }
   function card() {
     var cd = C.card || {}, c = el('a', 'tcs-ask-card', '<img alt=""><span><b></b><i></i></span>' + ICON_GO);

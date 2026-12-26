@@ -1,34 +1,74 @@
-/* The site nav inside the Off The Clock layer and an open Studio piece (see js/np.js) */
-.np-rail ul,.np-dock ul{margin:0;padding:0;list-style:none}
-.np-rail a,.np-dock a{color:var(--ink);text-decoration:none;font:600 13px/1 Figtree,sans-serif;letter-spacing:-.005em}
-:is(.np-rail,.np-dock) a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+/* The site nav inside the Off The Clock layer and an open Studio piece (see js/np.js): the case studies' pill bar
+   (css/cs-bar.css), at the top, lined up with the X */
+.np-bar{position:absolute;z-index:7;top:17px;left:calc(var(--np-rail) + (100% - var(--np-rail)) / 2);transform:translateX(-50%);
+  --np-rail:clamp(220px,21vw,320px);padding:6px;border-radius:999px;
+  background:rgba(252,248,237,.96);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);
+  box-shadow:0 0 0 1px #e5dac6,0 14px 30px -12px rgba(43,42,36,.35)}
+.np-bar ul{display:flex;gap:2px;margin:0;padding:0;list-style:none}
+.np-bar a{display:block;padding:10px 15px;border-radius:999px;color:var(--ink);text-decoration:none;font:600 13.5px/1 Figtree,sans-serif;letter-spacing:-.005em;white-space:nowrap;transition:background .2s}
+.np-bar a:hover{background:#e3d6bd}
+.np-bar a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+html.jm-dark .np-bar{background:rgba(28,28,31,.92);box-shadow:0 0 0 1px #333,0 14px 30px -12px #000}
+html.jm-dark .np-bar a{color:#f2efe6}
+html.jm-dark .np-bar a:hover{background:#2c2c31}
 
-/* rail header: the logo and the links above the cards in the left rail */
-.np-rail{display:flex;flex:none;flex-direction:column;gap:14px;padding:6px 6px 8px}
-.np-logo{display:inline-flex;align-items:center;gap:9px;font:700 15px/1 Figtree,sans-serif!important;letter-spacing:-.02em!important}
-.np-logo img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:var(--surface)}
-.np-rail ul{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-.np-rail li a{display:block;padding:9px 10px;border-radius:10px;background:#f6f1e6}
-.np-rail li a:hover{background:#efe6d5}
-.np-rail li a[aria-current]{background:var(--ink);color:var(--bg)}
+/* the content starts below the bar (it floats over the content as you scroll, like on the case studies) */
+.cmo .cmo-body{padding-top:84px}
+.zv .zv-body{padding-top:64px}
 
-/* phones: a dock at the bottom; it tucks away while you scroll down */
-.np-dock{display:none;position:absolute;left:50%;bottom:16px;z-index:7;transform:translateX(-50%);padding:6px;border-radius:999px;background:rgba(252,248,237,.92);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 0 0 1px #e5dac6,0 14px 30px -12px rgba(43,42,36,.35);transition:transform .45s cubic-bezier(.3,.7,.2,1),opacity .3s}
-.np-dock ul{display:flex;gap:2px}
-.np-dock a{display:block;padding:10px 14px;border-radius:999px;font-size:13px;white-space:nowrap}
-.np-dock a:hover{background:#f2ebdc}
-.np-dock a[aria-current]{background:var(--ink);color:var(--bg)}
-.np-dock.is-tucked{transform:translate(-50%,calc(100% + 40px));opacity:0}
+/* Studio: the filters sit where the rail's site links were, above the pieces */
+.zv .zv-rail{display:flex;flex-direction:column;gap:12px}
+.st .zv .zv-rail .zf-top.sv-filters{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:6px;margin:4px 2px 0;overflow:visible;border-radius:24px}
+.st .zv .zv-rail .zf-top.sv-filters button{justify-content:flex-start;width:100%;min-width:0;gap:7px;white-space:nowrap}
+.st .zv .zv-rail .zf-top.sv-filters .f-ic,.st .zv .zv-rail .zf-top.sv-filters .f-ic svg{width:16px;height:16px}
+.st .zv .zv-rail .zf-top.sv-filters .f-c{margin-left:auto}
 
-html.jm-dark .np-rail li a{background:#232327}
-html.jm-dark .np-rail li a:hover{background:#2c2c31}
-html.jm-dark .np-dock{background:rgba(28,28,31,.92);box-shadow:0 0 0 1px #333,0 14px 30px -12px #000}
+/* One look for the bar, the X and the filters, everywhere they appear (the case studies' copy is in css/cs-bar.css):
+   the bar's frosted surface; hover is the bar's beige; a selected filter takes the X button's raised look,
+   with its own color. */
+.cmo .cmo-x,.zv .cmo-x,.st .zv .zv-rail .zf-top.sv-filters{
+  background:rgba(252,248,237,.96);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);
+  box-shadow:0 0 0 1px #e5dac6,0 14px 30px -12px rgba(43,42,36,.35)}
+.cmo .cmo-x,.zv .cmo-x{color:var(--ink);transform:none;transition:background .2s}
+.cmo .cmo-x:hover,.zv .cmo-x:hover{background:#e3d6bd;color:var(--ink);transform:none}
+.cmo .cmo-x:focus-visible,.zv .cmo-x:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+html.jm-dark .cmo .cmo-x,html.jm-dark .zv .cmo-x,html.jm-dark .st .zv .zv-rail .zf-top.sv-filters{background:rgba(28,28,31,.92);color:#f2efe6;box-shadow:0 0 0 1px #333,0 14px 30px -12px #000}
+html.jm-dark .cmo .cmo-x:hover,html.jm-dark .zv .cmo-x:hover{background:#2c2c31;color:#f2efe6}
+.st .zv .zv-rail .zf-top.sv-filters button{padding:10px 12px;border:0;border-radius:999px;background:transparent;box-shadow:none;color:var(--ink);font:600 13.5px/1 Figtree,sans-serif;letter-spacing:-.005em;transform:none;transition:background .2s,color .2s}
+.st .zv .zv-rail .zf-top.sv-filters button:hover{background:#e3d6bd;box-shadow:none;transform:none}
+/* selected: the X button's raised look, made to stand out from the other filters: a whiter surface, a ring and a filled
+   count in the filter's own color, and a deeper shadow */
+.st .zv .zv-rail .zf-top.sv-filters button[aria-pressed="true"]{background:#fffdf7;color:var(--ink);font-weight:700;box-shadow:0 0 0 1.5px var(--c),0 10px 22px -10px rgba(43,42,36,.45)}
+.st .zv .zv-rail .zf-top.sv-filters button[aria-pressed="true"]:hover{background:#fffdf7}
+.st .zv .zv-rail .zf-top.sv-filters button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.st .zv .zv-rail .zf-top.sv-filters button .f-ic,.st .zv .zv-rail .zf-top.sv-filters button:hover .f-ic{transform:none}
+.st .zv .zv-rail .zf-top.sv-filters button[aria-pressed="true"] .f-ic{transform:none}
+.st .zv .zv-rail .zf-top.sv-filters .f-c{background:rgba(43,42,36,.07);color:#6a6458}
+.st .zv .zv-rail .zf-top.sv-filters button[aria-pressed="true"] .f-c{background:var(--c);color:#fffdf7}
+html.jm-dark .st .zv .zv-rail .zf-top.sv-filters button{color:#f2efe6}
+html.jm-dark .st .zv .zv-rail .zf-top.sv-filters button:hover{background:#2c2c31}
+html.jm-dark .st .zv .zv-rail .zf-top.sv-filters button[aria-pressed="true"]{background:#33333a;color:#fff;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--c) 60%,#fff),0 10px 22px -10px #000}
+html.jm-dark .st .zv .zv-rail .zf-top.sv-filters button[aria-pressed="true"]:hover{background:#33333a}
+html.jm-dark .st .zv .zv-rail .zf-top.sv-filters .f-c{background:rgba(242,239,230,.1);color:#b9b3a6}
+html.jm-dark .st .zv .zv-rail .zf-top.sv-filters button[aria-pressed="true"] .f-c{background:color-mix(in srgb,var(--c) 60%,#fff);color:#1c1c1f}
 
+/* phones: the bar sits at the top left, beside the X; the strip of cards (and Studio's filters) start below them */
 @media (max-width:760px){
-  .np-rail{display:none}
-  .np-dock{display:flex}
-  /* room under the last thing in the layer, so it can always scroll up clear of the dock (the binder's arrows sat under it) */
-  .cmo-main:has(.np-dock),.cmo-card:has(.np-dock) .cmo-main,.zv-main:has(.np-dock) .zv-body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  .np-bar{top:10px;left:50%;padding:5px}   /* centered on the screen, with the X at the right */
+  .np-bar ul{gap:0}
+  .np-bar a{padding:10px 9px;font-size:13px}
+  .cmo-card,.zv-page{padding-top:60px}
+  .cmo-x,.zv-x,.cmo .cmo-x{top:11px!important;right:8px!important;width:41px!important;height:41px!important}
+  .cmo-rail,.zv-rail{padding-right:10px!important}
+  .cmo .cmo-body,.zv .zv-body{padding-top:0}
+  .zv .zv-rail{height:auto;flex-direction:column;gap:8px}
+  .zv .zv-list{height:76px;flex:none}
+  .st .zv .zv-rail .zf-top.sv-filters{order:2;display:flex;flex-wrap:nowrap;overflow-x:auto;width:max-content;max-width:100%;align-self:center;gap:2px;margin:0;padding:5px;scrollbar-width:none}
+  .st .zv .zv-rail .zf-top.sv-filters button{width:auto;flex:none}
+  .st .zv .zv-rail .zf-top.sv-filters .f-c{margin-left:0}
 }
-@media (max-width:400px){.np-dock a{padding:9px 10px;font-size:12.5px}}
-@media (prefers-reduced-motion:reduce){.np-dock{transition:none}}
+@media (max-width:400px){.np-bar a{padding:10px 8px;font-size:12.5px}}
+@media (max-width:380px){.np-bar a{padding:10px 6px}}
+@media (max-width:370px){.np-bar a{padding:10px 5px;font-size:12px}}
+/* too narrow to center on the screen without meeting the X: center it in the space beside the X instead */
+@media (max-width:345px){.np-bar{left:calc((100% - 57px) / 2)}}

@@ -1,6 +1,7 @@
 (() => {
   const grid = document.querySelector(".work-grid.pcs");
-  if (!grid) return;
+  const hero = document.querySelector(".case-hero");   // a case study's banner gets the same dot field (and nothing else)
+  if (!grid && !hero) return;
   /* each card's dot field, on one canvas: pixels on an even grid (5.5px, 18px apart), some bright, some faint and many missing,
      in loose clusters and in the card's own colours. The pointer carries a soft spotlight: dots ease up as it nears them
      and ease back down once it moves on, brighter the closer it is. Dots already showing brighten a lot; missing ones
@@ -127,13 +128,14 @@
     function draw(x0, y0, x1, y1) {
       for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) cell(y * nx + x);
     }
-    let raf = 0, last = 0, px = -1e4, py = -1e4, on = false, lit = [], frameNo = 0;
+    let raf = 0, last = 0, px = -1e4, py = -1e4, on = false, moved = false, lit = [], frameNo = 0, litAt = -1;
     function tick(t) {
       raf = 0;
       const dt = last ? Math.min(64, t - last) : 16; last = t;
       frameNo++;
       // where the spotlight wants each dot near the pointer: full in the middle, easing to nothing at the edge
-      if (on) {
+      if (on && moved) {
+        moved = false; litAt = frameNo;   // the dots lit by this pointer position stay lit until it moves or leaves
         const r = Math.ceil(R / CELL), cx = Math.floor(px / CELL), cy = Math.floor(py / CELL);
         for (let y = Math.max(0, cy - r); y <= Math.min(ny - 1, cy + r); y++)
           for (let x = Math.max(0, cx - r); x <= Math.min(nx - 1, cx + r); x++) {
@@ -146,28 +148,32 @@
       }
       // every dot in play eases toward that, or back to rest once the pointer has gone
       const kIn = 1 - Math.exp(-dt / EASE_IN), kOut = 1 - Math.exp(-dt / EASE_OUT), next = [];
+      let busy = false;
       for (const k of lit) {
-        const goal = stamp[k] === frameNo ? tgt[k] : 0;
+        const goal = on && stamp[k] === litAt ? tgt[k] : 0;
         let h = heat[k];
         h += (goal - h) * (goal > h ? kIn : kOut);
         if (!goal && h < 0.01) h = 0;
-        heat[k] = h; cell(k);
+        if (Math.abs(goal - h) < 0.004) h = goal; else busy = true;
+        if (h !== heat[k]) { heat[k] = h; cell(k); }
         if (h || goal) next.push(k); else act[k] = 0;
       }
       lit = next;
-      if (lit.length || on) raf = requestAnimationFrame(tick); else last = 0;
+      // keep going only while something is still easing: a pointer resting on a card (or a case study's big banner)
+      // no longer redraws every frame; moving it starts the loop again
+      if (busy) raf = requestAnimationFrame(tick); else last = 0;
     }
     build();
     if (window.ResizeObserver) new ResizeObserver(() => { const c = getComputedStyle(host); if (Math.ceil(parseFloat(c.width)) !== W || Math.ceil(parseFloat(c.height)) !== H) build(); }).observe(host);
     return {
-      at(x, y) { px = x; py = y; on = true; if (!raf) raf = requestAnimationFrame(tick); },
-      out() { on = false; if (!raf) raf = requestAnimationFrame(tick); },
+      at(x, y) { px = x; py = y; on = true; moved = true; if (!raf) raf = requestAnimationFrame(tick); },
+      out() { on = false; moved = false; if (!raf) raf = requestAnimationFrame(tick); },
     };
   }
 
-  grid.dataset.cfx = "lift";
+  if (grid) grid.dataset.cfx = "lift";
   const motion = matchMedia("(prefers-reduced-motion:no-preference)");
-  for (const card of grid.querySelectorAll(".pc")) {
+  for (const card of grid ? grid.querySelectorAll(".pc") : []) {
     card.insertAdjacentHTML(
       "afterbegin",
       '<div class="cfx" aria-hidden="true"><div class="cfx-spot"></div><div class="cfx-grid"><i></i></div></div>',
@@ -275,5 +281,34 @@
       band.addEventListener("pointerleave", () => field.out());
       band.addEventListener("pointercancel", () => field.out());
     }
+  }
+  /* a case study's banner: the card's dot field, lit by the pointer, without the card's lift, shadow or glow
+     (the banner isn't a link, so it shouldn't move like one) */
+  // built only once the page's opening morph has finished: building the field while the banner is easing in
+  // made the animation stutter. The dots then fade in (css/studio.css).
+  const heroDots = () => {
+    hero.insertAdjacentHTML("afterbegin", '<div class="cfx" aria-hidden="true"><div class="cfx-grid"></div></div>');
+    const host = hero.querySelector(".cfx-grid");
+    const field = dots(hero, host, cardFade(hero, hero.querySelector(".pc-text"), host));
+    requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add("cfx-on")));
+    if (field) {
+      const move = (e) => {
+        if (e.pointerType !== "mouse") return;
+        const r = host.getBoundingClientRect();
+        field.at(e.clientX - r.left, e.clientY - r.top);
+      };
+      hero.addEventListener("pointermove", move);
+      hero.addEventListener("pointerenter", move);
+      hero.addEventListener("pointerleave", () => field.out());
+      hero.addEventListener("pointercancel", () => field.out());
+    }
+  };
+  if (hero) {
+    let started = false;
+    const go = () => { if (!started) { started = true; heroDots(); } };
+    const later = () => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 400 }) : setTimeout(go, 60));
+    if (window.jmRevealed) window.jmRevealed.then(later);   // set by js/vt.js, which runs first, in the page's head
+    else later();
+    setTimeout(go, 1500);   // in case the reveal was missed (older browsers have no pagereveal)
   }
 })();

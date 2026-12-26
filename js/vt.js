@@ -3,26 +3,37 @@
    so a card never flies in from above (e.g. leaving a scrolled case study through the nav). */
 (function () {
   function prune(base) {
-    var els = document.querySelectorAll('[data-vtn], [style*="view-transition-name:vt-"]');
-    for (var i = 0; i < els.length; i++) {
+    var els = document.querySelectorAll('[data-vtn], [style*="view-transition-name:vt-"]'), off = {}, i, n, r, top;
+    for (i = 0; i < els.length; i++) {
       // remember each name, and put it back first: a page restored by Back still has last time's pruning
-      var n = els[i].dataset.vtn || (els[i].dataset.vtn = els[i].style.viewTransitionName);
+      n = els[i].dataset.vtn || (els[i].dataset.vtn = els[i].style.viewTransitionName);
       els[i].style.viewTransitionName = n;
-      var r = els[i].getBoundingClientRect(), top = r.top - base;
-      if (!(r.width > 0 && top + r.height > 0 && top < innerHeight)) els[i].style.viewTransitionName = 'none';
+      r = els[i].getBoundingClientRect(); top = r.top - base;
+      // a card, its logo line, title and pictures move as one piece: if any part is off screen, none of them morph.
+      // (Pruning only the part that's off screen left a case's big title fading in place while the rest moved.)
+      if (!(r.width > 0 && top + r.height > 0 && top < innerHeight)) off[n.replace(/-(brand|title|media)$/, '')] = 1;
     }
+    for (i = 0; i < els.length; i++) if (off[els[i].dataset.vtn.replace(/-(brand|title|media)$/, '')]) els[i].style.viewTransitionName = 'none';
   }
   /* The nav rides above the moving cards as its own layer, so a card that sat under it (Triceratops, when Work
      is scrolled) never shows through the bar. Only during the change: a named element can't blur what's behind it. */
   function navLayer(vt) {
     var n = document.querySelector('.navbar'); if (!n || !vt) return;
     n.style.viewTransitionName = 'site-nav';
-    var off = function () { n.style.viewTransitionName = ''; };
+    /* case studies hide the nav and show the pill bar (css/cs-bar.css): it's its own layer too, so going in and out
+       of a case study, the nav eases out as the pill eases in (and back), instead of one popping over the other */
+    var pill = document.querySelector('.cs-bar'), cx = document.querySelector('.cs-x');   // .is-vt: solid, no frosted blur (a named layer's blur shows even while it's invisible)
+    if (pill) { pill.style.viewTransitionName = 'site-pill'; pill.classList.add('is-vt'); }
+    if (cx) { cx.style.viewTransitionName = 'site-x'; cx.classList.add('is-vt'); }   // the X goes with the bar, above the moving banner
+    var off = function () { n.style.viewTransitionName = ''; if (pill) { pill.style.viewTransitionName = ''; pill.classList.remove('is-vt'); } if (cx) { cx.style.viewTransitionName = ''; cx.classList.remove('is-vt'); } };
     vt.finished.then(off, off);
     if (vt.ready) vt.ready.catch(off);   // a phone's toolbar sliding away mid-change cancels it: the page just appears, no console error
   }
   addEventListener('pageswap', function (e) { if (e.viewTransition) { prune(0); navLayer(e.viewTransition); } });
+  // other scripts can wait for the page's opening morph to finish before doing heavy work (js/cardfx.js)
+  var revealDone; window.jmRevealed = new Promise(function (r) { revealDone = r; });
   addEventListener('pagereveal', function (e) {
+    if (e.viewTransition) e.viewTransition.finished.then(revealDone, revealDone); else revealDone();
     navLayer(e.viewTransition);
     // scrolling while the new page is still morphing in fights the frozen snapshot (on iPhones the page can snap back
     // to the top): the first touch, wheel or key ends the morph, so the page you scroll is the live one
@@ -36,11 +47,22 @@
     // going back/forward, the browser puts the page where the reader left it, so measure from there
     var trav = window.navigation && navigation.activation && navigation.activation.navigationType === 'traverse';
     var t = !trav && location.hash && document.getElementById(location.hash.slice(1)), base = 0;
-    if (t) base = t.getBoundingClientRect().top - (parseFloat(getComputedStyle(t).scrollMarginTop) || 0);
+    if (t) {
+      // land on the section straight away: the site scrolls smoothly, so the browser would slide Work up from the top
+      // to it, and that slide shows through the page fade (Work in a case study's bar goes to #projects)
+      // and it stays pinned there while the images above it load and move it, until the reader scrolls
+      var m = parseFloat(getComputedStyle(t).scrollMarginTop) || 0, root = document.documentElement, t0 = performance.now(), quit = false;
+      var pin = function () { var y = Math.max(0, docTop(t) - m); if (Math.abs(scrollY - y) > 1) scrollTo({ top: y, behavior: 'instant' }); };
+      var stopPin = function () { quit = true; root.style.scrollBehavior = ''; };
+      root.style.scrollBehavior = 'auto'; pin();
+      ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (k) { addEventListener(k, stopPin, { once: true, passive: true }); });
+      (function loop() { if (quit) return; if (performance.now() - t0 > 2500) return stopPin(); pin(); requestAnimationFrame(loop); })();
+      base = t.getBoundingClientRect().top - m;
+    }
     prune(base);
   });
 
-  /* ← Work returns the reader to the spot on Work they left from (the Threadit card, or the Studio band), not the top of
+  /* ← Work (and a case study's X) returns the reader to the spot on Work they left from (the Threadit card, or the Studio band), not the top of
      the list. Work remembers its scroll when a case study or Studio is opened; ← Work then goes to Work without the
      #projects jump and Work scrolls itself back. sessionStorage, not history, so it also works in the preview. */
   var KY = 'jm-work-y', KB = 'jm-work-back', KA = 'jm-work-at';
@@ -57,7 +79,7 @@
       ss(KA, JSON.stringify({ h: a.getAttribute('href'), t: Math.round(docTop(card) - scrollY) }));
       return;
     }
-    if ((a.classList.contains('case-back') || a.classList.contains('st-back')) && ss(KY) != null) { ss(KB, '1'); a.href = a.href.split('#')[0]; }
+    if ((a.classList.contains('case-back') || a.classList.contains('cs-x') || a.classList.contains('st-back')) && ss(KY) != null) { ss(KB, '1'); a.href = a.href.split('#')[0]; }
   }, true);
   var backY = null;
   if (ss(KB)) { ss(KB, null); backY = +ss(KY) || 0; try { history.scrollRestoration = 'manual'; } catch (x) {} }

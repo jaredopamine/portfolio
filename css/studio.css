@@ -1018,3 +1018,23 @@ main.about:has(.bio-wrap) {
 
 /* The Studio band's dots are drawn by js/cardfx.js; its work sits above them */
 .mw[href] .mw-art { z-index: 1; }
+
+/* Work page case study cards: no darkening spotlight under the pointer; the pixels and the lift stay */
+#projects .work-card .cfx-spot { display: none; }
+
+/* a case study's banner gets the Work cards' hover pixels (drawn by js/cardfx.js) */
+.case-hero .cfx-grid { background: none; opacity: 0; -webkit-mask: none; mask: none; transition: opacity .45s ease; }
+.case-hero.cfx-on .cfx-grid { opacity: 1; }
+.case-hero .cfx-dots { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* going into a case study the nav eases out as the case study's pill bar eases in, and the reverse coming back
+   (js/vt.js names both; ":only-child" is the case where the other page doesn't have that bar) */
+::view-transition-group(site-pill), ::view-transition-group(site-x) { z-index: 101; animation: none; }
+::view-transition-old(site-pill), ::view-transition-old(site-x) { animation: jmBarOut .24s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(site-pill), ::view-transition-new(site-x) { animation: jmPillIn .5s cubic-bezier(.22, 1, .36, 1) .12s both; }
+::view-transition-old(site-nav):only-child { animation: jmBarOut .24s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(site-nav):only-child { animation: jmNavIn .5s cubic-bezier(.22, 1, .36, 1) .12s both; }
+@keyframes jmBarOut { from { opacity: 1; } to { opacity: 0; transform: translateY(-10px); } }
+@keyframes jmPillIn { from { opacity: 0; transform: translateY(-14px) scale(.96); } }
+@keyframes jmNavIn { from { opacity: 0; transform: translateY(-12px); } }
+

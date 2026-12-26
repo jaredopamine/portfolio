@@ -13,8 +13,8 @@
   <script>(function(){try{history.scrollRestoration='manual'}catch(e){}if(location.hash)return;var m=false;['wheel','touchstart','keydown','mousedown','pointerdown'].forEach(function(e){addEventListener(e,function(){m=true},{passive:true})});var de=document.documentElement;de.style.scrollBehavior='auto';setTimeout(function(){de.style.scrollBehavior=''},1800);function top(){if(!m&&(window.scrollY||de.scrollTop)){try{scrollTo({top:0,left:0,behavior:'instant'})}catch(e){scrollTo(0,0)}}}top();addEventListener('DOMContentLoaded',top);addEventListener('load',function(){top();var n=0;(function t(){top();if(++n<30)setTimeout(t,50)})()});addEventListener('pageshow',function(e){if(e.persisted){m=false;top()}})})()</script>
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
   <link rel="stylesheet" href="../css/theme-toggle.css?v=25">
-<link rel="stylesheet" href="../css/studio.css?v=29">
-<link rel="stylesheet" href="../css/editions.css?v=12"><link rel="preload" as="image" href="../assets/img/tri-hero-1280.webp" media="(max-width:700px)"><link rel="preload" as="image" href="../assets/img/tri-hero.webp" media="(min-width:701px)"><link rel="stylesheet" href="../css/details.css?v=40"><script src="../js/vt.js?v=9"></script><script defer src="../js/details.js?v=14"></script><link rel="stylesheet" href="../identity.css?v=16"><style>img.summary-head,img.tcs-ask-av{filter:brightness(0);background:transparent;object-fit:contain;flex:none}html.jm-dark img.summary-head,html.jm-dark img.tcs-ask-av{filter:brightness(0) invert(1)}</style><style>
+<link rel="stylesheet" href="../css/studio.css?v=35">
+<link rel="stylesheet" href="../css/editions.css?v=12"><link rel="preload" as="image" href="../assets/img/tri-hero-1280.webp" media="(max-width:700px)"><link rel="preload" as="image" href="../assets/img/tri-hero.webp" media="(min-width:701px)"><link rel="stylesheet" href="../css/details.css?v=40"><link rel="stylesheet" href="../css/cs-bar.css?v=12"><script src="../js/vt.js?v=17"></script><script defer src="../js/details.js?v=14"></script><link rel="stylesheet" href="../identity.css?v=16"><style>img.summary-head,img.tcs-ask-av{filter:brightness(0);background:transparent;object-fit:contain;flex:none}html.jm-dark img.summary-head,html.jm-dark img.tcs-ask-av{filter:brightness(0) invert(1)}</style><style>
 
 /* Mirror just the Vector Artist, independently of the unboxing transforms. */
 img.jm-figure[src*="vector-artist.webp"]{scale:-1 1}
@@ -56,9 +56,19 @@ html body .tcs-ask-chips button::before{
 
   <section class="work-card pc case-hero pc-tri" style="view-transition-name:vt-triceratops" aria-label="Triceratops"><div class="pc-text"><a class="case-back" href="../index.html#projects"><span aria-hidden="true"><span class="jm-arrow jm-left" aria-hidden="true"></span></span> Work</a><div class="pc-brand" style="view-transition-name:vt-triceratops-brand"><img src="../assets/img/logo-triceratops.webp" alt="" width="28" height="28">Triceratops</div><h1 class="pc-title" style="view-transition-name:vt-triceratops-title">Club Onboarding Website</h1><p class="pc-desc">The club’s first website, built from 15 interviews to explain the rules, show it’s low-pressure, and hand newcomers to Discord.</p></div><div class="work-cover pc-media" style="view-transition-name:vt-triceratops-media"><div class="work-still has-pv" role="img" aria-label="The Triceratops website on desktop: the Getting Started and DinoDex pages behind, the home page in front"><div class="pv-stage pv-tri"><span class="pv" style="--i:0;left:2%;top:4.352%;width:47.222%"><img src="../assets/img/tri-pv-gs.webp" alt="" width="1000" height="625" decoding="async"></span><span class="pv" style="--i:1;left:50%;top:4.352%;width:47.222%"><img src="../assets/img/tri-pv-dd.webp" alt="" width="1000" height="625" decoding="async"></span><span class="pv pv-home" style="--i:2;left:23.333%;top:39.96%;width:53.333%"><img src="../assets/img/tri-pv-home.webp" alt="" width="1150" height="719" decoding="async"></span></div></div></div></section>
   <div class="tcs" id="tcs">
+    <!-- on case studies the site nav becomes this pill bar at the top (css/cs-bar.css) -->
+    <nav class="cs-bar" aria-label="Site">
+      <ul>
+        <li><a class="cs-work" href="../index.html#projects">Work</a></li>
+        <li><a href="../collection.html">Collection</a></li>
+        <li><a href="../doodle-board.html">Doodle Board</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <!-- closes the case study and goes back to the spot on Work it was opened from (js/vt.js) -->
+    <nav class="cs-close" aria-label="Case study"><a class="cs-x" href="../index.html#projects" aria-label="Close case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a></nav>
     <aside class="tcs-side" aria-label="Case study">
       <div class="tcs-side-in">
-        <a class="tcs-back" href="../index.html#projects"><span aria-hidden="true"><span class="jm-arrow jm-left" aria-hidden="true"></span></span> Back</a>
         <div class="tcs-mode" role="radiogroup" aria-label="Reading mode">
           <button type="button" role="radio" aria-checked="true" data-mode="full">Full</button>
           <button type="button" role="radio" aria-checked="false" data-mode="tldr">TL;DR</button>
@@ -343,7 +353,7 @@ html body .tcs-ask-chips button::before{
           </nav>
         </div>
       </div>
-      <div class="ft-base"><span>© <span data-ft-year>2026</span> Jared Martinez <span class="ft-sep" aria-hidden="true">·</span> <span class="ft-place">Bay Area, California</span></span><span class="ft-upd">Last Updated <time datetime="2026-12-25">Dec 25, 2026</time></span></div>
+      <div class="ft-base"><span>© <span data-ft-year>2026</span> Jared Martinez <span class="ft-sep" aria-hidden="true">·</span> <span class="ft-place">Bay Area, California</span></span><span class="ft-upd">Last Updated <time datetime="2026-12-26">Dec 26, 2026</time></span></div>
     </div>
   </footer>
 
@@ -362,6 +372,6 @@ html body .tcs-ask-chips button::before{
 <script src="../js/dot.js?v=38"></script>
 <script src="../js/perf.js"></script>
 <script src="../js/tcs-tri.js"></script>
-<script src="../js/tcs.js"></script>
+<script src="../js/tcs.js?v=2"></script><script src="../js/cardfx.js?v=35"></script>
 <script src="../js/editions.js?v=34"></script></body>
 </html>

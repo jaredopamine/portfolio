@@ -328,7 +328,7 @@ a.x-row:hover .x-go{opacity:1;transform:none}
 /* phones: the portrait sits on top, so the warm glow sits behind it (as on desktop) rather than off to the right behind the text */
 @media (max-width:900px){html .about .x-hero:has(.bio-wrap):before{background:radial-gradient(ellipse 62% 24% at 50% 35%,#bf845240,transparent)}}
 /* presenting in the Design file: the site nav pill steps aside so it doesn't sit on the slide arrows */
-html:has(.fc.is-present) .np-dock{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility 0s .2s}
+html:has(.fc.is-present) .np-bar{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility 0s .2s}
 /* phones: the Dance playlists run to the screen's edges, a little tighter, so the last one peeks in under a fade
    instead of sitting fully hidden past the edge (KCON LA was invisible until you happened to swipe) */
 @media (max-width:760px){
