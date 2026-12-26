@@ -15,7 +15,7 @@
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
   <link rel="stylesheet" href="../css/theme-toggle.css?v=25">
 <link rel="stylesheet" href="../css/studio.css?v=36">
-<link rel="stylesheet" href="../css/editions.css?v=12"><link rel="stylesheet" href="../css/details.css?v=40"><link rel="stylesheet" href="../css/cs-bar.css?v=14"><script src="../js/vt.js?v=17"></script><script defer src="../js/details.js?v=14"></script><link rel="stylesheet" href="../identity.css?v=16"><style>img.summary-head,img.tcs-ask-av{filter:brightness(0);background:transparent;object-fit:contain;flex:none}html.jm-dark img.summary-head,html.jm-dark img.tcs-ask-av{filter:brightness(0) invert(1)}</style><style>
+<link rel="stylesheet" href="../css/editions.css?v=12"><link rel="stylesheet" href="../css/details.css?v=40"><link rel="stylesheet" href="../css/cs-bar.css?v=15"><script src="../js/vt.js?v=18"></script><script defer src="../js/details.js?v=14"></script><link rel="stylesheet" href="../identity.css?v=16"><style>img.summary-head,img.tcs-ask-av{filter:brightness(0);background:transparent;object-fit:contain;flex:none}html.jm-dark img.summary-head,html.jm-dark img.tcs-ask-av{filter:brightness(0) invert(1)}</style><style>
 
 /* Mirror just the Vector Artist, independently of the unboxing transforms. */
 img.jm-figure[src*="vector-artist.webp"]{scale:-1 1}
@@ -58,17 +58,20 @@ html body .tcs-ask-chips button::before{
 
   <section class="work-card pc case-hero pc-lc" style="view-transition-name:vt-linguistics" aria-label="Linguistics Club"><div class="pc-text"><a class="case-back" href="../index.html#projects"><span aria-hidden="true"><span class="jm-arrow jm-left" aria-hidden="true"></span></span> Work</a><div class="pc-brand" style="view-transition-name:vt-linguistics-brand"><img src="../assets/img/logo-linguistics.webp" alt="" width="28" height="28">Linguistics Club</div><h1 class="pc-title" style="view-transition-name:vt-linguistics-title">Club Website &amp; Visual Identity</h1><p class="pc-desc">A first website and brand for a new club. I led its creative direction, building the look around its mascot, the Wug, so it feels like a student club and not a department.</p></div><div class="work-cover pc-media" style="view-transition-name:vt-linguistics-media"><div class="work-still has-pv" role="img" aria-label="The Linguistics Club site: the home page and the About Us page on desktop"><div class="pv-stage pv-lc"><span class="pv" style="--i:0;left:6.9%;top:3.8%;width:56%"><img src="../assets/img/lc-pv-home.webp" alt="" width="1000" height="625" loading="lazy"></span><span class="pv" style="--i:1;left:37.1%;top:34%;width:56%"><img src="../assets/img/lc-pv-about.webp" alt="" width="1000" height="625" loading="lazy"></span></div></div></div></section>
   <div class="tcs is-lc" id="tcs">
-    <!-- on case studies the site nav becomes this pill bar at the top (css/cs-bar.css) -->
-    <nav class="cs-bar" aria-label="Site">
-      <ul>
-        <li><a class="cs-work" href="../index.html#projects">Work</a></li>
-        <li><a href="../collection.html">Collection</a></li>
-        <li><a href="../doodle-board.html">Doodle Board</a></li>
-        <li><a href="../about.html">About</a></li>
-      </ul>
-    </nav>
-    <!-- closes the case study and goes back to the spot on Work it was opened from (js/vt.js) -->
-    <nav class="cs-close" aria-label="Case study"><a class="cs-x" href="../index.html#projects" aria-label="Close case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a></nav>
+    <!-- the bar and X share one box, so a page change moves them as one layer (js/vt.js) -->
+    <div class="cs-top">
+      <!-- on case studies the site nav becomes this pill bar at the top (css/cs-bar.css) -->
+      <nav class="cs-bar" aria-label="Site">
+        <ul>
+          <li><a class="cs-work" href="../index.html#projects">Work</a></li>
+          <li><a href="../collection.html">Collection</a></li>
+          <li><a href="../doodle-board.html">Doodle Board</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+      <!-- closes the case study and goes back to the spot on Work it was opened from (js/vt.js) -->
+      <nav class="cs-close" aria-label="Case study"><a class="cs-x" href="../index.html#projects" aria-label="Close case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a></nav>
+    </div>
     <aside class="tcs-side" aria-label="Case study">
       <div class="tcs-side-in">
         <div class="tcs-mode" role="radiogroup" aria-label="Reading mode">

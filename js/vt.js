@@ -22,10 +22,13 @@
     n.style.viewTransitionName = 'site-nav';
     /* case studies hide the nav and show the pill bar (css/cs-bar.css): it's its own layer too, so going in and out
        of a case study, the nav eases out as the pill eases in (and back), instead of one popping over the other */
-    var pill = document.querySelector('.cs-bar'), cx = document.querySelector('.cs-x');   // .is-vt: solid, no frosted blur (a named layer's blur shows even while it's invisible)
-    if (pill) { pill.style.viewTransitionName = 'site-pill'; pill.classList.add('is-vt'); }
-    if (cx) { cx.style.viewTransitionName = 'site-x'; cx.classList.add('is-vt'); }   // the X goes with the bar, above the moving banner
-    var off = function () { n.style.viewTransitionName = ''; if (pill) { pill.style.viewTransitionName = ''; pill.classList.remove('is-vt'); } if (cx) { cx.style.viewTransitionName = ''; cx.classList.remove('is-vt'); } };
+    // The bar and X are one layer, through the box that holds them (.cs-top), above the moving banner. Not two: a pinned bar
+    // and a pinned X as separate layers crash Safari's page (WebKit, tested): the case study reloaded, then wouldn't load.
+    var top = document.querySelector('.cs-top'), pill = document.querySelector('.cs-bar'), cx = document.querySelector('.cs-x');   // .is-vt: solid, no frosted blur (a named layer's blur shows even while it's invisible)
+    if (top) top.style.viewTransitionName = 'site-pill';
+    if (pill) pill.classList.add('is-vt');
+    if (cx) cx.classList.add('is-vt');
+    var off = function () { n.style.viewTransitionName = ''; if (top) top.style.viewTransitionName = ''; if (pill) pill.classList.remove('is-vt'); if (cx) cx.classList.remove('is-vt'); };
     vt.finished.then(off, off);
     if (vt.ready) vt.ready.catch(off);   // a phone's toolbar sliding away mid-change cancels it: the page just appears, no console error
   }
