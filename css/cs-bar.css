@@ -6,7 +6,7 @@ body.cs-page > nav.navbar{display:none}
 .cs-top{position:fixed;top:0;left:0;right:0;height:72px;z-index:60;pointer-events:none}   /* holds the bar and X: one layer in a page change */
 .cs-top>nav{pointer-events:auto}
 .cs-bar{position:fixed;top:14px;left:50%;z-index:60;transform:translateX(-50%);padding:6px;border-radius:999px;
-  background:rgba(252,248,237,.96);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);
+  background:#fcf8ed;-webkit-backdrop-filter:none;backdrop-filter:none;
   box-shadow:0 0 0 1px #e5dac6,0 14px 30px -12px rgba(43,42,36,.35)}
 .cs-bar ul{display:flex;gap:2px;margin:0;padding:0;list-style:none}
 .cs-bar a{display:flex;align-items:center;gap:7px;padding:10px 15px;border-radius:999px;color:var(--ink,#2b2a24);text-decoration:none;font:600 13.5px/1 Figtree,sans-serif;letter-spacing:-.005em;white-space:nowrap;transition:background .2s}
@@ -20,7 +20,7 @@ html.jm-dark .cs-bar a:hover{background:#2c2c31}
 /* (the nav around it is fixed too, so it stays out of the case study's two-column layout) */
 .cs-close{position:fixed;top:15px;right:24px;z-index:60}
 .cs-x{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink,#2b2a24);
-  background:rgba(252,248,237,.96);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);
+  background:#fcf8ed;-webkit-backdrop-filter:none;backdrop-filter:none;
   box-shadow:0 0 0 1px #e5dac6,0 14px 30px -12px rgba(43,42,36,.35);transition:background .2s}
 .cs-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .cs-x:hover{background:#e3d6bd}   /* the bar's hover, as on every X and filter (css/np.css) */
@@ -61,7 +61,7 @@ body.cs-page .case-hero .case-back{display:none}   /* the bar's Work does this n
 }
 /* phones: the bar and X are nearly solid already, so they skip the frosted blur, which phones keep a full copy of
    the page behind for (memory an iPhone is short of) */
-@media (max-width:760px){.cs-bar,.cs-x{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(252,248,237,.98)}
+@media (max-width:760px){.cs-bar,.cs-x{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fcf8ed}
   html.jm-dark .cs-bar,html.jm-dark .cs-x{background:rgba(28,28,31,.98)}}
 @media (max-width:400px){.cs-bar a{padding:10px 8px;font-size:12.5px}}
 @media (max-width:380px){.cs-bar a{padding:10px 6px}}

@@ -2,7 +2,7 @@
    (css/cs-bar.css), at the top, lined up with the X */
 .np-bar{position:absolute;z-index:7;top:17px;left:calc(var(--np-rail) + (100% - var(--np-rail)) / 2);transform:translateX(-50%);
   --np-rail:clamp(220px,21vw,320px);padding:6px;border-radius:999px;
-  background:rgba(252,248,237,.96);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);
+  background:#fcf8ed;-webkit-backdrop-filter:none;backdrop-filter:none;
   box-shadow:0 0 0 1px #e5dac6,0 14px 30px -12px rgba(43,42,36,.35)}
 .np-bar ul{display:flex;gap:2px;margin:0;padding:0;list-style:none}
 .np-bar a{display:block;padding:10px 15px;border-radius:999px;color:var(--ink);text-decoration:none;font:600 13.5px/1 Figtree,sans-serif;letter-spacing:-.005em;white-space:nowrap;transition:background .2s}
@@ -27,7 +27,7 @@ html.jm-dark .np-bar a:hover{background:#2c2c31}
    the bar's frosted surface; hover is the bar's beige; a selected filter takes the X button's raised look,
    with its own color. */
 .cmo .cmo-x,.zv .cmo-x,.st .zv .zv-rail .zf-top.sv-filters{
-  background:rgba(252,248,237,.96);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);
+  background:#fcf8ed;-webkit-backdrop-filter:none;backdrop-filter:none;
   box-shadow:0 0 0 1px #e5dac6,0 14px 30px -12px rgba(43,42,36,.35)}
 .cmo .cmo-x,.zv .cmo-x{color:var(--ink);transform:none;transition:background .2s}
 .cmo .cmo-x:hover,.zv .cmo-x:hover{background:#e3d6bd;color:var(--ink);transform:none}
@@ -70,7 +70,7 @@ html.jm-dark .st .zv .zv-rail .zf-top.sv-filters button[aria-pressed="true"] .f-
 /* phones: no frosted blur on the bar, X and filters (they're nearly solid); phones keep a copy of the page behind every
    blur, memory an iPhone is short of */
 @media (max-width:760px){
-  .np-bar,.cmo .cmo-x,.zv .cmo-x,.st .zv .zv-rail .zf-top.sv-filters{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(252,248,237,.98)}
+  .np-bar,.cmo .cmo-x,.zv .cmo-x,.st .zv .zv-rail .zf-top.sv-filters{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fcf8ed}
   html.jm-dark .np-bar,html.jm-dark .cmo .cmo-x,html.jm-dark .zv .cmo-x,html.jm-dark .st .zv .zv-rail .zf-top.sv-filters{background:rgba(28,28,31,.98)}}
 @media (max-width:400px){.np-bar a{padding:10px 8px;font-size:12.5px}}
 @media (max-width:380px){.np-bar a{padding:10px 6px}}

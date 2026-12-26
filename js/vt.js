@@ -36,6 +36,7 @@
   // other scripts can wait for the page's opening morph to finish before doing heavy work (js/cardfx.js)
   var revealDone; window.jmRevealed = new Promise(function (r) { revealDone = r; });
   addEventListener('pagereveal', function (e) {
+    window.jmVTIn = !!e.viewTransition;
     if (e.viewTransition) e.viewTransition.finished.then(revealDone, revealDone); else revealDone();
     navLayer(e.viewTransition);
     // scrolling while the new page is still morphing in fights the frozen snapshot (on iPhones the page can snap back

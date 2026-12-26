@@ -207,12 +207,14 @@ document.addEventListener("DOMContentLoaded", () => {
  const targets = document.querySelectorAll(".navbar .nav-logo,.navbar .nav-links,.navbar .wt-btn,#projects .pc,.x-head:not(.reveal),.sk-intro h1,.sk-intro p,#sketch header,#sketch section,#sketch footer,.shelf-head>img,.shelf-head small,.shelf-head h1,.shelf-head p,#collection .jm-shelf,.case-hero .pc-text,.case-hero .pc-media,.tcs-side-in,.tcs-hero,.tcs-row:not(.reveal),.edition-end,.tcs-more,.ft-base");
  // the nav only eases in on the first page of a visit: moving between pages it stays put instead of blinking out and back
  let navSeen=false;try{navSeen=!!sessionStorage.getItem("jm-nav-seen");sessionStorage.setItem("jm-nav-seen","1")}catch(e){}
+ // a page change that animated in (js/vt.js sets jmVTIn) already brought in what's on screen, so fading it in again would blink it
+ let first=true;
  const entrance=new IntersectionObserver(entries=>{
-  let i=0;
+  let i=0;const skip=first&&window.jmVTIn;first=false;
   for(const {target,isIntersecting} of entries){
    if(!isIntersecting)continue;
    entrance.unobserve(target);
-   if(target.matches('.reveal')||target.contains(document.activeElement))continue;
+   if(skip||target.matches('.reveal')||target.contains(document.activeElement))continue;
    target.animate([{opacity:0,translate:"0 12px"},{opacity:1,translate:"0 0"}],
     {duration:460,delay:Math.min(i++,5)*56,easing:"cubic-bezier(.19,.8,.3,1)",fill:"backwards"});
   }

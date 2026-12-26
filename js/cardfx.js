@@ -2,11 +2,11 @@
   const grid = document.querySelector(".work-grid.pcs");
   const hero = document.querySelector(".case-hero");   // a case study's banner gets the same dot field (and nothing else)
   if (!grid && !hero) return;
-  /* each card's dot field, on one canvas: pixels on an even grid (5.5px, 18px apart), some bright, some faint and many missing,
+  /* each card's dot field, on one canvas: pixels on an even grid (8.5px, 26px apart), some bright, some faint and many missing,
      in loose clusters and in the card's own colours. The pointer carries a soft spotlight: dots ease up as it nears them
      and ease back down once it moves on, brighter the closer it is. Dots already showing brighten a lot; missing ones
      only come up faintly. */
-  const CELL = 18, DOT = 5.5, R = 160;   // earlier tries: 3px / 12px, 4px / 15px, 4.5px / 16px, 5px / 17px and 5px / 18px
+  const CELL = 26, DOT = 8.5, R = 160;   // earlier tries: 3px / 12px, 4px / 15px, 4.5px / 16px, 5px / 17px, 5px / 18px, 5.5px / 18px and 7px / 22px
   const MAX = 0.6;                      // no dot goes past the 60% the old even grid used, so dark colours never read as black
   const EASE_IN = 180, EASE_OUT = 260;  // ms; each dot moves about 90% of the way in 2.3x this
   // the Studio band: dim behind the heading and button, easing back to full strength 70px past them
