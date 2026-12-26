@@ -375,3 +375,9 @@ html:has(.fc.is-present) .np-dock{opacity:0;visibility:hidden;pointer-events:non
 .bio-flip .bio-photo{background:#e9dccb;transition:visibility 0s .32s}
 .bio-flip[aria-pressed="true"] .bio-photo{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.bio-flip .bio-toy,.bio-flip .bio-photo{transition:none}}
+
+/* About hero: fade the title and intro in from the first paint, not after the page's scripts load
+   (on slow phones main.js arrives seconds later, and the text sat invisible until then) */
+@keyframes xHeroIn{from{opacity:0;transform:translateY(18px)}}
+.x-hero .reveal{opacity:1;transform:none;transition:none;animation:xHeroIn .7s var(--ease) var(--d,0s) both}
+@media (prefers-reduced-motion:reduce){.x-hero .reveal{animation:none}}

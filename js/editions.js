@@ -151,8 +151,9 @@
     }
     const order = [0, 1, 4, 5, 3, 2]; // shelf order: Triceratops, Threadit, Wug / Studio, Jared, HackDavis
     const firstRow = shelf.querySelector(".jm-shelf");
-    const secondRow = firstRow.cloneNode(false);
-    firstRow.after(secondRow);
+    // the default shelf ships in the HTML (so the footer doesn't jump); reuse its second row
+    const secondRow = shelf.querySelectorAll(".jm-shelf")[1] || firstRow.cloneNode(false);
+    if (!secondRow.isConnected) firstRow.after(secondRow);
     function update() {
       const slots = order
         .map((i, n) => {
