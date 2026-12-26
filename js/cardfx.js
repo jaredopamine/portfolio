@@ -312,7 +312,9 @@
       hero.addEventListener("pointercancel", () => field.out());
     }
   };
-  if (hero) {
+  // only with a mouse: the banner's dots are lit by the pointer, phones had none before, and on iPhones the extra canvas,
+  // built as the case study opens, came with Safari running out of memory on that page
+  if (hero && matchMedia("(hover: hover) and (pointer: fine)").matches) {
     let started = false;
     const go = () => { if (!started) { started = true; heroDots(); } };
     const later = () => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 400 }) : setTimeout(go, 60));

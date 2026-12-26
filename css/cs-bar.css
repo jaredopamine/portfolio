@@ -1,7 +1,7 @@
 /* Case studies (a test): the site nav becomes a pill bar at the top, styled like the Off The Clock / Studio dock
    (css/np.css), and the banner grows up into the space the nav took. Loaded only on the three case study pages. */
 
-body:has(.cs-bar) > nav.navbar{display:none}
+body.cs-page > nav.navbar{display:none}
 
 .cs-bar{position:fixed;top:14px;left:50%;z-index:60;transform:translateX(-50%);padding:6px;border-radius:999px;
   background:rgba(252,248,237,.96);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);
@@ -26,13 +26,13 @@ html.jm-dark .cs-bar a:hover{background:#2c2c31}
 html.jm-dark .cs-x{background:rgba(28,28,31,.92);color:#f2efe6;box-shadow:0 0 0 1px #333,0 14px 30px -12px #000}
 html.jm-dark .cs-x:hover{background:#2c2c31}
 /* over Threadit's dark banner the beige hover glares, so it's dimmed there */
-body:has(.case-hero.pc-th) .cs-x:hover{background:#cbbd9f}
+body.cs-th .cs-x:hover{background:#cbbd9f}
 
 /* the banner starts at the top of the screen, taller by the nav's height, so nothing in it moves up */
-body:has(.cs-bar) .case-hero{margin-top:0;min-height:calc(min(76vh,640px) + 105px)}
-body:has(.cs-bar) .case-hero .case-back{display:none}   /* the bar's Work does this now */
+body.cs-page .case-hero{margin-top:0;min-height:calc(min(76vh,640px) + 105px)}
+body.cs-page .case-hero .case-back{display:none}   /* the bar's Work does this now */
 @media (min-width:901px){
-  body:has(.cs-bar) .case-hero .pc-text{padding-top:80px;padding-bottom:80px}   /* the bar floats, so the text is centered in the whole banner */
+  body.cs-page .case-hero .pc-text{padding-top:80px;padding-bottom:80px}   /* the bar floats, so the text is centered in the whole banner */
 }
 
 /* the side rail starts under the bar */
@@ -40,12 +40,12 @@ body:has(.cs-bar) .case-hero .case-back{display:none}   /* the bar's Work does t
 
 /* tablets and phones: the sticky Full / TL;DR + AI Summarize strip sits just under the bar */
 @media (max-width:1099px){
-  body:has(.cs-bar) .tcs .tcs-side{top:70px}
-  body:has(.cs-bar) .tcs-mode{margin-left:0}
+  body.cs-page .tcs .tcs-side{top:70px}
+  body.cs-page .tcs-mode{margin-left:0}
 }
 @media (max-width:900px){
-  body:has(.cs-bar) .case-hero{min-height:0}
-  body:has(.cs-bar) .case-hero>:first-child:not(.cfx),body:has(.cs-bar) .case-hero>.cfx+*{padding-top:80px}
+  body.cs-page .case-hero{min-height:0}
+  body.cs-page .case-hero>:first-child:not(.cfx),body.cs-page .case-hero>.cfx+*{padding-top:80px}
 }
 @media (max-width:600px){
   .cs-bar{top:10px;padding:5px}   /* stays centered, with the X at the right */
@@ -53,7 +53,8 @@ body:has(.cs-bar) .case-hero .case-back{display:none}   /* the bar's Work does t
   .cs-bar a{padding:10px 9px;font-size:13px;gap:5px}
   .cs-close{top:11px;right:8px}
   .cs-x{width:41px;height:41px}
-  body:has(.cs-bar) .tcs .tcs-side{top:62px}
+  body.cs-page .tcs .tcs-side{top:62px}
+  body.cs-page::before{height:62px}
 }
 /* phones: the bar and X are nearly solid already, so they skip the frosted blur, which phones keep a full copy of
    the page behind for (memory an iPhone is short of) */
@@ -67,9 +68,15 @@ body:has(.cs-bar) .case-hero .case-back{display:none}   /* the bar's Work does t
 
 /* once the strip is stuck under the bar, its glass reaches up behind the bar, so the page doesn't show through around the pill */
 @media (max-width:1099px){
-  /* the strip's own blur only while it shows: a blur layer costs memory even while it's invisible */
-  body:has(.cs-bar) .tcs-side::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:72px;background:inherit;opacity:0;pointer-events:none}
-  body:has(.cs-bar) .tcs-side.is-stuck::before{opacity:1;-webkit-backdrop-filter:inherit;backdrop-filter:inherit}
+  /* solid, not frosted: content showed through the see-through strip and around the floating bar, and every blur layer
+     costs a phone memory. The strip and the space above it are the page's own paper colour, and once the page is
+     scrolled a band of it sits behind the bar (body.cs-scrolled, js/tcs.js), so nothing passes under the bar. */
+  body.cs-page .tcs .tcs-side{background:var(--bg,#fcf8ed);-webkit-backdrop-filter:none;backdrop-filter:none}
+  body.cs-page .tcs-side::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:72px;background:inherit;opacity:0;pointer-events:none}
+  body.cs-page .tcs-side.is-stuck::before{opacity:1}
+  body.cs-page::before{content:"";position:fixed;top:0;left:0;right:0;height:70px;z-index:59;background:var(--bg,#fcf8ed);box-shadow:0 1px 0 rgba(43,42,36,.08);opacity:0;pointer-events:none;transition:opacity .2s}
+  html.jm-dark body.cs-page::before{box-shadow:0 1px 0 rgba(255,255,255,.06)}
+  body.cs-page.cs-scrolled::before{opacity:1}
 }
 
 /* the glow behind the Threadit phones: the phones' frame is drawn on its own layer, so the glow's "screen" blending
@@ -79,7 +86,7 @@ body:has(.cs-bar) .case-hero .case-back{display:none}   /* the bar's Work does t
 /* the column's edge fade moves from the whole column (where it hazed the left phone) to the glow alone: it fades in over
    the column's first 14%, as before. The glow is wider than the column and centered on it, so the column's left edge sits
    at 50% - 50cqw inside the glow (cqw: the column's width). On phones the column sits under the text, so it fades from the top. */
-.case-hero .work-cover.pc-media:has(.pv-th){-webkit-mask-image:none;mask-image:none}
+.case-hero.pc-th .work-cover.pc-media{-webkit-mask-image:none;mask-image:none}
 .case-hero .pv-th .pv-bg{-webkit-mask-image:linear-gradient(90deg,transparent calc(50% - 50cqw),#000 calc(50% - 36cqw));mask-image:linear-gradient(90deg,transparent calc(50% - 50cqw),#000 calc(50% - 36cqw))}
 @media (max-width:900px){.case-hero .pv-th .pv-bg{-webkit-mask-image:linear-gradient(180deg,transparent,#000 24%);mask-image:linear-gradient(180deg,transparent,#000 24%)}}
 

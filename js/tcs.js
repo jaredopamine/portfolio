@@ -22,7 +22,8 @@
   /* tablets and phones (css/cs-bar.css): mark the Full / TL;DR strip once it's stuck under the top bar */
   var side = root.querySelector('.tcs-side');
   if (side && root.querySelector('.cs-bar')) {
-    var stuckRaf = 0, stuck = function () { stuckRaf = 0; side.classList.toggle('is-stuck', side.getBoundingClientRect().top <= (parseFloat(getComputedStyle(side).top) || 0) + 1); };
+    // and once the page has scrolled at all, a solid band sits behind the floating bar so nothing passes under it
+    var stuckRaf = 0, stuck = function () { stuckRaf = 0; side.classList.toggle('is-stuck', side.getBoundingClientRect().top <= (parseFloat(getComputedStyle(side).top) || 0) + 1); document.body.classList.toggle('cs-scrolled', scrollY > 2); };
     addEventListener('scroll', function () { if (!stuckRaf) stuckRaf = requestAnimationFrame(stuck); }, { passive: true });
     addEventListener('resize', stuck); stuck();
   }
