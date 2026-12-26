@@ -187,3 +187,7 @@ html.jm-dark #cm-blind #what .bt-i{background:#4a3a2b;color:#f3dfc2}
 @media(min-width:561px){body:has(#mini-guide) .footer .ft-inner{padding-bottom:calc(88px + env(safe-area-inset-bottom))}}
 /* phones get a lighter Triceratops hero (the full one is 1800px wide) */
 @media(max-width:700px){.case-hero .work-still[style*="tri-hero.webp"]{background-image:url(../assets/img/tri-hero-1280.webp)!important}}
+
+/* phones: the role always starts its own line, so typing it out and deleting it never moves the line between one row and two */
+.hero-sub .rf-br{display:none}
+@media (max-width:599px){.hero-sub .rf-br{display:inline}}
