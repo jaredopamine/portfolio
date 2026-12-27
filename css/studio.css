@@ -76,7 +76,7 @@ html:not(.jm-dark) .edition-bar h2 {
 html[data-style="paper"] .edition-bar h2 {
   font: italic 400 clamp(36px, 4vw, 55px) Fraunces;
 }
-/* bold text in the Work cards, the case study banners and About's section headers: one step heavier than the 700 used everywhere else */
+/* bold text in the Work cards and the case study banners: one step heavier than the 700 used everywhere else */
 @font-face {
   font-family: "Figtree";
   src: url(../assets/fonts/figtree-latin-800-normal.woff2) format("woff2");
@@ -86,12 +86,13 @@ html[data-style="paper"] .edition-bar h2 {
 }
 html[data-style="paper"] #projects .pcs :is(.pc-brand, .pc-title, .pc-stats b),
 html[data-style="paper"] .case-hero :is(.pc-brand, .pc-title),
-html[data-style="paper"] .mw .mw-title,
-html[data-style="paper"] .about .x-h2 {
+html[data-style="paper"] .mw .mw-title {
   font-weight: 800;
 }
+/* About's section headers sit one step lighter */
 html[data-style="paper"] .about .x-h2 {
-  letter-spacing: -.038em;
+  font-weight: 700;
+  letter-spacing: -.034em;
 }
 /* a touch tighter, so every title keeps the line breaks it had at 700 */
 html[data-style="paper"] #projects .pcs .pc-title {
