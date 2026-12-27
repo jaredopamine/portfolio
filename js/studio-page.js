@@ -42,13 +42,18 @@
   /* Fitted Rows: pack frames into rows that share one height and fill the width */
   function fit() {
     var W = grid.clientWidth, gap = innerWidth <= 700 ? 12 : 22, Hmax = innerWidth <= 700 ? 250 : 440;
-    var shown = lis.filter(function (li) { return !li.hidden; }), row = [], sum = 0;
+    var shown = lis.filter(function (li) { return !li.hidden; }), rows = [], row = [], sum = 0;
     function lay(r, h) { r.forEach(function (li) { var a = +li.style.getPropertyValue('--ar'); li.style.width = Math.floor(a * h) + 'px'; li.style.setProperty('--h', Math.floor(h) + 'px'); }); }
     shown.forEach(function (li, k) {
       row.push(li); sum += +li.style.getPropertyValue('--ar');
-      var h = (W - gap * (row.length - 1)) / sum;
-      if (h <= Hmax) { lay(row, h); row = []; sum = 0; }
-      else if (k === shown.length - 1) lay(row, Hmax);
+      if ((W - gap * (row.length - 1)) / sum <= Hmax || k === shown.length - 1) { rows.push(row); row = []; sum = 0; }
+    });
+    // never leave one piece alone on the last row: it borrows a neighbour, and the row above may grow a bit to stay full
+    var end = rows[rows.length - 1], up = rows[rows.length - 2];
+    if (up && end.length === 1 && up.length > 2) end.unshift(up.pop()); else up = null;
+    rows.forEach(function (r) {
+      var s = r.reduce(function (t, li) { return t + +li.style.getPropertyValue('--ar'); }, 0);
+      lay(r, Math.min((W - gap * (r.length - 1)) / s, r === up ? Hmax * 1.25 : Hmax));
     });
   }
   var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(fit, 80); });

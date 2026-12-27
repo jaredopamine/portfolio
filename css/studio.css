@@ -76,11 +76,54 @@ html:not(.jm-dark) .edition-bar h2 {
 html[data-style="paper"] .edition-bar h2 {
   font: italic 400 clamp(36px, 4vw, 55px) Fraunces;
 }
+/* bold text in the Work cards, the case study banners and About's section headers: one step heavier than the 700 used everywhere else */
+@font-face {
+  font-family: "Figtree";
+  src: url(../assets/fonts/figtree-latin-800-normal.woff2) format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+html[data-style="paper"] #projects .pcs :is(.pc-brand, .pc-title, .pc-stats b),
+html[data-style="paper"] .case-hero :is(.pc-brand, .pc-title),
+html[data-style="paper"] .mw .mw-title,
+html[data-style="paper"] .about .x-h2 {
+  font-weight: 800;
+}
+html[data-style="paper"] .about .x-h2 {
+  letter-spacing: -.038em;
+}
+/* a touch tighter, so every title keeps the line breaks it had at 700 */
+html[data-style="paper"] #projects .pcs .pc-title {
+  letter-spacing: -.038em;
+}
+html[data-style="paper"] .case-hero .pc-title {
+  letter-spacing: -.046em;
+}
+/* Studio's title matches the case study cards' titles */
+html[data-style="paper"] .mw .mw-title {
+  font-size: clamp(32px, 3.1vw, 48px);
+  letter-spacing: -.038em;
+}
+@media (max-width: 900px) {
+  html[data-style="paper"] .mw .mw-title {
+    font-size: 32px;
+  }
+}
 html[data-style="paper"] #projects .pcs .pc {
-  border-radius: 12px;
+  border-radius: 40px;
 }
 html[data-style="paper"] #projects .pcs {
-  gap: 34px;
+  gap: 26px;
+}
+/* the cards take up the space the smaller gap gave back */
+@media (min-width: 901px) {
+  html[data-style="paper"] #projects .pcs .pc:not(.pc-hd) {
+    min-height: calc(clamp(592px, 40vw, 656px) + 8px);
+  }
+  html[data-style="paper"] #projects .pcs .pc-half:not(.pc-hd) {
+    min-height: calc(clamp(640px, 46vw, 720px) + 8px);
+  }
 }
 html[data-style="paper"] #projects .pc-tri {
   --pc-bg: #e6ead8;
@@ -705,6 +748,45 @@ html[data-style="paper"] :is(#projects.work, main.about) {
 html[data-style="paper"] :is(#sketch, #collection) {
   width: calc(100% - 2 * var(--content-gutter));
   margin-inline: auto;
+}
+/* Desktop: Work, the case studies, Studio and the Doodle Board use half the side margins.
+   The nav, About and Collection (with their footers) keep the full ones, and so do phones and tablets.
+   48px is the nav's own margin, so content never sits closer to the edge than the logo above it. */
+@media (min-width: 901px) {
+  html[data-style="paper"] {
+    --wide-gutter: max(48px, max(6.25%, 50% - 560px) / 2);
+  }
+  html[data-style="paper"] #projects.work {
+    padding-inline: var(--wide-gutter);
+  }
+  html[data-style="paper"] #sketch {
+    width: calc(100% - 2 * var(--wide-gutter));
+  }
+  html[data-style="paper"] body:not(:has(main.about, #collection)) .ft-inner {
+    max-width: none;
+    padding-inline: max(48px, (max(50% - 620px, 0px) + 48px) / 2);
+  }
+  html[data-style="paper"] .st {
+    width: calc(100% - 2 * min(max(24px, 50% - 600px), max(48px, (50% - 600px) / 2)));
+  }
+  /* the case study banner's text lines up with the page under it */
+  html[data-style="paper"] .tcs {
+    --tcs-gutter: clamp(8px, 2.9vw, 42px);
+    max-width: none;
+    padding-inline: calc(max(50% - 720px, 0px) / 2 + var(--tcs-gutter));
+  }
+  html[data-style="paper"] .tcs-main {
+    max-width: none;
+  }
+  html[data-style="paper"] .case-hero .pc-text {
+    padding-left: max(13px, 2.9vw);
+  }
+}
+@media (min-width: 901px) and (max-width: 1099px) {
+  html[data-style="paper"] .tcs-side {
+    margin-inline: calc(-1 * var(--tcs-gutter));
+    padding-inline: var(--tcs-gutter);
+  }
 }
 .ft-lead {
   white-space: nowrap;

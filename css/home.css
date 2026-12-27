@@ -154,10 +154,8 @@
 @media(prefers-reduced-motion:no-preference){
  /* a faint breeze so it never sits dead still */
  .seek-paper{animation:noteBreeze 6s ease-in-out 2s infinite}
- /* on hover the bottom lifts off the wall, one corner a little more, then flutters back down */
- .seek-note:hover .seek-paper{animation:noteLift 1.4s cubic-bezier(.25,.6,.3,1)}
- .seek-note:hover::after{animation:noteShade 1.4s cubic-bezier(.25,.6,.3,1)}
- /* and once on arrival, as it lands from fading in */
+ /* when the pointer touches it (js/seek-note.js adds is-flap), and once on arrival as it lands from fading in, the bottom
+    lifts off the wall, one corner a little more, then flutters back down. The flap always plays to the end, even if the pointer moves on */
  .seek-note.is-flap .seek-paper{animation:noteLift 1.4s cubic-bezier(.25,.6,.3,1)}
  .seek-note.is-flap::after{animation:noteShade 1.4s cubic-bezier(.25,.6,.3,1)}
 }

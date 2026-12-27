@@ -53,8 +53,11 @@
     if (e.target !== wrap) return;
     wrap.removeEventListener('animationstart', land);
     setTimeout(function () { note0.classList.add('is-flap'); }, 120);
-    note0.querySelector('.seek-paper').addEventListener('animationend', function (ev) { if (ev.animationName === 'noteLift') note0.classList.remove('is-flap'); });
   });
+  note0.querySelector('.seek-paper').addEventListener('animationend', function (ev) { if (ev.animationName === 'noteLift') note0.classList.remove('is-flap'); });
+  /* a pointer just passing over it starts the flap, and the flap finishes on its own: no need to keep the mouse on it.
+     While a flap is playing, passing over again doesn't restart it */
+  note0.addEventListener('pointerenter', function () { note0.classList.add('is-flap'); });
   addEventListener('resize', place);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
   setTimeout(place, 1500);

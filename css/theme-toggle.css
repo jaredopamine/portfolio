@@ -1128,7 +1128,6 @@ section.hero .hero-sub{max-width:40em;font-size:clamp(18px,1.7vw,25px);margin-to
   .work-grid.pcs .pc:not(.pc-half){grid-column:1 / -1}
   .work-grid.pcs .pc-half{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(280px,1fr);min-height:clamp(640px,46vw,720px)}
   .work-grid.pcs .pc-half .pc-text{padding:40px 44px 8px}
-  .work-grid.pcs .pc-half .pc-title{font-size:clamp(28px,2.4vw,38px)}
   .work-grid.pcs .pc-half .pc-desc{font-size:clamp(15.5px,1.1vw,17px)}
   .work-grid.pcs .pc-half .stat-row{margin-top:0;padding-top:22px}
   .work-grid.pcs .pc-half .work-cover.pc-media{height:auto;min-height:0}

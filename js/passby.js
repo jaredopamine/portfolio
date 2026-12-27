@@ -1263,9 +1263,11 @@
   setTool('pen');
   syncUndo();
   render();
-  var sized = false;
-  function firstFit() { if (sized || !view.clientWidth) return; sized = true; startView(); }
-  if (window.ResizeObserver) new ResizeObserver(function () { if (!sized) firstFit(); else overlay(); }).observe(view);
+  var sized = false, wasW = 0;
+  function firstFit() { if (sized || !view.clientWidth) return; sized = true; wasW = view.clientWidth; startView(); }
+  // the board got wider or narrower: what was in the middle stays in the middle
+  function keepMiddle() { var w = view.clientWidth; if (w && wasW && w !== wasW) { cam.x += (w - wasW) / 2; apply(); } if (w) wasW = w; }
+  if (window.ResizeObserver) new ResizeObserver(function () { if (!sized) firstFit(); else { keepMiddle(); overlay(); } }).observe(view);
   else { firstFit(); window.addEventListener('resize', overlay); }
   firstFit();
   if (!sized) apply();
