@@ -110,7 +110,7 @@ html[data-style="paper"] .mw .mw-title {
    (the row's width, minus the gap, halved, minus the card's side padding, over the title's length in ems) */
 @media (min-width: 901px) {
   html[data-style="paper"] {
-    --card-title: min(48px, ((100vw - 16px - 2 * max(48px, max(6.25vw, 50vw - 560px) / 2) - 26px) / 2 - 72px) / 13.15);
+    --card-title: min(48px, ((100vw - 16px - 2 * max(48px, max(6.25vw, 50vw - 560px) / 2) - 20px) / 2 - 72px) / 13.15);
   }
   html[data-style="paper"] #projects .pcs .pc-title {
     font-size: var(--card-title);
@@ -125,30 +125,55 @@ html[data-style="paper"] .mw .mw-title {
     padding-right: 12px;
   }
   html[data-style="paper"] #projects .pcs .pc-desc {
-    font-size: clamp(17px, 1.28vw, 19.5px);
+    font-size: clamp(19px, calc(1.28vw + 2px), 21.5px);
   }
   html[data-style="paper"] #projects .pcs .pc-half .pc-desc {
-    font-size: clamp(16.5px, 1.18vw, 18px);
+    font-size: clamp(18.5px, calc(1.18vw + 2px), 20px);
   }
 }
 @media (max-width: 900px) {
   html[data-style="paper"] #projects .pcs .pc-desc {
-    font-size: 18px;
+    font-size: 20px;
+  }
+}
+/* the Studio band follows the cards: the same description size, a smaller gap above it, and the band taller by that much */
+html[data-style="paper"] .mw[href] {
+  margin-top: 56px;
+}
+html[data-style="paper"] .mw .mw-desc {
+  font-size: 20px;
+}
+/* no single word left alone on a description's last line */
+html[data-style="paper"] :is(#projects .pcs .pc-desc, .mw .mw-desc) {
+  text-wrap: pretty;
+}
+@media (min-width: 981px) {
+  html[data-style="paper"] .mw[href] {
+    grid-template-columns: minmax(0, 372px) minmax(0, 1fr);
+    min-height: calc(clamp(380px, 32vw, 460px) + 16px);
+  }
+  html[data-style="paper"] .mw .mw-desc {
+    font-size: clamp(19px, calc(1.28vw + 2px), 21.5px);
+  }
+}
+@media (max-width: 700px) {
+  html[data-style="paper"] .mw[href] {
+    margin-top: 38px;
   }
 }
 html[data-style="paper"] #projects .pcs .pc {
   border-radius: 40px;
 }
 html[data-style="paper"] #projects .pcs {
-  gap: 26px;
+  gap: 20px;
 }
 /* the cards take up the space the smaller gap gave back */
 @media (min-width: 901px) {
   html[data-style="paper"] #projects .pcs .pc:not(.pc-hd) {
-    min-height: calc(clamp(592px, 40vw, 656px) + 8px);
+    min-height: calc(clamp(592px, 40vw, 656px) + 14px);
   }
   html[data-style="paper"] #projects .pcs .pc-half:not(.pc-hd) {
-    min-height: calc(clamp(640px, 46vw, 720px) + 8px);
+    min-height: calc(clamp(640px, 46vw, 720px) + 14px);
   }
 }
 html[data-style="paper"] #projects .pc-tri {
