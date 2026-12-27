@@ -170,6 +170,7 @@
     if (photos.length) html += '<h5 class="ch-sh">Photos <span>' + photos.length + '</span></h5><div class="ch-photos"></div>';
     body.innerHTML = html; fallbacks(body); setupRail();
     body.classList.remove('in'); void body.offsetWidth; body.classList.add('in');
+    var pn = root.closest('.cm-panel'); if (window.jmPanelEnter && pn && !pn.hidden) jmPanelEnter(pn, 0, true);   // a new tab's videos ease in too, as Design's tabs do
     if (io) { io.disconnect(); io.observe(body.querySelector('.ch-player')); }
     if (vids[0]) feature(vids[0], false);
     photosGrid();

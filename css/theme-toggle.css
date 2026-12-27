@@ -641,6 +641,24 @@ html.jm-dark .fc-sec{box-shadow:0 0 0 calc(1px * var(--iz)) rgba(255,255,255,.06
 .fc-item{position:absolute;margin:0}
 .fc.in .fc-item{animation:fcIn .55s var(--ease) backwards;animation-delay:var(--d)}
 @keyframes fcIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+/* Dance, Blind Boxes and Pokémon Cards: the media eases in one piece after another, the way Design's does (.fc-item above).
+   js/cm.js adds .is-enter when a panel opens (js/dz.js when a Dance tab changes) and --d0 waits for the layer to show.
+   translate and scale, not transform, so the hover lifts still work; grids fill in as a diagonal wave */
+.cm-panel.is-enter :is(.ch-banner,.ch-av,.ch-hm,.ch-tabs,.ch-player,.ch-fi,.ch-sh,.dance-nav,.bb-slot,.bnd-sl){animation:otcIn .55s var(--ease) backwards;animation-delay:calc(var(--d0,0ms) + var(--k,0) * 55ms)}
+@keyframes otcIn{from{opacity:0;translate:0 14px;scale:.97}}
+/* Dance: everything top to bottom except the small videos and photos, which just appear. A tab change redraws only what's under the tabs (.ch-body), so that part counts from 0 then */
+.ch-av{--k:1}.ch-hm{--k:2}.ch-tabs{--k:3}
+.ch-body{--kb:4}.cm-panel.is-tab .ch-body{--kb:0}
+.ch-player{--k:var(--kb)}.ch-fi{--k:calc(var(--kb) + 1)}.ch-body .ch-sh,.dance-nav{--k:calc(var(--kb) + 2)}.ch-vids~.ch-sh{--k:calc(var(--kb) + 3)}
+.cm-panel.is-enter .ch-av{animation:otcIn .55s var(--ease) backwards calc(var(--d0,0ms) + var(--k,0) * 55ms),chFoil 6s linear infinite}   /* keeps the avatar ring's shimmer */
+.cm-panel.is-tab :is(.ch-banner,.ch-hm,.ch-tabs){animation:none}.cm-panel.is-tab .ch-av{animation:chFoil 6s linear infinite}   /* the parts above the tabs didn't change */
+.ch .ch-body.in{animation:none}
+.ch-photos .jt{animation:none}   /* the small photos appear as they are, with no fade (the big video and the rest still ease in) */   /* the pieces inside now ease in one by one, so the whole block no longer rises as one */
+.bb-row:nth-child(2){--r:1}.bb-row:nth-child(3){--r:2}.bb-row:nth-child(4){--r:3}.bb-row:nth-child(n+5){--r:4}
+.bb-slot:nth-child(2){--c:1}.bb-slot:nth-child(3){--c:2}.bb-slot:nth-child(4){--c:3}.bb-slot:nth-child(n+5){--c:4}
+.bnd-sl:nth-child(3n+2){--c:1}.bnd-sl:nth-child(3n){--c:2}.bnd-sl:nth-child(n+4){--r:1}.bnd-sl:nth-child(n+7){--r:2}.bnd-right{--p:3}
+.bb-slot,.bnd-sl{--k:calc(var(--r,0) + var(--c,0) + var(--p,0))}
+@media (prefers-reduced-motion:reduce){.cm-panel.is-enter :is(.ch-banner,.ch-av,.ch-hm,.ch-tabs,.ch-player,.ch-fi,.ch-sh,.dance-nav,.bb-slot,.bnd-sl){animation:none}}
 .fc-label{position:absolute;left:0;bottom:100%;margin-bottom:calc(6px * var(--iz));display:flex;align-items:center;gap:calc(5px * var(--iz));max-width:100%;
   font:500 calc(11.5px * var(--iz))/1.2 var(--sans);color:var(--fc-mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .fc-label svg{width:calc(11px * var(--iz));height:calc(11px * var(--iz));flex:none}

@@ -98,11 +98,20 @@
     var t = tiles[i], p = document.getElementById('cm-' + t.dataset.cm);
     home = { panel: p, parent: p.parentNode, next: p.nextSibling };
     p.hidden = false; body.appendChild(p);
+    enter(p, idx < 0 ? 420 : 120);   // opening waits for the layer's content to show (mainIn), switching for the slide
     title.textContent = info(t).title;
     items.forEach(function (it, j) { it.classList.toggle('is-on', j === i); it.setAttribute('aria-current', j === i ? 'true' : 'false'); });
     tiles.forEach(function (o, j) { o.classList.toggle('is-away', j === i); o.setAttribute('aria-expanded', j === i ? 'true' : 'false'); });
     idx = i;
   }
+  // the panel's media eases in piece by piece (css/theme-toggle.css, .is-enter); js/dz.js calls it on a tab change too
+  function enter(p, wait, tab) {
+    if (reduce) return;
+    p.style.setProperty('--d0', wait + 'ms');
+    p.classList.remove('is-enter'); p.classList.toggle('is-tab', !!tab); void p.offsetWidth; p.classList.add('is-enter');
+    clearTimeout(p._enter); p._enter = setTimeout(function () { p.classList.remove('is-enter'); }, wait + 1200);
+  }
+  window.jmPanelEnter = enter;
   function stopPanel() {
     if (home) home.panel.dispatchEvent(new Event('hobbyleave'));
   }
@@ -169,7 +178,7 @@
   };
 
   function cleanup() {
-    L.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); });
+    L.getAnimations({ subtree: true }).forEach(function (a) { if (a.animationName !== 'otcIn') a.cancel(); });   // the panel's own entrance finishes by itself
     extra.forEach(function (n) { n.getAnimations().forEach(function (a) { a.cancel(); }); });
     extra = []; clearGhosts(); card.style.opacity = '';
     L.classList.remove('is-deal', 'is-land');
