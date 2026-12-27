@@ -89,7 +89,8 @@ body.cs-page .case-hero .case-back{display:none}   /* the bar's Work does this n
 /* the column's edge fade moves from the whole column (where it hazed the left phone) to the glow alone: it fades in over
    the column's first 14%, as before. The glow is wider than the column and centered on it, so the column's left edge sits
    at 50% - 50cqw inside the glow (cqw: the column's width). On phones the column sits under the text, so it fades from the top. */
-.case-hero.pc-th .work-cover.pc-media{-webkit-mask-image:none;mask-image:none}
+/* Triceratops and Linguistics have nothing behind their frames, so the fade only hazed their left frame: no fade there at all */
+.case-hero .work-cover.pc-media{-webkit-mask-image:none;mask-image:none}
 .case-hero .pv-th .pv-bg{-webkit-mask-image:linear-gradient(90deg,transparent calc(50% - 50cqw),#000 calc(50% - 36cqw));mask-image:linear-gradient(90deg,transparent calc(50% - 50cqw),#000 calc(50% - 36cqw))}
 @media (max-width:900px){.case-hero .pv-th .pv-bg{-webkit-mask-image:linear-gradient(180deg,transparent,#000 24%);mask-image:linear-gradient(180deg,transparent,#000 24%)}}
 
