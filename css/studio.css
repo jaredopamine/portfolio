@@ -812,10 +812,11 @@ html[data-style="paper"] [data-binder] .bnd-page {
   object-fit: cover;
   object-position: top;
 }
-/* Triceratops: DinoDex top right, Home below its "Learn the Triceratops Universe" title (which ends two thirds down) */
+/* Triceratops: DinoDex top right, Home below its "Learn the Triceratops Universe" title (which ends two thirds down).
+   Home always meets the card's bottom edge, which crops its last 6% */
 #projects .pcs .pv-tri {
-  --w: min(88cqw, (100cqh - 36px) / 1.665 * 1.6);
-  --top: calc((100cqh - var(--w) / 1.6 * 1.665) / 2);
+  --w: min(88cqw, (100cqh - 18px) / 1.605 * 1.6);
+  --top: calc(100cqh - var(--w) / 1.6 * 1.605);
 }
 #projects .pcs .pv-tri .pv {
   --x: calc(100cqw - var(--w) - 24px);
@@ -825,6 +826,9 @@ html[data-style="paper"] [data-binder] .bnd-page {
 #projects .pcs .pv-tri .pv-home {
   --x: 8px;
   --y: calc(var(--top) + var(--w) / 1.6 * .665);
+  height: calc(var(--w) / 1.6 * .94 + 2px + var(--more, 0px));
+  aspect-ratio: auto;
+  border-radius: 11px 11px 0 0;
 }
 /* Threadit: three phones, the outer two leaning out */
 #projects .pcs .pv-th .pv {
@@ -990,7 +994,7 @@ html[data-style="paper"] [data-binder] .bnd-page {
     aspect-ratio: 1.12;
   }
   #projects .pcs .pc-tri .work-cover.pc-media {
-    aspect-ratio: 1;
+    aspect-ratio: 1.09;
   }
   #projects .pcs :is(.pc-lc, .pc-hd) .work-cover.pc-media {
     aspect-ratio: 1.3;
