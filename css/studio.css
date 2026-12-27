@@ -103,12 +103,37 @@ html[data-style="paper"] .case-hero .pc-title {
 }
 /* Studio's title matches the case study cards' titles */
 html[data-style="paper"] .mw .mw-title {
-  font-size: clamp(32px, 3.1vw, 48px);
+  font-size: var(--card-title, 32px);
   letter-spacing: -.038em;
 }
+/* desktop: one size for every card title, as big as "Club Website & Visual Identity" can be on one line of its half-width card
+   (the row's width, minus the gap, halved, minus the card's side padding, over the title's length in ems) */
+@media (min-width: 901px) {
+  html[data-style="paper"] {
+    --card-title: min(48px, ((100vw - 16px - 2 * max(48px, max(6.25vw, 50vw - 560px) / 2) - 26px) / 2 - 72px) / 13.15);
+  }
+  html[data-style="paper"] #projects .pcs .pc-title {
+    font-size: var(--card-title);
+  }
+  html[data-style="paper"] #projects .pcs .pc-half .pc-text {
+    padding-right: 28px;
+  }
+  html[data-style="paper"] #projects .pcs .pc-tri {
+    grid-template-columns: minmax(0, 5.3fr) minmax(0, 6.7fr);
+  }
+  html[data-style="paper"] #projects .pcs .pc-tri .pc-text {
+    padding-right: 12px;
+  }
+  html[data-style="paper"] #projects .pcs .pc-desc {
+    font-size: clamp(17px, 1.28vw, 19.5px);
+  }
+  html[data-style="paper"] #projects .pcs .pc-half .pc-desc {
+    font-size: clamp(16.5px, 1.18vw, 18px);
+  }
+}
 @media (max-width: 900px) {
-  html[data-style="paper"] .mw .mw-title {
-    font-size: 32px;
+  html[data-style="paper"] #projects .pcs .pc-desc {
+    font-size: 18px;
   }
 }
 html[data-style="paper"] #projects .pcs .pc {
