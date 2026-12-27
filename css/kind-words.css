@@ -1,0 +1,62 @@
+/* Kind words: one quote at a time, moving on by itself. Photo, name and role stack in the middle, right under the words. */
+.tm{--e:cubic-bezier(.22,.8,.24,1);--acc:#9c3f23;--secs:7s;margin:clamp(72px,8vw,116px) 0;text-align:center;overflow-x:clip}
+.tm button{font:inherit;color:inherit;cursor:pointer}
+.work .tm+.mw{margin-top:0}
+.tm-h{margin:0 0 22px;font-size:clamp(19px,1.6vw,22px);font-weight:600;letter-spacing:-.01em;line-height:1.3;color:var(--ink-soft);outline:0;scroll-margin-top:112px}
+/* three rows shared by every quote: the words, the faces, then who said it */
+.tm-stage{display:grid;grid-template-rows:auto auto auto;touch-action:pan-y}
+.tm-q{grid-area:1/1/4/2;display:grid;grid-template-rows:subgrid;margin:0;opacity:0;visibility:hidden;transform:translate3d(calc(var(--d,1)*28px),0,0);transition:opacity .25s ease,transform .45s var(--e),visibility 0s .45s}
+.tm-q.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease .14s,transform .65s var(--e) .1s,visibility 0s}
+.tm-q.is-out{transform:translate3d(calc(var(--d,1)*-28px),0,0)}
+.tm-say{grid-row:1;align-self:center;margin:0}
+.tm-say p{margin:0 auto;max-width:20em;font-size:clamp(27px,3.7vw,50px);font-weight:600;letter-spacing:-.035em;line-height:1.16;color:var(--ink);text-wrap:balance}
+.tm-say em{font:italic 500 1em/1 var(--italic);letter-spacing:-.02em;color:var(--acc)}
+.tm-nb{white-space:nowrap}
+.tm-cap{grid-row:3}
+.tm-cap b{display:block;font-size:17px;font-weight:600;line-height:1.35;color:var(--ink)}
+.tm-role{display:block;margin-top:2px;font-size:15px;line-height:1.4;color:var(--ink-soft)}
+.tm-more{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:6px;padding:0 10px;border:0;background:none;font-size:15px!important;font-weight:600!important;color:var(--ink-soft)!important}
+.tm-more:hover{color:var(--ink)!important}
+.tm-more:hover span{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+:is(.tm-more,.tm-peek) svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s cubic-bezier(.22,.8,.24,1)}
+.tm-more[aria-expanded=true] svg{transform:rotate(180deg)}
+.tm-grow{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .55s var(--e),opacity .35s ease,visibility 0s .55s}
+.tm-grow>div{min-height:0;overflow:hidden}
+.is-open .tm-grow{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .55s var(--e),opacity .45s ease .1s,visibility 0s}
+.tm-full{max-width:680px;margin:0 auto;padding:14px 0 4px;text-align:left}
+.tm-full p{margin:0 0 .9em;font-size:16.5px;line-height:1.7;color:var(--ink)}
+.tm-full p:last-child{margin-bottom:0}
+.tm-full .tm-also{font-size:15px;line-height:1.5;color:var(--ink-soft)}
+/* the faces: whoever is speaking is bigger, with the project's logo */
+.tm-who{--big:64px;--small:40px;grid-area:2/1;z-index:2;justify-self:center;display:flex;justify-content:center;align-items:center;height:64px;margin:26px 0 12px}
+.tm-face{position:relative;flex:none;width:var(--small);height:64px;margin:0 -2px;padding:0;border:0;background:none;transition:width .5s var(--e),margin .5s var(--e)}
+.tm-face.is-on{z-index:9;width:var(--big);margin:0 7px}
+.tm-pic{position:absolute;left:50%;top:0;width:64px;height:64px;margin-left:-32px;transform:scale(calc(40/64));transition:transform .5s var(--e)}
+.is-on .tm-pic,.tm-face:hover .tm-pic{transform:scale(calc(44/64))}
+.tm-face.is-on .tm-pic{transform:none}
+.tm-pic .ph{width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px var(--bg,#fcf8ed)}
+.tm-pic .lg{position:absolute;right:-3px;bottom:-2px;width:24px;height:24px;border-radius:50%;object-fit:cover;background:#fff;outline:1px solid #2b2a241f;outline-offset:-1px;box-shadow:0 0 0 2px var(--bg,#fcf8ed);opacity:0;transform:scale(.5);transition:opacity .3s,transform .5s var(--e)}
+.is-on .lg{opacity:1;transform:none}
+/* invisible 7 second timer: when it ends, the next quote comes in (js/kind-words.js) */
+.tm-t{position:absolute;width:1px;height:1px;opacity:0}
+@keyframes tmT{to{transform:translateX(1px)}}
+.tm.is-live .is-on .tm-t{animation:tmT var(--secs) linear forwards}
+.tm.is-paused .tm-t{animation-play-state:paused!important}
+@supports not (grid-template-rows:subgrid){.tm-who{grid-row:4}}
+/* under the intro: who's vouching, and a way down to them */
+.tm-peek{position:relative;display:inline-flex;align-items:center;gap:12px;margin-top:30px;padding:4px 0;color:var(--ink-soft);font-size:15.5px;line-height:1.35;font-weight:500;text-decoration:none}
+.tm-peek::after{content:"";position:absolute;inset:-6px -10px}
+.tm-peek:hover{color:var(--ink)}
+.tm-peek:hover .tm-peek-t{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.tm-peek:hover svg{transform:translateY(2px)}
+.tm-faces{display:inline-flex;flex:none;padding-left:8px}
+.tm-faces img{display:block;width:30px;height:30px;margin-left:-8px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--bg,#fcf8ed)}
+@media (max-width:760px){
+  .tm-h{scroll-margin-top:96px}
+  .tm-full p{font-size:15.5px}
+  .tm-full .tm-also{font-size:14.5px}
+  .tm-peek{gap:10px;margin-top:26px;font-size:14.5px}
+  .tm-peek-x{display:none}
+  .tm-faces img{width:27px;height:27px}
+}
+@media (prefers-reduced-motion:reduce){.tm *{transition-duration:.01s!important;transition-delay:0s!important}.tm-q{transform:none!important}}
