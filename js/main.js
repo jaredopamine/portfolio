@@ -209,10 +209,17 @@ document.addEventListener("DOMContentLoaded", () => {
  const targets = document.querySelectorAll(".navbar .nav-logo,.navbar .nav-links,.navbar .wt-btn,#projects .pc,.x-head:not(.reveal),.sk-intro h1,.sk-intro p,#sketch header,#sketch section,#sketch footer,.shelf-head>img,.shelf-head small,.shelf-head h1,.shelf-head p,#collection .jm-shelf,.case-hero .pc-text,.case-hero .pc-media,.tcs-side-in,.tcs-hero,.tcs-row:not(.reveal),.edition-end,.tcs-more,.ft-base");
  // the nav only eases in on the first page of a visit: moving between pages it stays put instead of blinking out and back
  let navSeen=false;try{navSeen=!!sessionStorage.getItem("jm-nav-seen");sessionStorage.setItem("jm-nav-seen","1")}catch(e){}
- // a page change that animated in (js/vt.js sets jmVTIn) already brought in what's on screen, so fading it in again would blink it
- let first=true;
+ // a page change that animated in (js/vt.js sets jmVTIn), or going back to a page, already shows what's on screen, so fading it
+ // in again would blink it. That holds until you scroll or the page settles, not just for the first check: going back, the
+ // browser only puts the page where you left it after that check, so the cards there used to count as new
+ let settled=false;
+ const nav=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];
+ const back=(nav&&nav.type==="back_forward")||history.scrollRestoration==="manual";   // (manual: js/vt.js is returning you to your spot on Work)
+ const settle=()=>{settled=true};
+ for(const t of ["wheel","touchmove","keydown"])addEventListener(t,settle,{once:true,passive:true});
+ addEventListener("load",()=>{Promise.race([window.jmRevealed||0,new Promise(r=>setTimeout(r,1500))]).then(()=>setTimeout(settle,400))});
  const entrance=new IntersectionObserver(entries=>{
-  let i=0;const skip=first&&window.jmVTIn;first=false;
+  let i=0;const skip=!settled&&(back||window.jmVTIn);
   for(const {target,isIntersecting} of entries){
    if(!isIntersecting)continue;
    entrance.unobserve(target);

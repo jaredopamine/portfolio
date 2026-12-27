@@ -107,13 +107,12 @@ html.jd-out .navbar .nav-logo .jm-sk{opacity:0}
 .pcs[data-cfx=lift] .pc{will-change:transform}
 .pcs[data-cfx=tilt] .pc.cfx-hover,.pcs[data-cfx=lift] .pc.cfx-hover{transition-duration:.12s,.4s}
 .pcs[data-cfx=tilt] .pc.cfx-hover .cfx-shine{opacity:1}
-/* the case study cards only lift, they don't tilt: a tilt re-draws the dot pixels off the screen grid and tints one edge of each */
+/* the case study cards stay put on hover (no lift, no tilt): only their shadow, glow, dots and screens react */
 .pcs[data-cfx=lift] .pc{transform:translateY(0)}
-.pcs[data-cfx=lift] .pc.cfx-hover{transform:translateY(-6px)}
 .pcs[data-cfx=lift] .pc{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.pcs[data-cfx=lift] .pc.cfx-hover{transition-duration:.12s}
 .work-grid.pcs{position:relative}
 .pc-sh{position:absolute;pointer-events:none;box-shadow:0 30px 60px -16px rgba(0,0,0,.7);opacity:0;transition:opacity .5s,translate .5s cubic-bezier(.2,.7,.2,1);will-change:opacity,translate}
-.pc-sh.on{opacity:1;translate:0 -6px;transition-duration:.4s,.12s}
+.pc-sh.on{opacity:1;transition-duration:.4s,.12s}
 /* Holo Card */
 .cfx-holo{background:linear-gradient(115deg,transparent 34%,rgba(255,143,207,.75) 41%,rgba(183,155,255,.75) 45%,rgba(110,198,255,.75) 49%,rgba(123,232,200,.75) 53%,rgba(255,226,122,.75) 57%,rgba(255,171,133,.75) 61%,transparent 68%),repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 6px,rgba(255,255,255,.18) 6px 7px);background-size:300% 300%,auto;background-position:var(--hx,50%) var(--hy,50%);mix-blend-mode:soft-light}
 .pc-th .cfx-holo{mix-blend-mode:screen}

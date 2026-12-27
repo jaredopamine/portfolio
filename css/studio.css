@@ -786,7 +786,8 @@ html[data-style="paper"] [data-binder] .bnd-page {
 }
 
 /* Work cards: the screens fill the space beside or below the text. Each one sets its width (--w), where it starts
-   (--x, --y) and its height; the ones that run off the bottom stop just past the card's edge */
+   (--x, --y) and its height; the ones that run off the bottom stop right at the card's edge (a page change draws them uncropped, so any extra would
+   stick out of the card), with a little more (--more) only while they're lifted on hover */
 #projects .pcs .pc .work-still.has-pv {
   inset: 0;
   width: 100%;
@@ -830,7 +831,8 @@ html[data-style="paper"] [data-binder] .bnd-page {
   --w: min(29.5cqw, 230px);
   --y: 40px;
   --x: calc(50cqw - var(--w) / 2);
-  height: min(var(--w) * 2.2, 100cqh - var(--y) + 40px);
+  --over: 3px;
+  height: min(var(--w) * 2.2, 100cqh - var(--y) + var(--over) + var(--more, 0px));
 }
 #projects .pcs .pv-th .pv:nth-child(1) {
   --x: calc(50cqw - var(--w) * 1.54);
@@ -855,11 +857,133 @@ html[data-style="paper"] [data-binder] .bnd-page {
   --w: 76cqw;
   --x: 4cqw;
   --y: 20px;
-  height: min(var(--w) / 1.6, 100cqh - var(--y) + 18px);
+  height: min(var(--w) / 1.6, 100cqh - var(--y) + 3px + var(--more, 0px));
+}
+#projects .pcs .pv {
+  transition: transform .6s cubic-bezier(.2, .8, .2, 1) calc((var(--n) - 1 - var(--i, 0)) * 50ms), height 0s .8s;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #projects .pcs .pc:hover .pv {
+    --more: 16px;
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
 }
 #projects .pcs .pv-lc .pv:nth-child(2) {
   --x: 20cqw;
   --y: calc(20px + var(--w) * .3);
+}
+/* The case study banners: the same arrangements, sized to the taller column */
+.case-hero .pv-stage:is(.pv-tri, .pv-th, .pv-lc) {
+  inset: 0;
+  width: auto;
+  height: auto;
+  aspect-ratio: auto;
+  translate: none;
+}
+.case-hero .pv {
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+}
+.case-hero .pv img {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.case-hero .pv-tri {
+  --w: min(86cqw, (100cqh - 150px) / 1.665 * 1.6);
+  --top: calc((100cqh - var(--w) / 1.6 * 1.665) / 2 + 16px);
+}
+.case-hero .pv-tri .pv {
+  --x: calc(100cqw - var(--w) - 32px);
+  --y: var(--top);
+  aspect-ratio: 1.6;
+}
+.case-hero .pv-tri .pv-home {
+  --x: 0px;
+  --y: calc(var(--top) + var(--w) / 1.6 * .665);
+}
+.case-hero .pv-th .pv {
+  --w: 38cqw;
+  --top: max(110px, 100cqh - var(--w) * 2.2 + 36px);
+  --x: calc(50cqw - var(--w) / 2);
+  --y: calc(var(--top) + 30px);
+  --over: 3px;
+  height: min(var(--w) * 2.2, 100cqh - var(--y) + var(--over));
+}
+.case-hero .pv-th .pv:nth-of-type(2) {
+  --x: calc(50cqw - var(--w) * 1.22);
+  rotate: -5deg;
+}
+.case-hero .pv-th .pv:nth-of-type(3) {
+  --y: var(--top);
+  z-index: 2;
+}
+.case-hero .pv-th .pv:nth-of-type(4) {
+  --x: calc(50cqw + var(--w) * .22);
+  rotate: 5deg;
+}
+/* the leaning phones are cut level with the card's or banner's bottom edge, not along their own slanted one */
+:is(#projects .pcs, .case-hero) .pv-th .pv:is([style*="--i:0"], [style*="--i:2"], [style*="--i: 0"], [style*="--i: 2"]) {
+  --over: calc(var(--w) * .0437 + 4px);
+  --cut: calc(var(--w) * .0875);
+}
+:is(#projects .pcs, .case-hero) .pv-th .pv:is([style*="--i:0"], [style*="--i: 0"]) {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - var(--cut)));
+}
+:is(#projects .pcs, .case-hero) .pv-th .pv:is([style*="--i:2"], [style*="--i: 2"]) {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), 0 100%);
+}
+/* (and the middle one's shadow stops there too) */
+.case-hero .pv-th .pv:nth-of-type(3) {
+  clip-path: inset(-60px -60px 0);
+}
+/* its glow keeps its own size, centered on the column */
+.case-hero .pv-th .pv-bg {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  right: auto;
+  width: max(100%, min(100cqh * 1960 / 1220, 148cqw));
+  translate: -50% 0;
+}
+.case-hero .pv-lc {
+  --w: min(84cqw, (100cqh - 150px) / 1.6 * 1.6);
+  --top: calc((100cqh - var(--w) / 1.6 * 1.6) / 2 + 16px);
+}
+.case-hero .pv-lc .pv {
+  --x: 0px;
+  --y: var(--top);
+  aspect-ratio: 1.6;
+}
+.case-hero .pv-lc .pv:nth-child(2) {
+  --x: calc(100cqw - var(--w) - 32px);
+  --y: calc(var(--top) + var(--w) / 1.6 * .6);
+}
+@media (max-width: 900px) {
+  .case-hero .work-cover.pc-media {
+    aspect-ratio: 1.02;
+  }
+  .case-hero.pc-th .work-cover.pc-media {
+    aspect-ratio: 1.2;
+  }
+  .case-hero .pv-tri,
+  .case-hero .pv-lc {
+    --w: 84cqw;
+    --top: 18px;
+  }
+  .case-hero .pv-tri .pv,
+  .case-hero .pv-lc .pv:nth-child(2) {
+    --x: calc(100cqw - var(--w) - 18px);
+  }
+  .case-hero .pv-tri .pv-home,
+  .case-hero .pv-lc .pv:first-child {
+    --x: 18px;
+  }
+  .case-hero .pv-th .pv {
+    --w: 36cqw;
+    --top: 14px;
+  }
 }
 @media (max-width: 900px) {
   #projects .pcs .pc .work-cover.pc-media {
