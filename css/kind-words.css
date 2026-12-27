@@ -3,6 +3,8 @@
 .tm button{font:inherit;color:inherit;cursor:pointer}
 .work .tm+.mw{margin-top:0}
 .tm-h{margin:0 0 22px;font-size:clamp(19px,1.6vw,22px);font-weight:600;letter-spacing:-.01em;line-height:1.3;color:var(--ink-soft);outline:0;scroll-margin-top:112px}
+/* the link under the intro moves focus here so screen readers follow it; it isn't a button, so no outline */
+.tm .tm-h:is(:focus,:focus-visible){outline:0!important;box-shadow:none}
 /* three rows shared by every quote: the words, the faces, then who said it */
 .tm-stage{display:grid;grid-template-rows:auto auto auto;touch-action:pan-y}
 .tm-q{grid-area:1/1/4/2;display:grid;grid-template-rows:subgrid;margin:0;opacity:0;visibility:hidden;transform:translate3d(calc(var(--d,1)*28px),0,0);transition:opacity .25s ease,transform .45s var(--e),visibility 0s .45s}
