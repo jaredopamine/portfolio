@@ -2,18 +2,47 @@
    It only plays when the piece is on screen on both pages; otherwise the pages just crossfade,
    so a card never flies in from above (e.g. leaving a scrolled case study through the nav). */
 (function () {
+  /* Coming from another page of this site (a page change that animates), hold the first frame until the whole page has been
+     read and its scripts (footer, Ask Jared, the mascot, case study widgets) have run. Otherwise they ran mid-animation, and
+     each one cost the moving card a frame. The id doesn't exist, so the hold lasts until parsing ends. A first visit isn't
+     held: it shows as soon as it can. (Chrome; other browsers ignore it.) Written into the head, since only a link the page
+     itself parses can hold its first frame. */
+  try {
+    var act = window.navigation && navigation.activation, fr = act && act.from && act.from.url;
+    if (fr && new URL(fr).origin === location.origin && document.readyState === 'loading')
+      document.write('<link rel="expect" href="#jm-parsed" blocking="render">');
+  } catch (x) {}
+  /* Phones get the lighter change from before: a card, its logo line, its title and its art as one picture (4 layers).
+     Every line of text and every phone as its own layer, captured on both pages, was too much for an iPhone's memory:
+     closing a case study reloaded the page or left it unable to load. Desktop gets every line and phone (css/theme-toggle.css). */
+  var LITE = '(max-width:760px)';
+  function lname(n) {
+    var lite = matchMedia(LITE).matches;
+    if (/-media$/.test(n)) return lite ? n : 'none';
+    if (!lite) return n;
+    return n.replace(/-[wc]1$/, '-brand').replace(/-[wc]2$/, '-title').replace(/^.*-[wcp]\d$/, 'none');
+  }
   function prune(base) {
-    var els = document.querySelectorAll('[data-vtn], [style*="view-transition-name:vt-"]'), off = {}, i, n, r, top;
+    // on phones the art box is its own layer again (it has no name in the HTML: on desktop each phone in it moves on its own)
+    if (matchMedia(LITE).matches) [].forEach.call(document.querySelectorAll('.pc-media'), function (m) {
+      var c = m.parentNode && m.parentNode.closest('[data-vtn], [style*="view-transition-name"]'), cn = c && (c.dataset.vtn || c.style.viewTransitionName);
+      if (cn && /^vt-[a-z]+$/.test(cn) && !m.dataset.vtn) m.dataset.vtn = cn + '-media';
+    });
+    // (any spelling: once a hover effect writes to a card's style, the browser rewrites it as "view-transition-name: vt-...")
+    var els = [].filter.call(document.querySelectorAll('[data-vtn], [style*="view-transition-name"]'), function (el) { return el.dataset.vtn || /^vt-/.test(el.style.viewTransitionName); }), off = {}, i, n, m, r, top;
     for (i = 0; i < els.length; i++) {
       // remember each name, and put it back first: a page restored by Back still has last time's pruning
       n = els[i].dataset.vtn || (els[i].dataset.vtn = els[i].style.viewTransitionName);
-      els[i].style.viewTransitionName = n;
+      m = lname(n);
+      els[i].style.viewTransitionName = m;
+      if (m === 'none') continue;
       r = els[i].getBoundingClientRect(); top = r.top - base;
-      // a card, its logo line, title and pictures move as one piece: if any part is off screen, none of them morph.
+      if (!r.width && !r.height && /-[wc]\d$/.test(n)) continue;   // a line of text that's hidden here (← Work on a case study) is just left out, not a reason to drop the card's morph
+      // a card, its text and pictures move as one piece: if any part is off screen, none of them morph.
       // (Pruning only the part that's off screen left a case's big title fading in place while the rest moved.)
-      if (!(r.width > 0 && top + r.height > 0 && top < innerHeight)) off[n.replace(/-(brand|title|media)$/, '')] = 1;
+      if (!(r.width > 0 && top + r.height > 0 && top < innerHeight)) off[n.replace(/-([wcp]\d|media)$/, '')] = 1;
     }
-    for (i = 0; i < els.length; i++) if (off[els[i].dataset.vtn.replace(/-(brand|title|media)$/, '')]) els[i].style.viewTransitionName = 'none';
+    for (i = 0; i < els.length; i++) if (off[els[i].dataset.vtn.replace(/-([wcp]\d|media)$/, '')]) els[i].style.viewTransitionName = 'none';
   }
   /* The nav rides above the moving cards as its own layer, so a card that sat under it (Triceratops, when Work
      is scrolled) never shows through the bar. Only during the change: a named element can't blur what's behind it. */
@@ -32,7 +61,32 @@
     vt.finished.then(off, off);
     if (vt.ready) vt.ready.catch(off);   // a phone's toolbar sliding away mid-change cancels it: the page just appears, no console error
   }
-  addEventListener('pageswap', function (e) { if (e.viewTransition) { prune(0); navLayer(e.viewTransition); } });
+  /* Only the card being opened (or returned to) takes part. The other cards on Work would otherwise fade out as layers of
+     their own, drawn over the one that's growing; left out, they fade with the rest of the page underneath it. */
+  var clicked = null;   // the link just clicked, for browsers that don't say where a page change goes
+  function slugOf(u) { var m = /\/work\/([\w-]+?)(\.html)?([?#]|$)/.exec(u || ''); return m ? m[1] : null; }
+  function from() { return (window.navigation && navigation.activation && navigation.activation.from && navigation.activation.from.url) || document.referrer; }
+  function isWork(u) { try { return /(\/|\/index(\.html)?|\/home(\.html)?)$/.test(new URL(u, location.href).pathname); } catch (x) { return false; } }
+  // the other page of this change: on Work, the case study it goes to or came from; on a case study, whether it's Work.
+  // Anything else (About, Collection...) has nothing to morph with, so every card layer is dropped and the pages just crossfade.
+  // Not knowing (no referrer, a Back press) keeps the morph: Work then uses the card it last opened (KA, below)
+  function keep(u) {
+    if (document.getElementById('projects')) {
+      var last = null; if (!u) try { last = JSON.parse(ss(KA) || 'null'); } catch (x) {}
+      only(slugOf(u) || slugOf(last && last.h) || '-');
+    } else if (u && !isWork(u)) only('-');
+  }
+  function only(slug) {
+    if (!slug) return;
+    var els = document.querySelectorAll('[data-vtn]');
+    for (var i = 0; i < els.length; i++) { var n = els[i].dataset.vtn; if (/^vt-/.test(n) && n !== 'vt-' + slug && n.indexOf('vt-' + slug + '-') !== 0) els[i].style.viewTransitionName = 'none'; }
+  }
+  addEventListener('pageswap', function (e) {
+    if (!e.viewTransition) return;
+    prune(0);
+    keep((e.activation && e.activation.entry && e.activation.entry.url) || clicked);
+    navLayer(e.viewTransition);
+  });
   // other scripts can wait for the page's opening morph to finish before doing heavy work (js/cardfx.js)
   var revealDone; window.jmRevealed = new Promise(function (r) { revealDone = r; });
   addEventListener('pagereveal', function (e) {
@@ -64,6 +118,7 @@
       base = t.getBoundingClientRect().top - m;
     }
     prune(base);
+    keep(from());
   });
 
   /* ← Work (and a case study's X) returns the reader to the spot on Work they left from (the Threadit card, or the Studio band), not the top of
@@ -76,6 +131,7 @@
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    clicked = a.href;
     if (document.getElementById('projects') && /(^|\/)(work\/[\w-]+|studio)(\.html)?([?#]|$)/.test(a.getAttribute('href'))) {
       ss(KY, String(Math.round(scrollY)));
       // and which card it was, and where on screen: if Work is still loading images when you come back, the card is put back there
@@ -125,7 +181,7 @@
     // while images above it are still loading, keep the card in place (until you scroll, tap or press a key)
     if (window.ResizeObserver) { var ro = new ResizeObserver(put); document.addEventListener('DOMContentLoaded', function () { ro.observe(document.body); }); setTimeout(function () { ro.disconnect(); }, 8000); }
     ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (t) { addEventListener(t, function () { stop = true; if (ro) ro.disconnect(); }, { once: true, passive: true }); });
-    addEventListener('pagereveal', function (e) { put(); if (e.viewTransition) prune(want() - scrollY); });
+    addEventListener('pagereveal', function (e) { put(); if (e.viewTransition) { prune(want() - scrollY); keep(from()); } });
     document.addEventListener('DOMContentLoaded', put);
     addEventListener('load', function () { put(); setTimeout(put, 120); });
   }

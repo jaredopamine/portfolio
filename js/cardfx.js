@@ -181,8 +181,13 @@
   }
 
   if (grid) grid.dataset.cfx = "lift";
+  /* Work's cards and Studio band are set up once the page has shown. On a normal load that's before the first paint (js/vt.js
+     resolves jmRevealed then), so nothing changes; coming back from a case study it waits for the card to land, since building
+     the dot fields measures the whole page, and doing that mid-morph cost it frames. Their dots then fade in (css/studio.css). */
+  const setupGrid = () => {
+  if (window.jmVTIn) document.documentElement.classList.add("cfx-late");
   const motion = matchMedia("(prefers-reduced-motion:no-preference)");
-  for (const card of grid ? grid.querySelectorAll(".pc") : []) {
+  const setupCard = (card) => {
     card.insertAdjacentHTML(
       "afterbegin",
       '<div class="cfx" aria-hidden="true"><div class="cfx-spot"></div><div class="cfx-grid"><i></i></div></div>',
@@ -262,6 +267,15 @@
     card.addEventListener("pointerenter", move);
     card.addEventListener("pointerleave", clear);
     card.addEventListener("pointercancel", clear);
+  };
+  const cards = grid ? [...grid.querySelectorAll(".pc")] : [];
+  // a normal load sets every card up at once, before the first paint, as before. Back from a case study they're set up one
+  // per idle moment: all at once was a ~30ms stall right as the card landed, just when someone starts to scroll
+  if (!window.jmVTIn) cards.forEach(setupCard);
+  else {
+    const idle = window.requestIdleCallback || ((f) => setTimeout(f, 16));
+    const next = () => { const c = cards.shift(); if (c) setupCard(c); if (cards.length) idle(next, { timeout: 300 }); };
+    idle(next, { timeout: 300 });
   }
   /* the plum Studio band below the case studies gets the same dot field, across its whole width */
   const band = document.querySelector(".mw[href]");
@@ -290,6 +304,13 @@
       band.addEventListener("pointerleave", () => field.out());
       band.addEventListener("pointercancel", () => field.out());
     }
+  }
+  };
+  let gridDone = false;
+  const startGrid = () => { if (!gridDone) { gridDone = true; setupGrid(); } };
+  if (grid || document.querySelector(".mw[href]")) {
+    if (window.jmRevealed && "onpagereveal" in window) { window.jmRevealed.then(startGrid); setTimeout(startGrid, 1500); }   // (in case the reveal was missed)
+    else startGrid();
   }
   /* a case study's banner: the card's dot field, lit by the pointer, without the card's lift, shadow or glow
      (the banner isn't a link, so it shouldn't move like one) */

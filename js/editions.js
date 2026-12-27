@@ -87,10 +87,11 @@
           "aria-label",
           "Read the " + name + " case study",
         );
-      if (has("pc-th"))
+      // Work has it in its HTML now, so it exists before a page change captures the card (js/vt.js); this only fills in a copy without it
+      if (has("pc-th") && !card.querySelector(".jm-prize"))
         brand.insertAdjacentHTML(
           "afterend",
-          '<div class="jm-prize"><span class="jm-prize-star" aria-hidden="true">✦</span> Won Best Overall</div>',
+          '<div class="jm-prize" style="view-transition-name:vt-threadit-w9"><span class="jm-prize-star" aria-hidden="true">✦</span> Won Best Overall</div>',
         );
     });
     return;

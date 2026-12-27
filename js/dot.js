@@ -266,11 +266,15 @@
   }
   ['pointermove', 'scroll', 'keydown', 'touchstart', 'wheel'].forEach(function (ev) { window.addEventListener(ev, poke, { passive: true }); });
 
+  /* while the ball is held, a finger moving anywhere is the ball's, not a page scroll. Listened to only while it's held: a
+     page-wide touchmove that can cancel scrolling makes the phone wait on the page before every scroll, which made it choppy */
+  function holdTouch(e) { if (drag) e.preventDefault(); }
   var drag = null, clickT = 0, BUSY = { off: 1, arc: 1, drop: 1, dizzy: 1, leave: 1, gone: 1 };
   function down(e) {
     if (BUSY[st]) return;
     e.preventDefault(); poke(); el.setPointerCapture(e.pointerId);
     unspin();
+    document.addEventListener('touchmove', holdTouch, { passive: false });
     drag = { dx: e.clientX - x, dy: e.clientY - y, sx: e.clientX, sy: e.clientY, moved: false, hist: [[e.timeStamp || performance.now(), e.clientX, e.clientY]], px: e.clientX, py: e.clientY, h: null, tw: [], charged: 0 };
   }
   function move(e) {
@@ -315,7 +319,7 @@
     return { vx: (last[1] - first[1]) / dt * 1000, vy: (last[2] - first[2]) / dt * 1000 };
   }
   function up(e) {
-    if (!drag) return; var d = drag; drag = null; cls('is-drag', 0);
+    if (!drag) return; var d = drag; drag = null; cls('is-drag', 0); document.removeEventListener('touchmove', holdTouch, { passive: false });
     if (d.moved) {
       flip.style.setProperty('--sway', '0deg');
       /* let go: it flies off with your hand's speed and bounces around the screen */
@@ -364,7 +368,6 @@
     el.addEventListener('dragstart', function (e) { e.preventDefault(); });
     /* phones: a touch on the ball is the ball's, never a page scroll, pull-to-refresh or toolbar swipe */
     el.addEventListener('touchstart', function (e) { if (!BUSY[st]) e.preventDefault(); }, { passive: false });
-    document.addEventListener('touchmove', function (e) { if (drag) e.preventDefault(); }, { passive: false });
     var p = logoPoint(); x = p.x; y = p.y; s0 = Math.max(0.05, p.d / S); scale = s0; vx = small ? 70 : 110; vy = -240;
     R.classList.add('jd-out'); cls('is-top', 1); st = 'drop'; born = performance.now(); setMood('idle');
     place(); last = performance.now(); raf = requestAnimationFrame(tick);

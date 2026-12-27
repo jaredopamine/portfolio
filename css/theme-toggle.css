@@ -199,6 +199,48 @@ button.stat-pill:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 html:not(.vt-theme)::view-transition-group(*){animation-duration:.62s;animation-timing-function:cubic-bezier(.65,0,.35,1)}
 html:not(.vt-theme)::view-transition-old(root),html:not(.vt-theme)::view-transition-new(root){animation-duration:.4s}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+/* Work card <-> case study header (js/vt.js). Only the card's colour block and its art morph; the text never travels with them,
+   since a stretched snapshot of type is what made it look soft and jittery mid-move. Each phone or screen moves on its own (-p0, -p1...):
+   the art box is a different shape on the two pages, so moving it whole showed two copies of the phones mid-change. Each line of text is its own layer that
+   exists on one page only: the old lines blur out where they are, the card moves, then the new lines blur in one after another */
+/* desktop only: phones keep the lighter change from before, the card, logo line, title and art as 4 layers (js/vt.js, LITE) */
+@media (min-width:761px){
+html:not(.vt-theme)::view-transition-group(vt-triceratops),html:not(.vt-theme)::view-transition-group(vt-threadit),html:not(.vt-theme)::view-transition-group(vt-linguistics),html:not(.vt-theme)::view-transition-group(vt-triceratops-p0),html:not(.vt-theme)::view-transition-group(vt-triceratops-p1),html:not(.vt-theme)::view-transition-group(vt-triceratops-p2),html:not(.vt-theme)::view-transition-group(vt-threadit-p0),html:not(.vt-theme)::view-transition-group(vt-threadit-p1),html:not(.vt-theme)::view-transition-group(vt-threadit-p2),html:not(.vt-theme)::view-transition-group(vt-linguistics-p0),html:not(.vt-theme)::view-transition-group(vt-linguistics-p1){animation-duration:.56s;animation-timing-function:cubic-bezier(.3,.7,0,1);animation-delay:.07s}
+html:not(.vt-theme)::view-transition-old(vt-triceratops-w1),html:not(.vt-theme)::view-transition-old(vt-triceratops-w2),html:not(.vt-theme)::view-transition-old(vt-triceratops-w3),html:not(.vt-theme)::view-transition-old(vt-triceratops-w4),html:not(.vt-theme)::view-transition-old(vt-triceratops-w5),html:not(.vt-theme)::view-transition-old(vt-threadit-w1),html:not(.vt-theme)::view-transition-old(vt-threadit-w2),html:not(.vt-theme)::view-transition-old(vt-threadit-w3),html:not(.vt-theme)::view-transition-old(vt-threadit-w4),html:not(.vt-theme)::view-transition-old(vt-linguistics-w1),html:not(.vt-theme)::view-transition-old(vt-linguistics-w2),html:not(.vt-theme)::view-transition-old(vt-linguistics-w3),html:not(.vt-theme)::view-transition-old(vt-linguistics-w4),html:not(.vt-theme)::view-transition-old(vt-triceratops-c0),html:not(.vt-theme)::view-transition-old(vt-triceratops-c1),html:not(.vt-theme)::view-transition-old(vt-triceratops-c2),html:not(.vt-theme)::view-transition-old(vt-triceratops-c3),html:not(.vt-theme)::view-transition-old(vt-threadit-c0),html:not(.vt-theme)::view-transition-old(vt-threadit-c1),html:not(.vt-theme)::view-transition-old(vt-threadit-c2),html:not(.vt-theme)::view-transition-old(vt-threadit-c3),html:not(.vt-theme)::view-transition-old(vt-linguistics-c0),html:not(.vt-theme)::view-transition-old(vt-linguistics-c1),html:not(.vt-theme)::view-transition-old(vt-linguistics-c2),html:not(.vt-theme)::view-transition-old(vt-linguistics-c3){animation:vtTextOut .17s cubic-bezier(.4,0,1,1) both}
+html:not(.vt-theme)::view-transition-new(vt-triceratops-c0){animation:vtTextIn .46s cubic-bezier(.2,.7,.2,1) 0.36s both}
+html:not(.vt-theme)::view-transition-new(vt-triceratops-c1){animation:vtTextIn .46s cubic-bezier(.2,.7,.2,1) 0.42s both}
+html:not(.vt-theme)::view-transition-new(vt-triceratops-c2){animation:vtTextIn .46s cubic-bezier(.2,.7,.2,1) 0.48s both}
+html:not(.vt-theme)::view-transition-new(vt-triceratops-c3){animation:vtTextIn .46s cubic-bezier(.2,.7,.2,1) 0.54s both}
+html:not(.vt-theme)::view-transition-new(vt-triceratops-w1){animation:vtTextIn .46s cubic-bezier(.2,.7,.2,1) 0.36s both}
+html:not(.vt-theme)::view-transition-new(vt-triceratops-w2){animation:vtTextIn .46s cubic-bezier(.2,.7,.2,1) 0.42s both}
+html:not(.vt-theme)::view-transition-new(vt-triceratops-w3){animation:vtTextIn .46s cubic-bezier(.2,.7,.2,1) 0.48s both}
+html:not(.vt-theme)::view-transition-new(vt-triceratops-w4){animation:vtTextIn .46s cubic-bezier(.2,.7,.2,1) 0.54s both}
+html:not(.vt-theme)::view-transition-new(vt-triceratops-w5){animation:vtTextIn .46s cubic-bezier(.2,.7,.2,1) 0.60s both}
+html:not(.vt-theme)::view-transition-new(vt-threadit-c0){animation:vtTextIn .46s cubic-bezier(.2,.7,.2,1) 0.36s both}
+html:not(.vt-theme)::view-transition-new(vt-threadit-c1){animation:vtTextIn .46s cubic-bezier(.2,.7,.2,1) 0.42s both}
+html:not(.vt-theme)::view-transition-new(vt-threadit-c2){animation:vtTextIn .46s cubic-bezier(.2,.7,.2,1) 0.48s both}
+html:not(.vt-theme)::view-transition-new(vt-threadit-c3){animation:vtTextIn .46s cubic-bezier(.2,.7,.2,1) 0.54s both}
+html:not(.vt-theme)::view-transition-new(vt-threadit-w1){animation:vtTextIn .46s cubic-bezier(.2,.7,.2,1) 0.36s both}
+html:not(.vt-theme)::view-transition-new(vt-threadit-w2){animation:vtTextIn .46s cubic-bezier(.2,.7,.2,1) 0.42s both}
+html:not(.vt-theme)::view-transition-new(vt-threadit-w3){animation:vtTextIn .46s cubic-bezier(.2,.7,.2,1) 0.48s both}
+html:not(.vt-theme)::view-transition-new(vt-threadit-w4){animation:vtTextIn .46s cubic-bezier(.2,.7,.2,1) 0.54s both}
+html:not(.vt-theme)::view-transition-new(vt-linguistics-c0){animation:vtTextIn .46s cubic-bezier(.2,.7,.2,1) 0.36s both}
+html:not(.vt-theme)::view-transition-new(vt-linguistics-c1){animation:vtTextIn .46s cubic-bezier(.2,.7,.2,1) 0.42s both}
+html:not(.vt-theme)::view-transition-new(vt-linguistics-c2){animation:vtTextIn .46s cubic-bezier(.2,.7,.2,1) 0.48s both}
+html:not(.vt-theme)::view-transition-new(vt-linguistics-c3){animation:vtTextIn .46s cubic-bezier(.2,.7,.2,1) 0.54s both}
+html:not(.vt-theme)::view-transition-new(vt-linguistics-w1){animation:vtTextIn .46s cubic-bezier(.2,.7,.2,1) 0.36s both}
+html:not(.vt-theme)::view-transition-new(vt-linguistics-w2){animation:vtTextIn .46s cubic-bezier(.2,.7,.2,1) 0.42s both}
+html:not(.vt-theme)::view-transition-new(vt-linguistics-w3){animation:vtTextIn .46s cubic-bezier(.2,.7,.2,1) 0.48s both}
+html:not(.vt-theme)::view-transition-new(vt-linguistics-w4){animation:vtTextIn .46s cubic-bezier(.2,.7,.2,1) 0.54s both}
+/* Threadit's Won Best Overall line (js/editions.js adds it under the logo line) */
+html:not(.vt-theme)::view-transition-old(vt-threadit-w9){animation:vtTextOut .17s cubic-bezier(.4,0,1,1) both}
+html:not(.vt-theme)::view-transition-new(vt-threadit-w9){animation:vtTextIn .46s cubic-bezier(.2,.7,.2,1) .39s both}
+/* the card and the header are different shapes: both pictures fill the moving block (cropping, not stretching), so partway
+   through there's no strip covered by only one half-faded picture, which let the page behind show through */
+html:not(.vt-theme)::view-transition-old(vt-triceratops),html:not(.vt-theme)::view-transition-new(vt-triceratops),html:not(.vt-theme)::view-transition-old(vt-threadit),html:not(.vt-theme)::view-transition-new(vt-threadit),html:not(.vt-theme)::view-transition-old(vt-linguistics),html:not(.vt-theme)::view-transition-new(vt-linguistics){width:100%;height:100%;object-fit:cover}
+}
+@keyframes vtTextOut{to{opacity:0;filter:blur(6px)}}
+@keyframes vtTextIn{from{opacity:0;filter:blur(8px)}}
 .case-hero{margin:64px 0 0;border-radius:0;box-shadow:none;min-height:min(76vh,640px)}
 .case-hero{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
 /* the header keeps its own left gutter (not the case study's centered column), and its text block sits

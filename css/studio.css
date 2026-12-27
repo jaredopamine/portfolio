@@ -26,7 +26,11 @@ html:not(.jm-dark) .x-title .foil-text {
   background: none;
   color: var(--accent);
   -webkit-text-fill-color: var(--accent);
+  /* solid brown here, so the shimmer has nothing to show: left running, it still repainted these words every frame */
+  animation: none;
 }
+/* the shimmer (dark mode) stops while the words are off screen (js/main.js) */
+.foil-text.is-off { animation-play-state: paused; }
 html:not(.jm-dark) .hero-sub .role-flip {
   color: var(--ink);
 }
@@ -530,6 +534,9 @@ html[data-style="paper"] .tcs-ask {
 #projects .pc .cfx-grid i {
   display: none;
 }
+/* coming back from a case study the dot fields are built after the card lands (js/cardfx.js), so they ease in rather than pop */
+.cfx-late #projects .pc .cfx-dots, .cfx-late .mw-dots canvas { animation: cfxLate .45s ease both; }
+@keyframes cfxLate { from { opacity: 0; } }
 /* the dots themselves are drawn by js/cardfx.js on this canvas */
 #projects .pc .cfx-dots {
   position: absolute;

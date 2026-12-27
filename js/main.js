@@ -52,6 +52,8 @@
     es.forEach(function (e) { e.target.classList.toggle('is-off', !e.isIntersecting); });
   });
   $$('.stats').forEach(function (s) { s.classList.add('is-off'); sio.observe(s); });
+  /* the foil shimmer repaints its words every frame, so it only runs while they're on screen */
+  $$('.foil-text').forEach(function (s) { sio.observe(s); });
 
   /* stage tabs */
   $$('[data-tabs]').forEach(function (root) {

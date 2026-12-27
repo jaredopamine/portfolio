@@ -107,6 +107,8 @@ document.body.append(shell)
 {
   const small=matchMedia('(max-width: 700px)');let lastY=scrollY,idle
   addEventListener('scroll',()=>{
+    // desktop never tucks it: skip the page-height read below, which can make the browser lay the page out on every scroll
+    if(!small.matches){if(idle){clearTimeout(idle);idle=0;shell.classList.remove('mg-tuck')}return}
     const y=scrollY,end=document.documentElement.scrollHeight-innerHeight-80
     clearTimeout(idle)
     if(!small.matches||y<120||y>end||y<lastY-6)shell.classList.remove('mg-tuck')
