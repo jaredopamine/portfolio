@@ -9,6 +9,7 @@
 
   <link rel="stylesheet" href="../css/site.css?v=2">
   <link rel="stylesheet" href="../css/case-study.css">
+  <link rel="stylesheet" href="../css/lc.css?v=10">
   <link rel="stylesheet" href="../css/dark.css?v=2">
   <script>(function(){try{history.scrollRestoration='manual'}catch(e){}if(location.hash)return;var m=false;['wheel','touchstart','keydown','mousedown','pointerdown'].forEach(function(e){addEventListener(e,function(){m=true},{passive:true})});var de=document.documentElement;de.style.scrollBehavior='auto';setTimeout(function(){de.style.scrollBehavior=''},1800);function top(){if(!m&&(window.scrollY||de.scrollTop)){try{scrollTo({top:0,left:0,behavior:'instant'})}catch(e){scrollTo(0,0)}}}top();addEventListener('DOMContentLoaded',top);addEventListener('load',function(){top();var n=0;(function t(){top();if(++n<30)setTimeout(t,50)})()});addEventListener('pageshow',function(e){if(e.persisted){m=false;top()}})})()</script>
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
@@ -81,15 +82,12 @@ html body .tcs-ask-chips button::before{
         <nav class="tcs-toc" aria-label="Sections">
           <a href="#overview">Overview</a>
           <a href="#challenge">Challenge</a>
-          <a href="#impact">Impact</a>
           <a href="#research">User Research</a>
-          <a href="#team" data-full>The Team</a>
-          <a href="#iterations" data-full>Iterations</a>
-          <a href="#before-after">Before &amp; After</a>
-          <a href="#discovery">My Feature</a>
-          <a href="#experiences">Key Experiences</a>
+          <a href="#decision">Key Decision</a>
+          <a href="#testing">Testing</a>
+          <a href="#style-match">Style Match</a>
+          <a href="#app" data-full>The Full App</a>
           <a href="#outcome">Outcome</a>
-          <a href="#feedback" data-full>Judge Feedback</a>
           <a href="#reflection" data-full>Reflection</a>
         </nav>
         <div class="tcs-tools">
@@ -109,59 +107,38 @@ html body .tcs-ask-chips button::before{
             <div><dt>Timeline</dt><dd>Apr – May 2026<br>7 Weeks</dd></div>
             <div><dt>Tools</dt><dd>Figma, FigJam<br>Notion</dd></div>
           </dl>
-          <div class="stat-row" data-case="threadit" data-count-view><span class="stat-pill stat-read" title="Estimated reading time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span data-read-full>6 min read</span><span data-read-tldr>2 min read</span></span></div>
+          <div class="stat-row" data-case="threadit" data-count-view><span class="stat-pill stat-read" title="Estimated reading time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span data-read-full>4 min read</span><span data-read-tldr>2 min read</span></span></div>
         </div>
         <p class="tcs-lede"><strong>Threadit</strong> is a wardrobe app that helps people feel <u>confident in what they wear</u>, starting from the clothes they already own. On a team of five, I designed Discovery, and we won <u>Best Overall</u> from Industry Judges from LinkedIn, ServiceNow, and Computrition.</p>
       </header>
 
       <!-- ═══ CHALLENGE ═══ -->
       <section class="tcs-row" id="challenge" data-sec>
-        <h2>Challenge</h2>
+        <h2>Full Closets, Nothing to Wear</h2>
         <div class="tcs-body">
-          <p>Design Interactive, UC Davis’s student-run design group, asked our Spring ’26 cohort team to help people build a wardrobe that feels <strong>personal and intentional</strong>, without paying a stylist. People save endless outfits, but those looks are often shown on “ideal bodies,” so they rarely feel wearable. Instead of feeling inspired, people end up <strong>doubting their own closet</strong>. We called this the <strong>Translation Gap</strong>.</p>
-        </div>
-      </section>
-      <figure class="tcs-panel tcs-pad reveal">
-        <span class="tcs-pill tcs-tag">Meet Maya</span>
-        <div class="tcs-three tcs-maya">
-          <div class="tcs-col"><span class="tcs-pill">She Saves It</span><p class="tcs-think">“200+ saved Pinterest boards”</p><p class="tcs-who">Boards of looks she loves</p></div>
-          <div class="tcs-col"><span class="tcs-pill">She Owns It</span><p class="tcs-think">“A closet full of clothes”</p><p class="tcs-who">Hundreds of options</p></div>
-          <div class="tcs-col"><span class="tcs-pill is-bad">She Texts Her Sister</span><p class="tcs-think">“I don’t know what to wear.”</p><p class="tcs-who">Every single morning</p></div>
-        </div>
-        <figcaption>Maya is a composite of the patterns we kept seeing.</figcaption>
-      </figure>
-
-      <!-- ═══ IMPACT ═══ -->
-      <section class="tcs-row" id="impact" data-sec>
-        <h2>Impact</h2>
-        <div class="tcs-stats">
-          <div><b>#<span data-count="1">1</span></b><span>Best Overall out of 5 teams</span></div>
-          <div><b><span data-count="3">3</span></b><span>Industry judges, from LinkedIn, ServiceNow, and Computrition</span></div>
-          <div><b><span data-count="3">3</span>/5</b><span>Testers said they’d use Style Match, which rebuilds a look from your own closet</span></div>
-          <div><b><span data-count="74">74</span></b><span>People surveyed behind the Translation Gap</span></div>
-        </div>
-      </section>
-
-      <!-- ═══ USER RESEARCH ═══ -->
-      <section class="tcs-row" id="research" data-sec>
-        <h2>User Research</h2>
-        <div class="tcs-body">
-          <p>We surveyed <strong>74 people</strong> and ran <strong>8+ interviews</strong>. Each of us took one of four cohorts. Mine was the <strong>Exact Hunter</strong>, who searches everywhere for the exact piece they saw, and I interviewed 4 of them.</p>
+          <p>Design Interactive, UC Davis’s student-run design group, asked our cohort team to help people build a wardrobe that feels <strong>personal and intentional</strong>, without paying a stylist. We surveyed <strong>74 people</strong> and kept seeing the same gap.</p>
         </div>
       </section>
       <div class="tcs-panel tcs-pad tcs-three tcs-statcols reveal" role="group" aria-label="What the survey of 74 people showed">
-        <div class="tcs-col"><span class="tcs-pill">Inspiration</span><div class="tcs-find"><b><span data-count="95" data-suffix="%">95%</span></b><p>found fashion inspiration online</p></div></div>
-        <div class="tcs-col"><span class="tcs-pill">Closet</span><div class="tcs-find"><b><span data-count="72" data-suffix="%">72%</span></b><p>had a full wardrobe but felt they had nothing to wear</p></div></div>
-        <div class="tcs-col"><span class="tcs-pill">Shopping</span><div class="tcs-find"><b><span data-count="51" data-suffix="%">51%</span></b><p>bought clothes they barely wore</p></div></div>
+        <div class="tcs-col"><span class="tcs-pill">Inspiration</span><div class="tcs-find"><b><span data-count="95" data-suffix="%">95%</span></b><i class="th-bar" style="--v:95%" aria-hidden="true"></i><p>found fashion inspiration online</p></div></div>
+        <div class="tcs-col"><span class="tcs-pill">Closet</span><div class="tcs-find"><b><span data-count="72" data-suffix="%">72%</span></b><i class="th-bar" style="--v:72%" aria-hidden="true"></i><p>had a full wardrobe but felt they had nothing to wear</p></div></div>
+        <div class="tcs-col"><span class="tcs-pill">Shopping</span><div class="tcs-find"><b><span data-count="51" data-suffix="%">51%</span></b><i class="th-bar" style="--v:51%" aria-hidden="true"></i><p>bought clothes they barely wore</p></div></div>
       </div>
+
+      <!-- ═══ USER RESEARCH ═══ -->
+      <section class="tcs-row" id="research" data-sec>
+        <h2>They Had Inspiration, Not Confidence</h2>
+        <div class="tcs-body">
+          <p>I interviewed 4 of our <strong>Exact Hunters</strong>, people who search everywhere for the exact piece they saw.</p>
+        </div>
+      </section>
       <figure class="tcs-panel tcs-pad tcs-split reveal" data-full>
         <img src="../assets/img/th-interview.webp" alt="A video-call interview for the Exact Hunter cohort" width="878" height="660" loading="lazy">
         <div>
-          <span class="tcs-pill">What My 4 Exact Hunters Showed Me</span>
+          <span class="tcs-pill">What They Showed Me</span>
           <ul class="tcs-checks">
-            <li><b>Screens never look one-to-one.</b> Outfits online are shown on “ideal bodies.”</li>
-            <li><b>Listing photos lost trust</b> when reviews didn’t match the product.</li>
-            <li><b>Saves piled up</b> with no system, or sat in a cart as a wishlist.</li>
+            <li><b>Looks felt out of reach.</b> Outfits online are shown on “ideal bodies.”</li>
+            <li><b>Saves piled up</b> with no system.</li>
             <li><b>They bought by fit</b> with what they already owned.</li>
           </ul>
         </div>
@@ -169,30 +146,15 @@ html body .tcs-ask-chips button::before{
       <section class="tcs-row tcs-row-tight">
         <h3>Key Insight</h3>
         <div class="tcs-body">
-          <p class="tcs-callout">People don’t lack inspiration. They lack <strong>confidence that a look will work on them</strong>. Seeing it built from clothes they already own and wear is what makes it feel possible.</p>
+          <p class="tcs-callout">People need <strong>confidence that a look will work on them</strong>. Seeing it built from clothes they already own is what makes it feel possible.</p>
         </div>
       </section>
 
-      <!-- ═══ THE TEAM ═══ -->
-      <section class="tcs-row" id="team" data-sec data-full>
-        <h2>The Team</h2>
+      <!-- ═══ KEY DECISION ═══ -->
+      <section class="tcs-row" id="decision" data-sec>
+        <h2>So We Started From the Closet, Not the Body</h2>
         <div class="tcs-body">
-          <p>A feature matrix, affinity map, and user flows gave us <strong>five features</strong>. Each designer owned one, and I owned Discovery.</p>
-          <ol class="tcs-steps">
-            <li><b>Onboarding · Nathan</b><span>A style quiz that becomes a moodboard. Nathan also built the design system.</span></li>
-            <li><b>Discovery · Me</b><span>The for-you feed, boards, and Style Match.</span></li>
-            <li><b>Closet · Emily</b><span>A digital wardrobe with wear counts and a wishlist.</span></li>
-            <li><b>Calendar &amp; Plan · Grace</b><span>An outfit log, plus a planning quiz with a weather filter.</span></li>
-            <li><b>Design Lead · Sidney</b><span>Kept five features feeling like one app, and opened and closed our pitch.</span></li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- ═══ ITERATIONS ═══ -->
-      <section class="tcs-row" id="iterations" data-sec data-full>
-        <h2>Iterations</h2>
-        <div class="tcs-body">
-          <p>My challenge: the moment someone finds a look they love, show them <strong>they already own part of it</strong>. I sketched Crazy 8s and storyboarded two ideas. Reviews by body type could make people insecure about their bodies, so we chose the <strong>virtual closet</strong>, which starts from the clothes you own instead. It became the seed of <strong>Style Match</strong>, which breaks a look into its pieces and shows which ones you already have.</p>
+          <p>I storyboarded two ideas. Reviews by body type could make people insecure about their bodies, so we chose a <strong>virtual closet</strong> that starts from the clothes you own. It became the seed of my main feature, <strong>Style Match</strong>, which breaks a look into pieces and shows which ones you already have.</p>
         </div>
       </section>
       <div class="tcs-panel tcs-pad tcs-three tcs-sketches reveal" data-full tabindex="0" role="group" aria-label="Early sketches">
@@ -200,70 +162,77 @@ html body .tcs-ask-chips button::before{
         <figure class="tcs-col"><span class="tcs-pill">Storyboard</span><img src="../assets/img/th-sk-story8.webp" alt="Storyboard of community reviews filtered by body type" width="900" height="1029" loading="lazy"><figcaption>Reviews by body type.</figcaption></figure>
         <figure class="tcs-col"><span class="tcs-pill is-good">Storyboard</span><img src="../assets/img/th-sk-story2.webp" alt="Storyboard of a virtual closet that suggests outfits from clothes you own" width="900" height="1028" loading="lazy"><figcaption>A virtual closet. This one stuck.</figcaption></figure>
       </div>
-      <section class="tcs-row tcs-row-tight" data-full>
-        <h3>Usability Testing</h3>
+      <section class="tcs-row tcs-row-tight">
+        <h3>Our Principle</h3>
         <div class="tcs-body">
-          <p>In card sorting, 3 people ranked <strong>Discovery as the most important feature</strong>. Then 5 participants tested our mid-fi screens aloud, and three findings shaped hi-fi.</p>
+          <p class="tcs-callout"><strong>Build confidence, not hinder it.</strong> Once we named it, it decided what stayed and what went.</p>
         </div>
       </section>
-      <div class="tcs-panel tcs-pad tcs-three tcs-fixes reveal" data-full tabindex="0" role="group" aria-label="What testing found, and what we changed">
+      <div class="tcs-cards" data-full>
+        <div class="tcs-card"><h3>What We Cut</h3><p>The <strong>AR try-on</strong> and avatar. A model on a screen can make people feel they have to match it.</p></div>
+        <div class="tcs-card"><h3>What We Left Out</h3><p><strong>Body numbers and public profiles.</strong> We ask about sizing and fit, and there’s no social feed to compare against.</p></div>
+      </div>
+
+      <!-- ═══ TESTING ═══ -->
+      <section class="tcs-row" id="testing" data-sec>
+        <h2>Testing Showed I’d Hidden It</h2>
+        <div class="tcs-body">
+          <p>5 people tested our mid-fi screens aloud. I had tucked Style Match into secondary navigation, and most of them missed it. Once they found it, one said:</p>
+          <blockquote class="tcs-quote"><p>“Oh, I actually own pieces like this!”</p></blockquote>
+          <p>That was the confidence we were after, so we <strong>moved it to primary navigation</strong>.</p>
+        </div>
+      </section>
+      <div class="tcs-panel tcs-pad tcs-three tcs-fixes reveal" tabindex="0" role="group" aria-label="What testing found, and what we changed">
         <div class="tcs-col"><span class="tcs-pill is-bad">4 of 5 Missed Style Match</span><p class="tcs-who">It sat in secondary navigation.</p><ul class="tcs-checks is-good"><li>Moved it to primary navigation</li></ul></div>
         <div class="tcs-col"><span class="tcs-pill is-bad">4 of 5 Skipped Tags</span><p class="tcs-who">They forgot to tag occasion or weather.</p><ul class="tcs-checks is-good"><li>Weather and location are inferred</li></ul></div>
         <div class="tcs-col"><span class="tcs-pill is-bad">The Quiz Felt Long</span><p class="tcs-who">Planning took four steps.</p><ul class="tcs-checks is-good"><li>Cut to 3 steps, mood optional</li></ul></div>
       </div>
 
-      <!-- ═══ BEFORE & AFTER ═══ -->
-      <section class="tcs-row" id="before-after" data-sec>
-        <h2>Before &amp; After</h2>
+      <!-- ═══ STYLE MATCH ═══ -->
+      <section class="tcs-row" id="style-match" data-sec>
+        <h2>Style Match Shows What You Already Own</h2>
         <div class="tcs-body">
-          <p>Style Match tags each piece of a look: <strong>Owned</strong> if it’s already in your closet, <strong>From Look</strong> for a piece from the original look, or <strong>Find Similar</strong> to see similar pieces in the look’s style. A swap row lets you use something from your closet instead. Mid-fi proved the layout. In hi-fi, I added <strong>real products</strong>, because a match only feels convincing when it looks like real clothes.</p>
+          <p>Mid-fi proved the layout. In hi-fi, I added <strong>real products</strong>, because a match only feels convincing when it looks like real clothes.</p>
         </div>
       </section>
-      <figure class="tcs-panel tcs-pad tcs-ba is-tall reveal">
+      <figure class="tcs-panel tcs-pad tcs-ba is-tall lc-pins reveal">
         <div class="tcs-ba-col"><span class="tcs-pill">Before: Mid-fi</span><img src="../assets/img/th-ba-mid.webp" alt="Mid-fi Style Match sheet with gray placeholders and a style-match score" width="900" height="1800" loading="lazy"></div>
-        <div class="tcs-ba-col"><span class="tcs-pill is-good">After: Hi-fi</span><img src="../assets/img/th-ba-hifi.webp" alt="Hi-fi Style Match sheet with real products tagged From Look, Owned, and Find Similar" width="900" height="1800" loading="lazy"></div>
-        <figcaption>Gray boxes became real products you can match.</figcaption>
+        <div class="tcs-ba-col"><span class="tcs-pill is-good">After: Hi-fi</span><div class="lc-pin"><img src="../assets/img/th-ba-hifi.webp" alt="Hi-fi Style Match sheet with real products tagged From Look, Owned, and Find Similar, and a row for swapping in your own pieces" width="900" height="1800" loading="lazy"><i style="--x:4%;--y:22%" aria-hidden="true">1</i><i style="--x:97%;--y:38.4%" aria-hidden="true">2</i><i style="--x:4%;--y:62%" aria-hidden="true">3</i><i style="--x:4%;--y:76.6%" aria-hidden="true">4</i></div></div>
+        <figcaption>
+          <ol class="lc-key">
+            <li><b>From Look:</b> a piece from the original look.</li>
+            <li><b>Owned:</b> it’s already in your closet.</li>
+            <li><b>Find Similar:</b> pieces in the look’s style.</li>
+            <li><b>Swap:</b> use something you own instead.</li>
+          </ol>
+        </figcaption>
       </figure>
-      <section class="tcs-row tcs-row-tight">
-        <h3>Our Principle</h3>
+      <section class="tcs-row tcs-row-tight" data-full>
+        <h3>The Rest of Discovery</h3>
         <div class="tcs-body">
-          <p class="tcs-callout"><strong>Build confidence, not hinder it.</strong> Only you know what makes you feel confident. Once we named it, it shaped what we kept and what we cut, including two of our own ideas.</p>
+          <p>I also designed the feed, boards and brand pages that lead people to a look.</p>
         </div>
       </section>
-      <div class="tcs-cards" data-full>
-        <div class="tcs-card"><h3>Cut the AR Try-On</h3><p>A model on a screen can make people feel they <strong>have to match it</strong>. That pulls attention to how they look instead of how they dress, so we cut the try-on and the avatar.</p></div>
-        <div class="tcs-card"><h3>Kept It Personal</h3><p>We asked about <strong>sizing and fit</strong>, not body numbers. Nobody valued public profiles, so there’s no social feed to compare against.</p></div>
-      </div>
-
-      <!-- ═══ MY FEATURE ═══ -->
-      <section class="tcs-row" id="discovery" data-sec>
-        <h2>My Feature: Discovery</h2>
-        <div class="tcs-body">
-          <p>One person we interviewed spent <strong>45+ minutes</strong> working out what to wear from their own closet. Discovery starts from a look they love and shows <strong>which pieces they already own</strong>, so the look feels like something they can actually wear.</p>
-          <blockquote class="tcs-quote"><p>“Oh, I actually own pieces like this!”</p><cite>A tester, on first finding Style Match</cite></blockquote>
-        </div>
-      </section>
-      <div class="tcs-panel tcs-pad tcs-screens reveal" tabindex="0" role="group" aria-label="Four Discovery screens">
+      <div class="tcs-panel tcs-pad tcs-screens th-three reveal" data-full tabindex="0" role="group" aria-label="Three more Discovery screens">
         <figure><img src="../assets/img/th-d-feed.webp" alt="The for-you feed, opening with a weather card that reads Rainy in Davis today" width="620" height="1375" loading="lazy"><figcaption><b>For-You Feed</b>A weather card matches looks to the day.</figcaption></figure>
         <figure><img src="../assets/img/th-d-color.webp" alt="A color board grouping saved looks by color" width="620" height="1375" loading="lazy"><figcaption><b>Boards</b>Saves grouped by color, occasion, or aesthetic.</figcaption></figure>
         <figure><img src="../assets/img/th-d-zara.webp" alt="A brand page showing looks from Zara and which pieces you own" width="620" height="1375" loading="lazy"><figcaption><b>Brand Pages</b>A brand’s looks, and which pieces you own.</figcaption></figure>
-        <figure><img src="../assets/img/th-d-style.webp" alt="The Style Match sheet, breaking a look into owned pieces and pieces to find" width="620" height="1375" loading="lazy"><figcaption><b>Style Match</b>Break a look down and swap in what you own.</figcaption></figure>
       </div>
 
-      <!-- ═══ KEY EXPERIENCES ═══ -->
-      <section class="tcs-row" id="experiences" data-sec>
-        <h2>Key Experiences</h2>
+      <!-- ═══ THE FULL APP ═══ -->
+      <section class="tcs-row" id="app" data-sec data-full>
+        <h2>Five Features, One Goal</h2>
         <div class="tcs-body">
-          <p>Each feature builds confidence in a different way: <strong>knowing your style</strong>, <strong>trusting what you own</strong>, and <strong>remembering what worked</strong>.</p>
+          <p>Each designer owned part of the app, and every part builds confidence in its own way. Sidney led the team, and Nathan also built our design system.</p>
         </div>
       </section>
-      <div class="tcs-kx" data-kx>
-        <ol class="tcs-kx-list" role="tablist" aria-label="Key experiences">
+      <div class="tcs-kx" data-kx data-full>
+        <ol class="tcs-kx-list" role="tablist" aria-label="The five features">
           <li role="presentation" class="is-on"><button type="button" role="tab" aria-selected="true"><b>Discovery <em class="tcs-mine">Mine</em></b><span>Connects looks you love to what you already own.</span></button></li>
-          <li role="presentation"><button type="button" role="tab" aria-selected="false"><b>Onboarding</b><span>A style quiz becomes a moodboard, so you start by knowing your own style, like a color that suits your wardrobe.</span></button></li>
-          <li role="presentation"><button type="button" role="tab" aria-selected="false"><b>Closet</b><span>Everything you own, with wear counts and a “first wear” highlight, so you can see your most and least worn pieces.</span></button></li>
-          <li role="presentation"><button type="button" role="tab" aria-selected="false"><b>Calendar</b><span>Logs what you wore, so you can look back and see which outfits worked.</span></button></li>
-          <li role="presentation"><button type="button" role="tab" aria-selected="false"><b>Plan</b><span>Narrows your closet by weather and occasion, so getting dressed starts with fewer choices.</span></button></li>
+          <li role="presentation"><button type="button" role="tab" aria-selected="false"><b>Onboarding · Nathan</b><span>A style quiz becomes a moodboard, so you start by knowing your style.</span></button></li>
+          <li role="presentation"><button type="button" role="tab" aria-selected="false"><b>Closet · Emily</b><span>Everything you own, with wear counts for each piece.</span></button></li>
+          <li role="presentation"><button type="button" role="tab" aria-selected="false"><b>Calendar · Grace</b><span>Logs what you wore, so you can see which outfits worked.</span></button></li>
+          <li role="presentation"><button type="button" role="tab" aria-selected="false"><b>Plan · Grace</b><span>Narrows your closet by weather and occasion.</span></button></li>
         </ol>
         <div class="tcs-kx-media tcs-panel">
           <div class="tcs-kx-item is-on is-phone"><div class="tcs-phone is-th"><video class="clip" muted loop playsinline preload="none" poster="../assets/img/th-vp-discovery.webp" aria-label="Screen recording of Discovery: the for-you feed, boards, and Style Match"><source src="../assets/video/th-discovery.webm?v=2" type='video/webm; codecs="av01.0.08M.08"'><source src="../assets/video/th-discovery.mp4" type="video/mp4"></video></div></div>
@@ -276,40 +245,29 @@ html body .tcs-ask-chips button::before{
 
       <!-- ═══ OUTCOME ═══ -->
       <section class="tcs-row" id="outcome" data-sec>
-        <h2>Outcome</h2>
+        <h2>We Won Best Overall</h2>
         <div class="tcs-body">
-          <p>Our pitch followed Maya from “I don’t know what to wear” to feeling sure of her outfit: <strong>knowing her style</strong>, <strong>seeing a look was possible with pieces she owned</strong>, and <strong>trading decision paralysis for clarity</strong>. We won <strong>Best Overall</strong>, and all three judges praised how clearly the research carried into the solution.</p>
+          <p>We placed first of 5 teams, and all three judges praised how clearly the <strong>research carried into the solution</strong>.</p>
         </div>
       </section>
       <figure class="tcs-panel tcs-pad tcs-photo reveal">
         <img src="../assets/img/th-award.webp" alt="The Threadit team on presentation night" width="1000" height="750" loading="lazy">
         <figcaption>The Threadit team on presentation night.</figcaption>
       </figure>
-      <div class="tcs-cards" data-full>
-        <div class="tcs-card"><h3>Next: 0 to 1</h3><p>Build a working prototype that tests the <strong>full loop</strong> from inspiration to outfit, with UX writing that builds confidence.</p></div>
-        <div class="tcs-card"><h3>Then: 1 to 2</h3><p>Explore a <strong>freemium model</strong> with premium styling, and partnerships with retailers.</p></div>
-      </div>
-
-      <!-- ═══ JUDGE FEEDBACK ═══ -->
-      <section class="tcs-row tcs-fb" id="feedback" data-sec data-full>
-        <div class="tcs-fb-head">
-          <h2>Judge Feedback</h2>
-          <p>What two of the judges said while deciding the winner.</p>
-        </div>
+      <div class="th-judges" data-full>
         <div class="tcs-fb-grid">
           <figure class="tcs-qcard"><blockquote>“Even without the numbers, my top three would be Threadit being number one… Just overall concept, execution, presentation, taking all of those things into mind.”</blockquote><figcaption><img src="../assets/img/logo-linkedin.svg" alt="LinkedIn" width="40" height="40"><span><b>Chris Ota</b>Staff Product Designer, LinkedIn</span></figcaption></figure>
           <figure class="tcs-qcard"><blockquote>“Where have they taken them to, like, an unexpected place? And I think the wardrobe app did that.”</blockquote><figcaption><img src="../assets/img/logo-servicenow.svg" alt="ServiceNow" width="40" height="40"><span><b>Ken Skistimas</b>Director of UX, ServiceNow</span></figcaption></figure>
         </div>
-      </section>
+      </div>
 
       <!-- ═══ REFLECTION ═══ -->
       <section class="tcs-row" id="reflection" data-sec data-full>
-        <h2>Reflection</h2>
+        <h2>What I Learned</h2>
         <div class="tcs-body">
           <ul class="tcs-list">
-            <li><strong>Put the core feature where people look.</strong> 4 of 5 testers missed Style Match because I tucked it into secondary navigation.</li>
-            <li><strong>Go deep on one feature.</strong> In seven weeks, I spread myself across four parts of Discovery. Next time, I’d focus on one, like Style Match, and really flesh it out.</li>
-            <li><strong>Test the whole loop,</strong> from a saved look to a worn outfit, not one feature at a time.</li>
+            <li><strong>Put the core feature where people look.</strong> A good idea doesn’t help anyone who can’t find it.</li>
+            <li><strong>Go deep on one feature.</strong> I spread myself across four parts of Discovery. Next time, I’d flesh out Style Match and test it from a saved look to a worn outfit.</li>
             <li><strong>Question ideas against the brief sooner.</strong> We cut the AR try-on mid-build. Asking “does this build confidence?” early would have saved time.</li>
           </ul>
           <p class="tcs-thanks">Thank you to my teammates Sidney Heng, Nathan Salas, Grace Asuncion, and Emily Wu; to our industry mentor, Juliana Viado (Product Designer, Leela); and to Design Interactive.</p>
