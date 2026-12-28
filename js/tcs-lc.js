@@ -1,7 +1,7 @@
 /* Ask Jared answers for the Linguistics Club case study (preview only) */
 window.TCS_ASK = {
   step: 'Read the Linguistics Club case study',
-  card: { title: 'Linguistics Club', sub: 'Club Website & Visual Identity', img: 'lc-pv-about.webp' },
+  card: { title: 'Linguistics Club', sub: 'Mascot-Led Brand Identity', img: 'lc-pv-about.webp' },
   sumQ: 'Summarize the Linguistics Club project and tell me everything I need to know about it.',
   A: {
     summary: { q: 'Summarize this case study', a: '<p>Linguistics Club started at UC Davis this school year, and with #include our team designed its first website, from January to May 2026.</p><p><strong>The brief.</strong> The club wanted a home base for current members, with meeting archives, resources, and what the club does. It wasn’t meant to be a recruiting tool, and it had to feel like a student club, not a department.</p><p><strong>My role.</strong> I was a Product Designer and led branding and creative direction, since the club had a mascot but no real brand. I also ran four user interviews and a competitive analysis, and designed the About Us page.</p><p><strong>What we learned.</strong> Members care most about community, many want to hear about opportunities like research and new courses, and the board loves the Wug, the club’s mascot.</p><p><strong>Where it ended up.</strong> Our developers built the site and we presented it at Demo Day, but it never went live.</p><p><strong>The design.</strong> The Wug became the anchor of the whole graphic system. My graphics were the first use of our design system, and they carried across pages built by different teammates.</p>', next: ['role', 'research', 'design'] },

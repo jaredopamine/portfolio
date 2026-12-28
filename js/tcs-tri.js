@@ -1,7 +1,7 @@
 /* Ask Jared answers for the Triceratops case study (preview only) */
 window.TCS_ASK = {
   step: 'Read the Triceratops case study',
-  card: { title: 'Triceratops', sub: 'Club Onboarding Website', img: 'tri-card.webp' },
+  card: { title: 'Triceratops', sub: 'Dino Hunt Onboarding', img: 'tri-card.webp' },
   sumQ: 'Summarize the Triceratops project and tell me everything I need to know about it.',
   A: {
     summary: { q: 'Summarize this case study', a: '<p>I led a team of six to build the first website for Triceratops, a UC Davis club that hides handmade crochet dinos around campus for students to hunt.</p><p><strong>The problem.</strong> The rules lived across 4 Discord channels, so only about 100 of 4,500 members (2%) took part.</p><p><strong>My role.</strong> I was the project lead and UX research lead, and I designed and built the DinoDex page.</p><p><strong>The research.</strong> 62 surveys and 15 interviews showed newcomers needed clarity, not discovery. 60% of Interested Observers said not knowing the rules stopped them.</p><p><strong>The design.</strong> I turned a plain list into a Pokédex-style DinoDex, then cut search and filters for 13 curated dinos so the club can keep it current after handoff.</p><p><strong>The team.</strong> I taught first-time coders the basics, built the shared code template, and took over QA to hit launch.</p><p><strong>The result.</strong> We launched on deadline at the Oct 13 Involvement Fair, with 790 visits in launch week. The site became the club’s #1 Discord invite link.</p><p>The 47 new members are the joins traced to the site’s Discord link. The fair brought in plenty of members on its own.</p>', next: ['role', 'results'] },
