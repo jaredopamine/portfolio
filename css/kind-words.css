@@ -74,8 +74,10 @@ div.tm-proj span{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
   .tm-projs i{grid-column:1/3;font-size:13px}
   .tm-full p+.tm-proj{margin-top:22px}
   .tm-peek{gap:10px;margin-top:26px;font-size:14.5px}
-  .tm-peek-x{display:none}
+  .tm-peek-t{text-align:left}
+  .tm-peek-x{display:block}
   .tm-faces img{width:27px;height:27px}
 }
+@media(max-width:350px){.tm-peek-x{display:inline}}
 @media (prefers-reduced-motion:reduce){.tm *{transition-duration:.01s!important;transition-delay:0s!important}.tm-q{transform:none!important}}
 @media (max-width:350px){.tm-projs img{display:none}}
