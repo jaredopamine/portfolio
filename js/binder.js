@@ -22,11 +22,24 @@
     }
     return h + '<span class="bnd-num">' + (i + 1) + '</span>';
   }
-  /* load and decode every card once the binder is in view, so a turned page never shows empty sleeves or blinks while its cards draw */
-  var warm = false;
+  // Preload just the next turn at low priority after the current spread settles.
+  var visible = false, preloadTimer;
   function warmUp() {
-    if (warm) return; warm = true;
-    cards.forEach(function (c) { var im = new Image(); im.src = c.src; if (im.decode) im.decode().catch(function () {}); });
+    visible = true;
+    queueNext();
+  }
+  function queueNext() {
+    if (!visible) return;
+    clearTimeout(preloadTimer);
+    preloadTimer = setTimeout(function () {
+      var start = (at + step()) * PER;
+      cards.slice(start, start + step() * PER).forEach(function (c) {
+        var im = new Image();
+        im.fetchPriority = 'low';
+        im.src = c.src;
+        if (im.decode) im.decode().catch(function () {});
+      });
+    }, 400);
   }
   if ('IntersectionObserver' in window) {
     var wio = new IntersectionObserver(function (en) { if (en.some(function (e) { return e.isIntersecting; })) { warmUp(); wio.disconnect(); } }, { rootMargin: '300px' });
@@ -44,6 +57,7 @@
   function paint(fromL, fromR) {
     if (single.matches) { setSide(R, at, fromR); setSide(L, -1); }
     else { if (at % 2) at -= 1; setSide(L, at, fromL); setSide(R, at + 1, fromR); }
+    queueNext();
     prev.disabled = at <= 0; next.disabled = at + step() >= PAGES;
     L.classList.toggle('turn-back',!prev.disabled)
     R.classList.toggle('turn-next',!next.disabled)
